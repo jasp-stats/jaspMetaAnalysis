@@ -201,11 +201,24 @@
 
   optionsPrior <- .robmaModeratorPriorRow(options[[if (null) "priorsModeratorsNull" else "priorsModerators"]], term)
 
-  # terms with a factor follow the contrast set at the factor's main effect (.robmaCheckModelTerms checks that the factors of an interaction share it)
+  # terms with a factor follow the contrasts set at the factors' main effects
   if (.robmaIsFactorTerm(options, term))
-    optionsPrior[["contrast"]] <- .robmaTermFactorContrasts(options, term)[[1]]
+    optionsPrior[["contrast"]] <- .robmaTermContrast(.robmaTermFactorContrasts(options, term))
 
   return(optionsPrior)
+}
+
+.robmaTermContrast              <- function(contrasts) {
+  # the factor x factor interaction columns are the products of the factors' main-effect codings; when a factor is coded by
+  # the (spherical) mean-difference or orthonormal contrast, the interaction prior needs to be spherical too (BayesTools
+  # refuses basis-dependent priors); both spherical contrasts are valid for a mean-difference and orthonormal mix
+  if ("meandif" %in% contrasts)
+    return("meandif")
+  if ("orthonormal" %in% contrasts)
+    return("orthonormal")
+  if ("treatment" %in% contrasts)
+    return("treatment")
+  return("independent")
 }
 
 .robmaFactorContrast            <- function(options, factor) {

@@ -53,17 +53,31 @@ ColumnLayout
 		return termVariables(value).some(isFactorVariable)
 	}
 
-	// the contrast set at the main effect of the term's (first) factor; the count argument re-evaluates the binding once the main effect rows exist
+	// the contrast of a term from the contrasts set at the main effects of its factors; the count argument re-evaluates the binding once the main effect rows exist
 	function factorContrast(value, count)
 	{
+		var contrasts = []
 		var variables = termVariables(value)
 		for (var i = 0; i < variables.length; i++)
 		{
 			var control = isFactorVariable(variables[i]) && contrastList ? contrastList.getRowControl(variables[i], "contrast") : null
 			if (control)
-				return control.currentValue
+				contrasts.push(control.currentValue)
 		}
-		return "meandif"
+		return combinedContrast(contrasts)
+	}
+
+	// factor x factor interaction columns are the products of the factors' main-effect codings: with a (spherical) mean-difference
+	// or orthonormal coded factor, the interaction prior needs to be spherical too (as .robmaTermContrast in R)
+	function combinedContrast(contrasts)
+	{
+		if (contrasts.length === 0 || contrasts.indexOf("meandif") >= 0)
+			return "meandif"
+		if (contrasts.indexOf("orthonormal") >= 0)
+			return "orthonormal"
+		if (contrasts.indexOf("treatment") >= 0)
+			return "treatment"
+		return "independent"
 	}
 
 	Label

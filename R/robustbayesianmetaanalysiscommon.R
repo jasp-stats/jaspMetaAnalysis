@@ -148,18 +148,5 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
       ))
   }
 
-  # interactions follow the contrast set at the main effects of their factors, which therefore need to share it
-  if (.robmaIsCustomPriors(options)) {
-    for (term in terms[lengths(terms) > 1]) {
-      contrasts <- .robmaTermFactorContrasts(options, paste(term, collapse = ":"))
-      if (length(unique(contrasts)) > 1)
-        .quitAnalysis(gettextf(
-          "The factors of the interaction %1$s use different contrasts. Set the same contrast for the main effects of %2$s in the moderator prior distributions.",
-          paste(term, collapse = jaspBase::interactionSymbol),
-          paste(names(contrasts), collapse = ", ")
-        ))
-    }
-  }
-
   return()
 }
