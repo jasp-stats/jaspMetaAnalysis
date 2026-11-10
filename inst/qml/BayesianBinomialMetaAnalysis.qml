@@ -228,6 +228,7 @@ Form
 		// moderation prior
 		MA.RobustBayesianMetaAnalysisPriorsModerators
 		{
+			id:						priorsModeratorsAlternative
 			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0
 			Layout.preferredWidth:	parent.width
 			componentType:			"alternative"
@@ -267,6 +268,7 @@ Form
 			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0 && bayesianModelAveragingModerations.checked
 			Layout.preferredWidth:	parent.width
 			componentType:			"null"
+			alternativeList:		priorsModeratorsAlternative.priorsList
 			predictorsList:			predictors
 		}
 

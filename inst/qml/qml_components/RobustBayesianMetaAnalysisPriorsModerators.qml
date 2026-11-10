@@ -20,28 +20,50 @@ import JASP.Controls
 import JASP
 
 // Prior distributions for all meta-regression terms (continuous, factor, and interaction terms);
-// terms containing a factor offer the factor prior distributions and contrasts
+// terms containing a factor offer the factor prior distributions.
+// RoBMA codes a factor by one contrast in all its terms and in both hypotheses: the contrast is set at the factor's
+// main effect in the alternative prior distributions, and the interactions and the null prior distributions follow it.
 ColumnLayout
 {
 	id:								moderatorPriors
 	spacing: 						0
 	property string componentType:	"Default type"
 	property var	predictorsList:	null
+	property var	alternativeList: null	// the alternative prior distributions list (sets the contrasts of the null prior distributions)
+	property alias	priorsList:		priorsListItem
+	readonly property var contrastList:	componentType === "null" ? alternativeList : priorsListItem
+
+	// JASP joins the variables of an interaction term with " * " (Windows) or " ﹡ " (other platforms)
+	function termVariables(value)
+	{
+		return String(value).split(/ \* | ﹡ /)
+	}
+
+	function isFactorVariable(variable)
+	{
+		if (predictorsList === null)
+			return false
+		var type = predictorsList.getVariableType(variable)
+		return type === columnTypeNominal || type === columnTypeOrdinal
+	}
 
 	// interaction terms have no single type, they contain a factor if any of their variables is a factor
 	function interactionHasFactor(value)
 	{
-		if (predictorsList === null)
-			return false
-		// JASP joins the variables of an interaction term with " * " (Windows) or " ﹡ " (other platforms)
-		var variables = String(value).split(/ \* | ﹡ /)
+		return termVariables(value).some(isFactorVariable)
+	}
+
+	// the contrast set at the main effect of the term's (first) factor; the count argument re-evaluates the binding once the main effect rows exist
+	function factorContrast(value, count)
+	{
+		var variables = termVariables(value)
 		for (var i = 0; i < variables.length; i++)
 		{
-			var type = predictorsList.getVariableType(variables[i])
-			if (type === columnTypeNominal || type === columnTypeOrdinal)
-				return true
+			var control = isFactorVariable(variables[i]) && contrastList ? contrastList.getRowControl(variables[i], "contrast") : null
+			if (control)
+				return control.currentValue
 		}
-		return false
+		return "meandif"
 	}
 
 	Label
@@ -65,11 +87,12 @@ ColumnLayout
 		Label { text: qsTr("Lower");			anchors.right: parent.right; anchors.rightMargin: 125 * preferencesModel.uiScale - implicitWidth}
 		Label { text: qsTr("Parameters");		anchors.right: parent.right; anchors.rightMargin: 285 * preferencesModel.uiScale - implicitWidth}
 		Label { text: qsTr("Distribution");		anchors.right: parent.right; anchors.rightMargin: 385 * preferencesModel.uiScale - implicitWidth}
-		Label { text: qsTr("Contrast");			anchors.right: parent.right; anchors.rightMargin: 480 * preferencesModel.uiScale - implicitWidth}
+		Label { text: qsTr("Contrast");			anchors.right: parent.right; anchors.rightMargin: 480 * preferencesModel.uiScale - implicitWidth; visible: componentType !== "null" }
 	}
 
 	VariablesList
 	{
+		id				: priorsListItem
 		name			: componentType === "null" ? "priorsModeratorsNull" : "priorsModerators"
 		source			: "effectSizeModelTerms"
 		listViewType	: JASP.AssignedVariables
@@ -81,6 +104,9 @@ ColumnLayout
 		{
 			// factor terms and interactions with a factor use the factor prior distributions
 			property bool isFactor:	rowType === "nominal" || rowType === "ordinal" || (rowType === "unknown" && moderatorPriors.interactionHasFactor(rowValue))
+			// only the main effects of the alternative prior distributions set the contrast
+			property bool setsContrast: componentType !== "null" && rowType !== "unknown"
+			property string termContrast: setsContrast ? contrastItem.currentValue : moderatorPriors.factorContrast(rowValue, moderatorPriors.contrastList ? moderatorPriors.contrastList.count : 0)
 			property bool isFactorPrior: typeItem.currentValue === "mnormal" || typeItem.currentValue === "mt" || typeItem.currentValue === "spike0"
 			property bool hasTruncation: typeItem.currentValue !== "spike" && typeItem.currentValue !== "uniform" && typeItem.currentValue !== "none" && !isFactorPrior
 
@@ -281,12 +307,12 @@ ColumnLayout
 				startValue:
 					if (!isFactor)
 						componentType === "null" ? "spike" : "normal"
-					else if (contrastItem.currentValue === "meandif" || contrastItem.currentValue === "orthonormal")
+					else if (termContrast === "meandif" || termContrast === "orthonormal")
 						componentType === "null" ? "spike0" : "mnormal"
 					else
 						componentType === "null" ? "spike" : "normal"
 				values:
-					if (isFactor && (contrastItem.currentValue === "meandif" || contrastItem.currentValue === "orthonormal"))
+					if (isFactor && (termContrast === "meandif" || termContrast === "orthonormal"))
 				[
 					{ label: qsTr("M-Normal(μ=0,σ)"),		value: "mnormal"},
 					{ label: qsTr("M-T(μ=0,σ,v)"),			value: "mt"},
@@ -313,7 +339,7 @@ ColumnLayout
 			{
 				id:					contrastItem
 				name:				"contrast"
-				visible:			isFactor
+				visible:			isFactor && setsContrast
 				fieldWidth:			90 * preferencesModel.uiScale
 				useExternalBorder:	true
 				startValue:			"meandif"

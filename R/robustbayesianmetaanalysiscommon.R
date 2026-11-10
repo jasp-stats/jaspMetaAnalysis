@@ -134,16 +134,31 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
 .robmaCheckModelTerms <- function(options) {
 
   # with standardized continuous predictors and factor contrasts, RoBMA fits only hierarchical meta-regressions
-  terms <- lapply(options[["effectSizeModelTerms"]], function(term) sort(term[["components"]]))
+  # (terms are compared as sets of variables; messages keep the order of the model terms)
+  terms        <- lapply(options[["effectSizeModelTerms"]], function(term) term[["components"]])
+  isModelTerm  <- function(variables) any(vapply(terms, function(term) length(term) == length(variables) && setequal(term, variables), logical(1)))
   for (term in terms[lengths(terms) > 1]) {
     lowerTerms   <- unlist(lapply(seq_len(length(term) - 1), function(k) utils::combn(term, k, simplify = FALSE)), recursive = FALSE)
-    missingTerms <- lowerTerms[!vapply(lowerTerms, function(lowerTerm) any(vapply(terms, identical, logical(1), lowerTerm)), logical(1))]
+    missingTerms <- lowerTerms[!vapply(lowerTerms, isModelTerm, logical(1))]
     if (length(missingTerms) > 0)
       .quitAnalysis(gettextf(
         "The Bayesian meta-regression requires the lower-order terms of each interaction. Add %1$s to the model terms of the interaction %2$s.",
         paste(vapply(missingTerms, paste, character(1), collapse = jaspBase::interactionSymbol), collapse = ", "),
         paste(term, collapse = jaspBase::interactionSymbol)
       ))
+  }
+
+  # interactions follow the contrast set at the main effects of their factors, which therefore need to share it
+  if (.robmaIsCustomPriors(options)) {
+    for (term in terms[lengths(terms) > 1]) {
+      contrasts <- .robmaTermFactorContrasts(options, paste(term, collapse = ":"))
+      if (length(unique(contrasts)) > 1)
+        .quitAnalysis(gettextf(
+          "The factors of the interaction %1$s use different contrasts. Set the same contrast for the main effects of %2$s in the moderator prior distributions.",
+          paste(term, collapse = jaspBase::interactionSymbol),
+          paste(names(contrasts), collapse = ", ")
+        ))
+    }
   }
 
   return()
