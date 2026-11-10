@@ -215,8 +215,9 @@
   if (length(warnings) == 0)
     return(NULL)
 
+  # (BayesTools writes the ':' of interaction terms as '__xXx__')
   hasRow <- grepl("^mu_[^:]+: ", warnings)
-  rows   <- ifelse(hasRow, sub("^mu_([^:]+): .*$", "\\1", warnings), "")
+  rows   <- ifelse(hasRow, gsub("__xXx__", ":", sub("^mu_([^:]+): .*$", "\\1", warnings), fixed = TRUE), "")
   text   <- ifelse(hasRow, sub("^mu_[^:]+: ", "", warnings), warnings)
   keep   <- !hasRow | rows %in% .robmaSelectMarginalMeansRows(rows, selectedVariable)
 
