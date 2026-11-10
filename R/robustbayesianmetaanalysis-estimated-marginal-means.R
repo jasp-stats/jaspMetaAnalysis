@@ -68,7 +68,7 @@
 
   # extract a list of already existing variables / to be created variables
   existingVariables <- tempMetaData[["existingVariables"]]
-  selectedVariables <- sapply(options[["estimatedMarginalMeansEffectSizeSelectedVariables"]], function(x) paste0(x[["variable"]], collapse = ":"))
+  selectedVariables <- vapply(options[["estimatedMarginalMeansEffectSizeSelectedVariables"]], function(x) .robmaModeratorTerm(options, x[["variable"]]), character(1))
 
   removeVariables <- setdiff(existingVariables, selectedVariables)
   addVariables    <- setdiff(selectedVariables, existingVariables)

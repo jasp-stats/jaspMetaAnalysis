@@ -118,7 +118,24 @@
 }
 
 .robmaModeratorTerms            <- function(options) {
-  return(unlist(lapply(options[["effectSizeModelTerms"]], function(term) paste(term[["components"]], collapse = ":"))))
+  # term labels of the RoBMA fit (R orders the variables of an interaction by their first appearance in the formula)
+  formula <- .maGetFormula(options[["effectSizeModelTerms"]], TRUE)
+  if (is.null(formula))
+    return(NULL)
+  return(attr(stats::terms(formula), "term.labels"))
+}
+
+.robmaIsSameTerm                <- function(variables, term) {
+  # interaction terms are identified by their variables in any order
+  termVariables <- strsplit(term, ":", fixed = TRUE)[[1]]
+  return(length(variables) == length(termVariables) && setequal(variables, termVariables))
+}
+
+.robmaModeratorTerm             <- function(options, variables) {
+  # the term label of the RoBMA fit for the variables of a term
+  terms <- .robmaModeratorTerms(options)
+  term  <- terms[vapply(terms, function(term) .robmaIsSameTerm(variables, term), logical(1))]
+  return(if (length(term) == 1) term else paste(variables, collapse = ":"))
 }
 
 .robmaModeratorVariables        <- function(options) {
@@ -170,9 +187,8 @@
 }
 
 .robmaModeratorPriorRow         <- function(optionsPriors, term) {
-  # interaction terms are stored as vectors of their variables
-  terms <- vapply(optionsPriors, function(optionsPrior) paste(optionsPrior[["value"]], collapse = ":"), character(1))
-  return(optionsPriors[[which(terms == term)]])
+  # interaction terms are stored as vectors of their variables (their order may differ from the term label of the fit)
+  return(optionsPriors[[which(vapply(optionsPriors, function(optionsPrior) .robmaIsSameTerm(optionsPrior[["value"]], term), logical(1)))]])
 }
 
 .robmaIsFactorTerm              <- function(options, term) {
