@@ -259,7 +259,7 @@
   }
 
   separateVariables  <- unname(c(separateLines, separatePlots))
-  remainingVariables <- setdiff(.robmaModeratorTerms(options), c(selectedVariable, separateVariables))
+  remainingVariables <- setdiff(.robmaModeratorVariables(options), c(selectedVariable, separateVariables))
   selectedGrid       <- expand.grid(c(
     stats::setNames(list(.robmaBubblePlotValues(selectedVariable, trend = selectedVariableType == "scale")), selectedVariable),
     stats::setNames(lapply(separateVariables, .robmaBubblePlotValues), separateVariables)

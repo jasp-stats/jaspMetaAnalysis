@@ -94,13 +94,6 @@
       if (is.null(priors[["prior_mods"]][[term]]) && is.null(termNull))
         .quitAnalysis(gettextf("At least one prior distribution for the %1$s moderator component has to be specified.", term))
     }
-
-    # RoBMA requires one contrast per factor across the main effect and the interactions containing the factor
-    contrasts <- .robmaFactorContrasts(options)
-    for (factor in names(contrasts)) {
-      if (length(contrasts[[factor]]) > 1)
-        .quitAnalysis(gettextf("The moderator prior distributions of the terms containing the factor %1$s use different contrasts. Specify the same contrast for all terms containing the factor (the main effect and its interactions).", factor))
-    }
   }
 
   if (.robmaIsOmitted(priors, "prior_bias") && .robmaIsOmitted(priors, "prior_bias_null"))
@@ -126,6 +119,10 @@
 
 .robmaModeratorTerms            <- function(options) {
   return(unlist(lapply(options[["effectSizeModelTerms"]], function(term) paste(term[["components"]], collapse = ":"))))
+}
+
+.robmaModeratorVariables        <- function(options) {
+  return(unique(unlist(lapply(options[["effectSizeModelTerms"]], function(term) term[["components"]]))))
 }
 
 # Custom prior distributions ----
@@ -197,18 +194,20 @@
 
 .robmaFactorContrasts           <- function(options) {
 
-  # contrasts of the (not omitted) custom moderator prior distributions of each factor, across all terms containing the factor
+  # contrasts coding each factor in the custom moderator prior distributions (not omitted): the main effect's contrast
+  # when the model contains the main effect (RoBMA validates the remaining terms), otherwise the contrasts of the terms containing the factor
   factors   <- options[["predictors"]][options[["predictors.types"]] == "nominal"]
+  terms     <- .robmaModeratorTerms(options)
   contrasts <- sapply(factors, function(factor) character(), simplify = FALSE)
 
-  for (term in .robmaModeratorTerms(options)) {
-    termFactors <- intersect(strsplit(term, ":", fixed = TRUE)[[1]], factors)
-    for (null in c(FALSE, if (options[["bayesianModelAveragingModerations"]]) TRUE)) {
-      optionsPrior <- .robmaModeratorPrior(options, term, null)
-      if (optionsPrior[["type"]] == "none")
-        next
-      for (factor in termFactors)
-        contrasts[[factor]] <- union(contrasts[[factor]], optionsPrior[["contrast"]])
+  for (factor in factors) {
+    factorTerms <- if (factor %in% terms) factor else terms[vapply(strsplit(terms, ":", fixed = TRUE), function(variables) factor %in% variables, logical(1))]
+    for (term in factorTerms) {
+      for (null in c(FALSE, if (options[["bayesianModelAveragingModerations"]]) TRUE)) {
+        optionsPrior <- .robmaModeratorPrior(options, term, null)
+        if (optionsPrior[["type"]] != "none")
+          contrasts[[factor]] <- union(contrasts[[factor]], optionsPrior[["contrast"]])
+      }
     }
   }
 

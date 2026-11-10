@@ -22,6 +22,9 @@
 
 RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, state = NULL) {
 
+  # RoBMA requires the lower-order terms of every interaction
+  .robmaCheckModelTerms(options)
+
   # attach the prior distribution arguments of the RoBMA call to options
   options <- .robmaAttachPriors(options)
 
@@ -127,3 +130,21 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
   "advancedAutofitMaximumFittingTimeTarget", "advancedAutofitMaximumFittingTimeTargetUnit", "advancedAutofitExtendSamples",
   "seed", "setSeed"
 )
+
+.robmaCheckModelTerms <- function(options) {
+
+  # with standardized continuous predictors and factor contrasts, RoBMA fits only hierarchical meta-regressions
+  terms <- lapply(options[["effectSizeModelTerms"]], function(term) sort(term[["components"]]))
+  for (term in terms[lengths(terms) > 1]) {
+    lowerTerms   <- unlist(lapply(seq_len(length(term) - 1), function(k) utils::combn(term, k, simplify = FALSE)), recursive = FALSE)
+    missingTerms <- lowerTerms[!vapply(lowerTerms, function(lowerTerm) any(vapply(terms, identical, logical(1), lowerTerm)), logical(1))]
+    if (length(missingTerms) > 0)
+      .quitAnalysis(gettextf(
+        "The Bayesian meta-regression requires the lower-order terms of each interaction. Add %1$s to the model terms of the interaction %2$s.",
+        paste(vapply(missingTerms, paste, character(1), collapse = jaspBase::interactionSymbol), collapse = ", "),
+        paste(term, collapse = jaspBase::interactionSymbol)
+      ))
+  }
+
+  return()
+}

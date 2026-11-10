@@ -764,7 +764,8 @@ Upgrades
 				var rows			= function(list) { return list === undefined ? [] : (Array.isArray(list) ? list : (list["value"] === undefined ? [] : list["value"])); };
 				var alternative		= rows(options["priorsBaseline"]);
 				var nullPriors		= rows(options["priorsBaselineNull"]);
-				var isDefault		= alternative.length === 0 && nullPriors.length === 1 && nullPriors[0]["type"] === "beta" && Number(nullPriors[0]["alpha"]) === 1 && Number(nullPriors[0]["beta"]) === 1;
+				var isDefault		= alternative.length === 0 && nullPriors.length === 1 && nullPriors[0]["type"] === "beta" && Number(nullPriors[0]["alpha"]) === 1 && Number(nullPriors[0]["beta"]) === 1 &&
+									  Number(nullPriors[0]["truncationLower"]) === 0 && Number(nullPriors[0]["truncationUpper"]) === 1;
 				return !isDefault;
 			}
 			name:		"priorsBaseline"
@@ -781,7 +782,8 @@ Upgrades
 				var rows			= function(list) { return list === undefined ? [] : (Array.isArray(list) ? list : (list["value"] === undefined ? [] : list["value"])); };
 				var alternative		= rows(options["priorsBaseline"]);
 				var nullPriors		= rows(options["priorsBaselineNull"]);
-				var isDefault		= alternative.length === 0 && nullPriors.length === 1 && nullPriors[0]["type"] === "beta" && Number(nullPriors[0]["alpha"]) === 1 && Number(nullPriors[0]["beta"]) === 1;
+				var isDefault		= alternative.length === 0 && nullPriors.length === 1 && nullPriors[0]["type"] === "beta" && Number(nullPriors[0]["alpha"]) === 1 && Number(nullPriors[0]["beta"]) === 1 &&
+									  Number(nullPriors[0]["truncationLower"]) === 0 && Number(nullPriors[0]["truncationUpper"]) === 1;
 				return isDefault;
 			}
 			name:		"priorsBaseline"

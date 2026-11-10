@@ -33,7 +33,8 @@ ColumnLayout
 	{
 		if (predictorsList === null)
 			return false
-		var variables = String(value).split(/ \* | ﹡ |:/)
+		// JASP joins the variables of an interaction term with " * " (Windows) or " ﹡ " (other platforms)
+		var variables = String(value).split(/ \* | ﹡ /)
 		for (var i = 0; i < variables.length; i++)
 		{
 			var type = predictorsList.getVariableType(variables[i])
