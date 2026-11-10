@@ -249,20 +249,13 @@ Form
 			analysisType:			"normal"
 		}
 
-		// moderation (continuous) prior
-		MA.RobustBayesianMetaAnalysisPriorsContinuousModerators
+		// moderation prior
+		MA.RobustBayesianMetaAnalysisPriorsModerators
 		{
 			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0
 			Layout.preferredWidth:	parent.width
 			componentType:			"alternative"
-		}
-
-		// moderation (factor) prior
-		MA.RobustBayesianMetaAnalysisPriorsFactorModerators
-		{
-			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0
-			Layout.preferredWidth:	parent.width
-			componentType:			"alternative"
+			predictorsList:			predictors
 		}
 
 		Divider { }
@@ -285,20 +278,13 @@ Form
 			analysisType:			"normal"
 		}
 
-		// moderation (continuous) prior
-		MA.RobustBayesianMetaAnalysisPriorsContinuousModerators
+		// moderation prior
+		MA.RobustBayesianMetaAnalysisPriorsModerators
 		{
 			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0 && bayesianModelAveragingModerations.checked
 			Layout.preferredWidth:	parent.width
 			componentType:			"null"
-		}
-
-		// moderation (factor) prior
-		MA.RobustBayesianMetaAnalysisPriorsFactorModerators
-		{
-			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0 && bayesianModelAveragingModerations.checked
-			Layout.preferredWidth:	parent.width
-			componentType:			"null"
+			predictorsList:			predictors
 		}
 	}
 

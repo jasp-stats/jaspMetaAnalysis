@@ -11,36 +11,54 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU Affero General Public License for more details.
 //
-// You should have received a copy of the GNU Affero General Public
-// License along with this program.  If not, see
-// <http://www.gnu.org/licenses/>.
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 import QtQuick
 import QtQuick.Layouts
 import JASP.Controls
 import JASP
 
+// Prior distributions for all meta-regression terms (continuous, factor, and interaction terms);
+// terms containing a factor offer the factor prior distributions and contrasts
 ColumnLayout
 {
+	id:								moderatorPriors
 	spacing: 						0
 	property string componentType:	"Default type"
+	property var	predictorsList:	null
+
+	// interaction terms have no single type, they contain a factor if any of their variables is a factor
+	function interactionHasFactor(value)
+	{
+		if (predictorsList === null)
+			return false
+		var variables = String(value).split(/ \* | ﹡ |:/)
+		for (var i = 0; i < variables.length; i++)
+		{
+			var type = predictorsList.getVariableType(variables[i])
+			if (type === columnTypeNominal || type === columnTypeOrdinal)
+				return true
+		}
+		return false
+	}
 
 	Label
 	{
-		text: componentType === "null" ? qsTr("Factor Moderators (null)") : qsTr("Factor Moderators")
+		text: componentType === "null" ? qsTr("Moderators (null)") : qsTr("Moderators")
 	}
 
 	Item
 	{
 		implicitWidth:	parent.width
-		implicitHeight: priorLabel2.implicitHeight
-		Label { text: qsTr("Prior");		anchors.right: parent.right; id: priorLabel2	}
+		implicitHeight: priorLabel.implicitHeight
+		Label { text: qsTr("Prior");		anchors.right: parent.right; id: priorLabel	}
 		Label { text: qsTr("Truncation");	anchors.right: parent.right; anchors.rightMargin: 125 * preferencesModel.uiScale - implicitWidth }
 	}
 	Item
 	{
 		implicitWidth:	parent.width
-		implicitHeight: priorLabel2.implicitHeight
+		implicitHeight: priorLabel.implicitHeight
 		Label { text: qsTr("weights");			anchors.right: parent.right; 	}
 		Label { text: qsTr("Upper");			anchors.right: parent.right; anchors.rightMargin: 85 * preferencesModel.uiScale - implicitWidth}
 		Label { text: qsTr("Lower");			anchors.right: parent.right; anchors.rightMargin: 125 * preferencesModel.uiScale - implicitWidth}
@@ -51,8 +69,8 @@ ColumnLayout
 
 	VariablesList
 	{
-		name			: componentType === "null" ? "priorsModeratorsFactorNull" : "priorsModeratorsFactor"
-		source			: [{ name: "effectSizeModelTerms", use: "type=nominal"}]
+		name			: componentType === "null" ? "priorsModeratorsNull" : "priorsModerators"
+		source			: "effectSizeModelTerms"
 		listViewType	: JASP.AssignedVariables
 		draggable		: false
 		optionKey		: "value"
@@ -60,6 +78,11 @@ ColumnLayout
 
 		rowComponent: RowLayout
 		{
+			// factor terms and interactions with a factor use the factor prior distributions
+			property bool isFactor:	rowType === "nominal" || rowType === "ordinal" || (rowType === "unknown" && moderatorPriors.interactionHasFactor(rowValue))
+			property bool isFactorPrior: typeItem.currentValue === "mnormal" || typeItem.currentValue === "mt" || typeItem.currentValue === "spike0"
+			property bool hasTruncation: typeItem.currentValue !== "spike" && typeItem.currentValue !== "uniform" && typeItem.currentValue !== "none" && !isFactorPrior
+
 			spacing:				6 * preferencesModel.uiScale
 			layoutDirection:		Qt.RightToLeft
 
@@ -83,12 +106,11 @@ ColumnLayout
 				{
 					id:					truncationLower
 					name: 				"truncationLower"
-					visible:			typeItem.currentValue !== "spike" && typeItem.currentValue !== "uniform" &&
-										typeItem.currentValue !== "mnormal" && typeItem.currentValue !== "mt" && typeItem.currentValue !== "spike0" && typeItem.currentValue !== "none"
-					value:				(typeItem.currentValue === "gammaK0" || typeItem.currentValue === "gammaAB" || typeItem.currentValue === "invgamma" || 
-										typeItem.currentValue === "lognormal" || typeItem.currentValue === "beta") ? 0 : "-Inf"
-					min:				(typeItem.currentValue === "gammaK0" || typeItem.currentValue === "gammaAB" || typeItem.currentValue === "invgamma" || 
-										typeItem.currentValue === "lognormal" || typeItem.currentValue === "beta") ? 0 : "-Inf"
+					visible:			hasTruncation
+					value:				(typeItem.currentValue === "gammaK0" || typeItem.currentValue === "gammaAB" || typeItem.currentValue === "invgamma" ||
+										typeItem.currentValue === "lognormal" || typeItem.currentValue === "beta") ? "0" : "-Inf"
+					min:				(typeItem.currentValue === "gammaK0" || typeItem.currentValue === "gammaAB" || typeItem.currentValue === "invgamma" ||
+										typeItem.currentValue === "lognormal" || typeItem.currentValue === "beta") ? "0" : "-Inf"
 					max: 				truncationUpper.value
 					inclusive: 			JASP.MinOnly
 					fieldWidth:			40 * preferencesModel.uiScale
@@ -99,10 +121,9 @@ ColumnLayout
 				{
 					id:					truncationUpper
 					name: 				"truncationUpper"
-					visible:			typeItem.currentValue !== "spike" && typeItem.currentValue !== "uniform" &&
-										typeItem.currentValue !== "mnormal" && typeItem.currentValue !== "mt" && typeItem.currentValue !== "spike0" && typeItem.currentValue !== "none"
-					value:  			(typeItem.currentValue === "beta") ? 1 : "Inf"
-					max:				(typeItem.currentValue === "beta") ? 1 : "Inf"
+					visible:			hasTruncation
+					value:				(typeItem.currentValue === "beta") ? "1" : "Inf"
+					max:				(typeItem.currentValue === "beta") ? "1" : "Inf"
 					min: 				truncationLower ? truncationLower.value : 0
 					inclusive: 			JASP.MaxOnly
 					fieldWidth:			40 * preferencesModel.uiScale
@@ -110,8 +131,6 @@ ColumnLayout
 					showBorder:			true
 				}
 			}
-
-
 
 			Row
 			{
@@ -147,7 +166,6 @@ ColumnLayout
 				{
 					label:				"σ"
 					name:				"sigma"
-					id:					sigma
 					visible:			typeItem.currentValue === "normal"		||
 										typeItem.currentValue === "lognormal"	||
 										typeItem.currentValue === "t"			||
@@ -253,20 +271,21 @@ ColumnLayout
 				}
 			}
 
-
 			DropDown
 			{
-				id: typeItem
-				name: "type"
-				fieldWidth:		95 * preferencesModel.uiScale
-				useExternalBorder: true
+				id:					typeItem
+				name:				"type"
+				fieldWidth:			95 * preferencesModel.uiScale
+				useExternalBorder:	true
 				startValue:
-					if      (componentType === "null" && (contrastItem.currentValue === "meandif" || contrastItem.currentValue === "orthonormal")) "spike0"
-					else if (componentType === "null" && (contrastItem.currentValue === "treatment" || contrastItem.currentValue === "independent")) "spike"
-					else if (contrastItem.currentValue === "meandif" || contrastItem.currentValue === "orthonormal") "mnormal"
-					else "normal"
+					if (!isFactor)
+						componentType === "null" ? "spike" : "normal"
+					else if (contrastItem.currentValue === "meandif" || contrastItem.currentValue === "orthonormal")
+						componentType === "null" ? "spike0" : "mnormal"
+					else
+						componentType === "null" ? "spike" : "normal"
 				values:
-					if (contrastItem.currentValue === "meandif" || contrastItem.currentValue === "orthonormal")
+					if (isFactor && (contrastItem.currentValue === "meandif" || contrastItem.currentValue === "orthonormal"))
 				[
 					{ label: qsTr("M-Normal(μ=0,σ)"),		value: "mnormal"},
 					{ label: qsTr("M-T(μ=0,σ,v)"),			value: "mt"},
@@ -287,16 +306,16 @@ ColumnLayout
 					{ label: qsTr("Spike(x₀)"),				value: "spike"},
 					{ label: qsTr("None"),					value: "none"}
 				]
-
 			}
 
 			DropDown
 			{
-				id: contrastItem
-				name: "contrast"
-				fieldWidth:		90 * preferencesModel.uiScale
-				useExternalBorder: true
-				startValue: "meandif"
+				id:					contrastItem
+				name:				"contrast"
+				visible:			isFactor
+				fieldWidth:			90 * preferencesModel.uiScale
+				useExternalBorder:	true
+				startValue:			"meandif"
 				values:
 				[
 					{ label: qsTr("Mean dif."),				value: "meandif"},
@@ -305,8 +324,6 @@ ColumnLayout
 					{ label: qsTr("Independent"),			value: "independent"}
 				]
 			}
-
 		}
 	}
-
 }

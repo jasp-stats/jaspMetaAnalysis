@@ -22,9 +22,6 @@
 
 RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, state = NULL) {
 
-  # check for interactions
-  .robmaCheckOptions(options)
-
   # attach the prior distribution arguments of the RoBMA call to options
   options <- .robmaAttachPriors(options)
 
@@ -119,7 +116,7 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
   "priorDistributionsEffectSizeAndHeterogeneity", "priorDistributionsEffectSizeAndHeterogeneityMedicineSubfield", "priorDistributionsScale", "publicationBiasAdjustment", "modelExpectedDirectionOfTheEffect",
   # prior distributions
   "priorsEffect", "priorsEffectNull", "priorsHeterogeneity", "priorsHeterogeneityNull",
-  "priorsModeratorsFactor", "priorsModeratorsFactorNull", "priorsModeratorsContinuous", "priorsModeratorsContinuousNull",
+  "priorsModerators", "priorsModeratorsNull",
   "priorsBiasSelectionModels", "priorsBiasSelectionModelsNull", "priorsBiasPet", "priorsBiasPetNull", "priorsBiasPeese", "priorsBiasPeeseNull",
   "priorsBaseline",
 
@@ -130,17 +127,3 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
   "advancedAutofitMaximumFittingTimeTarget", "advancedAutofitMaximumFittingTimeTargetUnit", "advancedAutofitExtendSamples",
   "seed", "setSeed"
 )
-
-.robmaCheckOptions <- function(options) {
-
-  for (term in options[["effectSizeModelTerms"]]) {
-    if (length(term[["components"]]) > 1)
-      .quitAnalysis(gettext("Interaction terms are currently not possible in Bayesian meta-analyses."))
-  }
-
-  # the default PEESE prior distribution is scaled by the unit information standard deviation of the effect size measure
-  if (.robmaHasPublicationBias(options) && options[["publicationBiasAdjustment"]] %in% c("PSMA", "PP") && options[["effectSizeMeasure"]] %in% c("RD", "general"))
-    .quitAnalysis(gettext("The RoBMA-PSMA and RoBMA-PP publication bias adjustments scale the PEESE prior distribution by the unit information standard deviation of the effect size measure, which is unavailable for risk differences and general effect sizes. Select the RoBMA-original or a custom publication bias adjustment."))
-
-  return()
-}

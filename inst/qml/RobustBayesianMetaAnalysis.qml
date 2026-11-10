@@ -85,9 +85,7 @@ Form
 				{ label: qsTr("Fisher's z"),					value: "fishersZ",		info: qsTr("Fisher's z transformation of correlation coefficients")},
 				{ label: qsTr("Log odds ratio"),				value: "logOR",			info: qsTr("Log odds ratio")},
 				{ label: qsTr("Log risk ratio"),				value: "logRR",			info: qsTr("Log risk ratio")},
-				{ label: qsTr("Log hazard ratio"),				value: "logHR",			info: qsTr("Log hazard ratio")},
-				{ label: qsTr("Risk difference"),				value: "RD",			info: qsTr("Risk difference")},
-				{ label: qsTr("General"),						value: "general",		info: qsTr("General effect size that does not correspond to any of the measures above. Please, be careful when specifying the prior distributions as no sensible defaults are available.")}
+				{ label: qsTr("Log hazard ratio"),				value: "logHR",			info: qsTr("Log hazard ratio")}
 			]
 		}
 
@@ -183,18 +181,9 @@ Form
 						{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2021, 2023).")},
 						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
 					]
-				else if (effectSizeMeasure.value === "fishersZ")
-					[
-						{ label: qsTr("Default"),		value: "default",		info: qsTr("Use the default prior distributions of the RoBMA R package for the effect size, heterogeneity, and moderators. The prior distributions are scaled according to the unit information standard deviation of the effect size measure.")},
-						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
-					]
-				else if (effectSizeMeasure.value === "RD")
-					[
-						{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2023).")},
-						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
-					]
 				else
 					[
+						{ label: qsTr("Default"),		value: "default",		info: qsTr("Use the default prior distributions of the RoBMA R package for the effect size, heterogeneity, and moderators. The prior distributions are scaled according to the unit information standard deviation of the effect size measure.")},
 						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
 					]
 		}
@@ -220,23 +209,16 @@ Form
 			name:		"publicationBiasAdjustment"
 			id:			publicationBiasAdjustment
 			label:		qsTr("Publication bias adjustment")
-			info:		qsTr("Publication bias adjustment method. The default is the RoBMA-PSMA method (combination of 6 weight functions and PET-PEESE). The RoBMA-PSMA and RoBMA-PP methods scale the PEESE prior distribution by the unit information standard deviation of the effect size measure and are therefore unavailable for risk differences and general effect sizes.")
+			info:		qsTr("Publication bias adjustment method. The default is the RoBMA-PSMA method (combination of 6 weight functions and PET-PEESE).")
 			startValue:	"PSMA"
 			values:
-				if (effectSizeMeasure.value === "RD" || effectSizeMeasure.value === "general")
-				[
-					{ label: qsTr("RoBMA-original"),	value: "original",	info: qsTr("Original RoBMA method (combination of 2 weight functions) as described in Maier et al. (2023).")},
-					{ label: qsTr("Custom"),			value: "custom",	info: qsTr("Custom model ensemble. This option allows you to specify a custom model ensemble for the publication bias adjustment.")},
-					{ label: qsTr("None"),				value: "none",		info: qsTr("No publication bias adjustment.")}
-				]
-				else
-				[
-					{ label: qsTr("RoBMA-PSMA"),		value: "PSMA",		info: qsTr("RoBMA-PSMA method (combination of 6 weight functions and PET-PEESE) as described in Bartoš et al. (2022). This is the recommended method.")},
-					{ label: qsTr("RoBMA-PP"),			value: "PP",		info: qsTr("RoBMA PET-PEESE method. A simplification of the RoBMA-PSMA method that uses only the PET-PEESE weight function.")},
-					{ label: qsTr("RoBMA-original"),	value: "original",	info: qsTr("Original RoBMA method (combination of 2 weight functions) as described in Maier et al. (2023).")},
-					{ label: qsTr("Custom"),			value: "custom",	info: qsTr("Custom model ensemble. This option allows you to specify a custom model ensemble for the publication bias adjustment.")},
-					{ label: qsTr("None"),				value: "none",		info: qsTr("No publication bias adjustment.")}
-				]
+			[
+				{ label: qsTr("RoBMA-PSMA"),		value: "PSMA",		info: qsTr("RoBMA-PSMA method (combination of 6 weight functions and PET-PEESE) as described in Bartoš et al. (2022). This is the recommended method.")},
+				{ label: qsTr("RoBMA-PP"),			value: "PP",		info: qsTr("RoBMA PET-PEESE method. A simplification of the RoBMA-PSMA method that uses only the PET-PEESE weight function.")},
+				{ label: qsTr("RoBMA-original"),	value: "original",	info: qsTr("Original RoBMA method (combination of 2 weight functions) as described in Maier et al. (2023).")},
+				{ label: qsTr("Custom"),			value: "custom",	info: qsTr("Custom model ensemble. This option allows you to specify a custom model ensemble for the publication bias adjustment.")},
+				{ label: qsTr("None"),				value: "none",		info: qsTr("No publication bias adjustment.")}
+			]
 		}
 
 		DropDown
@@ -296,20 +278,13 @@ Form
 			analysisType:			"normal"
 		}
 
-		// moderation (continuous) prior
-		MA.RobustBayesianMetaAnalysisPriorsContinuousModerators
+		// moderation prior
+		MA.RobustBayesianMetaAnalysisPriorsModerators
 		{
 			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0
 			Layout.preferredWidth:	parent.width
 			componentType:			"alternative"
-		}
-
-		// moderation (factor) prior
-		MA.RobustBayesianMetaAnalysisPriorsFactorModerators
-		{
-			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0
-			Layout.preferredWidth:	parent.width
-			componentType:			"alternative"
+			predictorsList:			predictors
 		}
 
 		// bias priors
@@ -356,20 +331,13 @@ Form
 			analysisType:			"normal"
 		}
 
-		// moderation (continuous) prior
-		MA.RobustBayesianMetaAnalysisPriorsContinuousModerators
+		// moderation prior
+		MA.RobustBayesianMetaAnalysisPriorsModerators
 		{
 			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0 && bayesianModelAveragingModerations.checked
 			Layout.preferredWidth:	parent.width
 			componentType:			"null"
-		}
-
-		// moderation (factor) prior
-		MA.RobustBayesianMetaAnalysisPriorsFactorModerators
-		{
-			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0 && bayesianModelAveragingModerations.checked
-			Layout.preferredWidth:	parent.width
-			componentType:			"null"
+			predictorsList:			predictors
 		}
 
 		// bias priors

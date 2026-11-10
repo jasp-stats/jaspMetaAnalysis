@@ -94,6 +94,13 @@
       if (is.null(priors[["prior_mods"]][[term]]) && is.null(termNull))
         .quitAnalysis(gettextf("At least one prior distribution for the %1$s moderator component has to be specified.", term))
     }
+
+    # RoBMA requires one contrast per factor across the main effect and the interactions containing the factor
+    contrasts <- .robmaFactorContrasts(options)
+    for (factor in names(contrasts)) {
+      if (length(contrasts[[factor]]) > 1)
+        .quitAnalysis(gettextf("The moderator prior distributions of the terms containing the factor %1$s use different contrasts. Specify the same contrast for all terms containing the factor (the main effect and its interactions).", factor))
+    }
   }
 
   if (.robmaIsOmitted(priors, "prior_bias") && .robmaIsOmitted(priors, "prior_bias_null"))
@@ -166,24 +173,46 @@
 }
 
 .robmaModeratorPriorRow         <- function(optionsPriors, term) {
-  return(optionsPriors[[which(sapply(optionsPriors, "[[", "value") == term)]])
+  # interaction terms are stored as vectors of their variables
+  terms <- vapply(optionsPriors, function(optionsPrior) paste(optionsPrior[["value"]], collapse = ":"), character(1))
+  return(optionsPriors[[which(terms == term)]])
 }
 
 .robmaIsFactorTerm              <- function(options, term) {
-  return(options[["predictors.types"]][options[["predictors"]] == term] == "nominal")
+  # factor terms and interactions with a factor use the factor prior distributions
+  variables <- strsplit(term, ":", fixed = TRUE)[[1]]
+  return(any(options[["predictors.types"]][options[["predictors"]] %in% variables] == "nominal"))
 }
 
 .robmaModeratorPrior            <- function(options, term, null) {
 
-  isFactor     <- .robmaIsFactorTerm(options, term)
-  optionsName  <- paste0("priorsModerators", if (isFactor) "Factor" else "Continuous")
-  optionsPrior <- .robmaModeratorPriorRow(options[[paste0(optionsName, if (null) "Null")]], term)
+  optionsPrior <- .robmaModeratorPriorRow(options[[if (null) "priorsModeratorsNull" else "priorsModerators"]], term)
 
   # point null hypotheses of factors follow the contrast of the alternative hypothesis
-  if (null && isFactor && optionsPrior[["type"]] %in% c("spike", "spike0"))
-    optionsPrior[["contrast"]] <- .robmaModeratorPriorRow(options[[optionsName]], term)[["contrast"]]
+  if (null && .robmaIsFactorTerm(options, term) && optionsPrior[["type"]] %in% c("spike", "spike0"))
+    optionsPrior[["contrast"]] <- .robmaModeratorPriorRow(options[["priorsModerators"]], term)[["contrast"]]
 
   return(optionsPrior)
+}
+
+.robmaFactorContrasts           <- function(options) {
+
+  # contrasts of the (not omitted) custom moderator prior distributions of each factor, across all terms containing the factor
+  factors   <- options[["predictors"]][options[["predictors.types"]] == "nominal"]
+  contrasts <- sapply(factors, function(factor) character(), simplify = FALSE)
+
+  for (term in .robmaModeratorTerms(options)) {
+    termFactors <- intersect(strsplit(term, ":", fixed = TRUE)[[1]], factors)
+    for (null in c(FALSE, if (options[["bayesianModelAveragingModerations"]]) TRUE)) {
+      optionsPrior <- .robmaModeratorPrior(options, term, null)
+      if (optionsPrior[["type"]] == "none")
+        next
+      for (factor in termFactors)
+        contrasts[[factor]] <- union(contrasts[[factor]], optionsPrior[["contrast"]])
+    }
+  }
+
+  return(contrasts)
 }
 
 .robmaNamedListCall             <- function(x) {

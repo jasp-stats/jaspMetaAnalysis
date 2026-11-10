@@ -181,19 +181,7 @@
     return(TRUE)
 
   # custom treatment and independent contrasts of the fitted (not omitted) moderator priors do not center the intercept
-  for (term in .robmaModeratorTerms(options)) {
-    if (!.robmaIsFactorTerm(options, term))
-      next
-    optionsPriors <- list(.robmaModeratorPrior(options, term, null = FALSE))
-    if (options[["bayesianModelAveragingModerations"]])
-      optionsPriors <- c(optionsPriors, list(.robmaModeratorPrior(options, term, null = TRUE)))
-    for (optionsPrior in optionsPriors) {
-      if (optionsPrior[["type"]] != "none" && optionsPrior[["contrast"]] %in% c("treatment", "independent"))
-        return(FALSE)
-    }
-  }
-
-  return(TRUE)
+  return(!any(unlist(.robmaFactorContrasts(options)) %in% c("treatment", "independent")))
 }
 
 .robmaGetEstimatedMarginalMeansOptions <- function(options){
@@ -257,7 +245,9 @@
   return(unname(sapply(varNames, function(varName) {
     if (varName %in% c("intrcpt", "intercept", "mu"))
       return(if (.maIsMetaregression(options)) gettext("Intercept") else varName)
-    return(varName)
+    # interaction terms are separated by ':' (the factor level labels in brackets, e.g., '[dif: 1]', are kept)
+    term <- sub("\\[.*$", "", varName)
+    return(paste0(gsub(":", jaspBase::interactionSymbol, term, fixed = TRUE), substring(varName, nchar(term) + 1)))
   })))
 }
 

@@ -108,7 +108,7 @@
 
     # get the variable container
     if (is.null(tempContainer[[selectedVariables[[i]]]])) {
-      tempVariableContainer <- createJaspContainer(title = selectedVariables[[i]])
+      tempVariableContainer <- createJaspContainer(title = gsub(":", jaspBase::interactionSymbol, selectedVariables[[i]], fixed = TRUE))
       tempContainer[[selectedVariables[[i]]]] <- tempVariableContainer
     } else {
       tempVariableContainer <- tempContainer[[selectedVariables[[i]]]]
