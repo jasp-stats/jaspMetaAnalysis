@@ -41,7 +41,7 @@ Form
 	"- Gronau QF, Heck DW, Berkhout SW, Haaf JM, & Wagenmakers EJ (2021). A primer on Bayesian model-averaged meta-analysis.” _Advances in Methods and Practices in Psychological Science, 4_(3), 25152459211031256. https://doi.org/10.1177/25152459211031256\n" +
 	"- Maier M, Bartoš F, Wagenmakers EJ (2023). “Robust Bayesian meta-analysis: Addressing publication bias with model-averaging.” _Psychological Methods, 28_(1), 107–122. https://doi.org/10.1037/met0000405\n" +
 	"- van Erp S, Verhagen J, Grasman RP, Wagenmakers EJ (2017). “Estimates of between-study heterogeneity for 705 meta-analyses reported in Psychological Bulletin from 1990–2013.” _Journal of Open Psychology Data, 5_(1), 1–5. https://doi.org/10.5334/jopd.33\n" +
-    "- Bartoš F, Maier M, (2025) _RoBMA: An R package for robust Bayesian meta-analyses_. R package version 3.5.0 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
+    "- Bartoš F, Maier M, (2026) _RoBMA: Robust Bayesian meta-analyses_. R package version 4.1.1 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
 	"## " + qsTr("R Packages") + "\n" +
 	"- RoBMA"
 
@@ -167,13 +167,18 @@ Form
 			label:		qsTr("Effect size and heterogeneity")
 			info:		qsTr("Specify the type of prior distributions for the effect size and heterogeneity.")
 			values: 
-				if (effectSizeMeasure.value === "SMD" || effectSizeMeasure.value === "fishersZ" || effectSizeMeasure.value === "logOR")
+				if (effectSizeMeasure.value === "SMD" || effectSizeMeasure.value === "logOR" || effectSizeMeasure.value === "logRR" || effectSizeMeasure.value === "logHR")
 					[
-						{ label: qsTr("Default"),		value: "default",		info: qsTr("Use default prior distributions for the effect size and heterogeneity based on Bartoš et al. (2022).")},
-						{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2021)")},
+						{ label: qsTr("Default"),		value: "default",		info: qsTr("Use the default prior distributions of the RoBMA R package for the effect size, heterogeneity, and moderators. The prior distributions are scaled according to the unit information standard deviation of the effect size measure.")},
+						{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2021, 2023).")},
 						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
 					]
-				else if (effectSizeMeasure.value === "logRR" || effectSizeMeasure.value === "logHR" || effectSizeMeasure.value === "RD")
+				else if (effectSizeMeasure.value === "fishersZ")
+					[
+						{ label: qsTr("Default"),		value: "default",		info: qsTr("Use the default prior distributions of the RoBMA R package for the effect size, heterogeneity, and moderators. The prior distributions are scaled according to the unit information standard deviation of the effect size measure.")},
+						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
+					]
+				else if (effectSizeMeasure.value === "RD")
 					[
 						{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2023).")},
 						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}

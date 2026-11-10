@@ -403,7 +403,7 @@
     if (.maIsClassical(options)) {
       effectSizeName <- gettext("pooled effect")
     } else {
-      effectSizeName <- gettext("adjusted effect")
+      effectSizeName <- if (.robmaIsMetaregressionCentered(options)) gettext("adjusted effect") else gettext("effect intercept")
     }
   } else {
     effectSizeName <- gettext("pooled effect")
@@ -469,8 +469,10 @@
         gettext("The pooled effect size corresponds to the weighted average effect across studies.")
       }
       messages <- c(messages, message)
-    } else {
+    } else if (.robmaIsMetaregressionCentered(options)) {
       messages <- c(messages, gettext("The adjusted effect corresponds to the averaged effect size estimate across the levels of all moderators."))
+    } else {
+      messages <- c(messages, gettext("The effect intercept corresponds to the effect size at the mean of the continuous moderators and the reference level of factors with treatment contrasts (factors with independent contrasts are omitted)."))
     }
   }
 

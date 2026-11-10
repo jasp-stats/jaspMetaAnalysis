@@ -1,6 +1,8 @@
 # Robust Bayesian meta-analysis shared helpers.
 #
-# Containers, predicates, names, table rows, formatting, and warnings.
+# Containers, predicates, names, inclusion summaries, formatting, and warnings.
+
+# Containers ----
 
 .robmaExtractModelSummaryContainer           <- function(jaspResults) {
 
@@ -51,7 +53,7 @@
 
   # create the output container
   estimatedMarginalMeansContainer <- createJaspContainer(gettext("Estimated Marginal Means Summary"))
-  estimatedMarginalMeansContainer$dependOn(c(.robmaDependencies, "confidenceIntervals", "confidenceIntervalsLevel", "includeFullDatasetInSubgroupAnalysis"))
+  estimatedMarginalMeansContainer$dependOn(c(.robmaDependencies, "confidenceIntervals", "confidenceIntervalsLevel", "includeFullDatasetInSubgroupAnalysis", "conditionalEstimates"))
   estimatedMarginalMeansContainer$position <- 5
   jaspResults[["estimatedMarginalMeansContainer"]] <- estimatedMarginalMeansContainer
 
@@ -79,7 +81,7 @@
 
   # create the output container
   diagnosticsContainer <- createJaspContainer(gettext("Diagnostics"))
-  diagnosticsContainer$dependOn(.robmaDependencies)
+  diagnosticsContainer$dependOn(c(.robmaDependencies, "includeFullDatasetInSubgroupAnalysis"))
   diagnosticsContainer$position <- 9
   jaspResults[["diagnosticsContainer"]] <- diagnosticsContainer
 
@@ -93,24 +95,100 @@
 
   # create the output container
   diagnosticsSubContainer <- createJaspContainer(title)
-  diagnosticsSubContainer$dependOn(dependencies)
+  if (length(dependencies) > 0)
+    diagnosticsSubContainer$dependOn(dependencies)
   diagnosticsSubContainer$position <- position
   diagnosticsContainer[[parameter]] <- diagnosticsSubContainer
 
   return(diagnosticsSubContainer)
 }
 
-.robmaIsMetaregressionCentered         <- function(options){
+# Model predicates ----
+# (determined from the GUI settings so that they are available before the model is fitted)
+
+.robmaHasPublicationBias               <- function(options) {
+  return(options[["analysis"]] == "RoBMA" && options[["publicationBiasAdjustment"]] != "none")
+}
+
+.robmaHasBiasPriorType                 <- function(options, type) {
+
+  if (!.robmaHasPublicationBias(options))
+    return(FALSE)
+
+  if (options[["publicationBiasAdjustment"]] != "custom")
+    return(switch(
+      type,
+      "weightfunction" = options[["publicationBiasAdjustment"]] %in% c("PSMA", "original"),
+      "pet"            = options[["publicationBiasAdjustment"]] %in% c("PSMA", "PP"),
+      "peese"          = options[["publicationBiasAdjustment"]] %in% c("PSMA", "PP")
+    ))
+
+  optionsName  <- switch(
+    type,
+    "weightfunction" = "priorsBiasSelectionModels",
+    "pet"            = "priorsBiasPet",
+    "peese"          = "priorsBiasPeese"
+  )
+  optionsPriors <- c(
+    options[[optionsName]],
+    if (options[["bayesianModelAveragingPublicationBias"]]) options[[paste0(optionsName, "Null")]]
+  )
+
+  return(any(sapply(optionsPriors, "[[", "type") != "none"))
+}
+
+.robmaHasWeightfunction                <- function(options) {
+  return(.robmaHasBiasPriorType(options, "weightfunction"))
+}
+
+.robmaHasPetPeese                      <- function(options) {
+  return(.robmaHasBiasPriorType(options, "pet") || .robmaHasBiasPriorType(options, "peese"))
+}
+
+.robmaHasPet                           <- function(options) {
+  return(.robmaHasBiasPriorType(options, "pet"))
+}
+
+.robmaHasPeese                         <- function(options) {
+  return(.robmaHasBiasPriorType(options, "peese"))
+}
+
+.robmaHasHeterogeneity                 <- function(options) {
+
+  # default and informed prior distributions always include a heterogeneity component
+  if (!.robmaIsCustomPriors(options))
+    return(TRUE)
+
+  # custom heterogeneity is present unless all alternative prior distributions are a spike at zero
+  for (optionsPrior in options[["priorsHeterogeneity"]]) {
+    if (optionsPrior[["type"]] == "none")
+      next
+    if (optionsPrior[["type"]] == "spike" && .robmaEvalOptionsToPriors(optionsPrior)[["x0"]] == 0)
+      next
+    return(TRUE)
+  }
+
+  return(FALSE)
+}
+
+.robmaIsMetaregressionCentered         <- function(options) {
 
   if (!.maIsMetaregression(options))
     return(FALSE)
 
-  priors          <- attr(options, "priors")
-  priorModerators <- priors[["moderators"]]
+  # the default and informed prior distributions use mean difference contrasts
+  if (!.robmaIsCustomPriors(options))
+    return(TRUE)
 
-  for (priorModerator in priorModerators) {
-    for (i in seq_along(priorModerator)) {
-      if (BayesTools::is.prior.treatment(priorModerator[[i]]) || BayesTools::is.prior.independent(priorModerator[[i]]))
+  # custom treatment and independent contrasts of the fitted (not omitted) moderator priors do not center the intercept
+  for (term in .robmaModeratorTerms(options)) {
+    if (!.robmaIsFactorTerm(options, term))
+      next
+    optionsPriors <- list(.robmaModeratorPrior(options, term, null = FALSE))
+    if (options[["bayesianModelAveragingModerations"]])
+      optionsPriors <- c(optionsPriors, list(.robmaModeratorPrior(options, term, null = TRUE)))
+    for (optionsPrior in optionsPriors) {
+      if (optionsPrior[["type"]] != "none" && optionsPrior[["contrast"]] %in% c("treatment", "independent"))
         return(FALSE)
     }
   }
@@ -132,145 +210,60 @@
   )])
 }
 
-.robmaEstimatedMarginalMeansWarnings   <- function(fit, options, parameter) {
+# Summaries ----
 
-  if (parameter == "")
-    parameter <- "intercept"
+.robmaInclusionSummary                 <- function(fit, options, table) {
+  return(summary(
+    fit,
+    logBF = options[["bayesFactorType"]] == "LogBF10",
+    BF01  = options[["bayesFactorType"]] == "BF01"
+  )[[table]])
+}
 
-  messages <- NULL
+.robmaFitWarnings                      <- function(fit) {
+  # convergence warnings of the MCMC fit
+  return(fit[["fit"]][["warnings"]])
+}
 
-  if (options[["subgroup"]] == "") {
+.robmaAddSummaryWarnings               <- function(jaspTable, fit, options, getWarnings) {
 
-    tempFit      <- fit[[1]]
-    tempWarnings <- attr(tempFit, "warnings")
-    tempWarnings <- gsub("mu_", "", tempWarnings)
-    messages     <- tempWarnings[grep(parameter, tempWarnings)]
-
-  } else {
-    for (i in seq_along(fit)) {
-
-      tempFit      <- fit[[i]]
-      tempWarnings <- attr(tempFit, "warnings")
-      tempWarnings <- gsub("mu_", "", tempWarnings)
-      tempWarnings <- tempWarnings[grep(parameter, tempWarnings)]
-
-      if (length(tempWarnings) > 0) {
-        messages <- c(messages, sapply(tempWarnings, function(x) gettextf("Subgroup %1$s, %2$s", tempFit$subgroup[1], x)))
-      }
+  # RoBMA attaches notes to its summary tables (e.g., the precision of inclusion Bayes factors
+  # or the reason for an unavailable Bayes factor), the notes are forwarded as footnotes
+  for (i in seq_along(fit)[!sapply(fit, jaspBase::isTryError)]) {
+    for (warning in unique(getWarnings(fit[[i]]))) {
+      jaspTable$addFootnote(if (options[["subgroup"]] != "") gettextf("Subgroup '%1$s': %2$s", attr(fit[[i]], "subgroup"), warning) else warning)
     }
   }
 
-  if (parameter == "intercept")
-    messages <- messages[!grepl("do not span", messages)]
-
-  return(messages)
+  return()
 }
 
-.robmaComponentNames      <- function(component, options) {
+# Names ----
+
+.robmaComponentNames                   <- function(component, options) {
   return(switch(
     tolower(component),
-    "effectsize"    = if (.maIsMetaregression(options) && .robmaIsMetaregressionCentered(options)) gettext("Adjusted effect") else if (.maIsMetaregression(options)) gettext("Effect intercept") else gettext("Pooled effect"),
-    "effect"        = if (.maIsMetaregression(options) && .robmaIsMetaregressionCentered(options)) gettext("Adjusted effect") else if (.maIsMetaregression(options)) gettext("Effect intercept") else gettext("Pooled effect"),
-    "heterogeneity" = gettext("Heterogeneity"),
-    "bias"          = gettext("Publication bias"),
-    "baseline"      = gettext("Baseline")
+    "effectsize"       = ,
+    "effect"           = if (.maIsMetaregression(options) && .robmaIsMetaregressionCentered(options)) gettext("Adjusted effect") else if (.maIsMetaregression(options)) gettext("Effect intercept") else gettext("Pooled effect"),
+    "heterogeneity"    = gettext("Heterogeneity"),
+    "bias"             = ,
+    "publication bias" = gettext("Publication bias"),
+    "baseline"         = gettext("Base rate"),
+    component
   ))
 }
 
-.robmaVariableNames       <- function(varNames, variables) {
-
-  return(sapply(varNames, function(varName){
-
-    if (varName %in% c("intrcpt", "intercept"))
-      return(gettext("Intercept"))
-    #     # TODO: figure out how to handle this when interactions are present
-    #     # (will need ignoring inside of square brackets for [dif: A] or [A])
-    #     for (vn in variables) {
-    #       inf <- regexpr(vn, varName, fixed = TRUE)
-    #
-    #       if (inf[1] != -1) {
-    #         varName <- paste0(
-    #           substr(varName, 0, inf[1] - 1),
-    #           substr(varName, inf[1], inf[1] + attr(inf, "match.length") - 1),
-    #           " (",
-    #           substr(varName, inf[1] + attr(inf, "match.length"), nchar(varName))
-    #         )
-    #       }
-    #
-    #     }
-    #
-    #     varName <- gsub(":", paste0(")", jaspBase::interactionSymbol), varName, fixed = TRUE)
-    #     varName <- paste0(varName, ")")
-    #     varName <- gsub(" ()", "", varName, fixed = TRUE)
-    #     varName <- gsub(" (/", "/", varName, fixed = TRUE)
-
+.robmaVariableNames                    <- function(varNames, options) {
+  return(unname(sapply(varNames, function(varName) {
+    if (varName %in% c("intrcpt", "intercept", "mu"))
+      return(if (.maIsMetaregression(options)) gettext("Intercept") else varName)
     return(varName)
-
-  }))
+  })))
 }
 
-.robmaHasHeterogeneity    <- function(options) {
+# Bayes factors ----
 
-  priors <- attr(options, "priors")
-
-  for (i in seq_along(priors[["heterogeneity"]])) {
-    if (priors[["heterogeneity"]][[i]][["distribution"]] != "point" ||
-        (priors[["heterogeneity"]][[i]][["distribution"]] == "point" && priors[["heterogeneity"]][[i]][["parameters"]][["location"]] != 0))
-      return(TRUE)
-  }
-
-  return(FALSE)
-}
-
-.robmaHasWeightfunction   <- function(options) {
-
-  priors <- attr(options, "priors")
-
-  for (i in seq_along(priors[["bias"]])) {
-    if (BayesTools::is.prior.weightfunction(priors[["bias"]][[i]]))
-      return(TRUE)
-  }
-
-  return(FALSE)
-}
-
-.robmaHasPetPeese         <- function(options) {
-
-  priors <- attr(options, "priors")
-
-  for (i in seq_along(priors[["bias"]])) {
-    if (BayesTools::is.prior.PET(priors[["bias"]][[i]]) || BayesTools::is.prior.PEESE(priors[["bias"]][[i]]))
-      return(TRUE)
-  }
-
-  return(FALSE)
-}
-
-.robmaHasPet              <- function(options) {
-
-  priors <- attr(options, "priors")
-
-  for (i in seq_along(priors[["bias"]])) {
-    if (BayesTools::is.prior.PET(priors[["bias"]][[i]]))
-      return(TRUE)
-  }
-
-  return(FALSE)
-}
-
-.robmaHasPeese            <- function(options) {
-
-  priors <- attr(options, "priors")
-
-  for (i in seq_along(priors[["bias"]])) {
-    if (BayesTools::is.prior.PEESE(priors[["bias"]][[i]]))
-      return(TRUE)
-  }
-
-  return(FALSE)
-}
-
-.robmaAddBfColumn         <- function(tempTable, options) {
+.robmaAddBfColumn                      <- function(tempTable, options) {
 
   titleBF <- switch(
     options[["bayesFactorType"]],
@@ -284,7 +277,20 @@
   return()
 }
 
-.robmaPrintBf             <- function(bf) {
+.robmaHasLargeBayesFactor              <- function(bf, options) {
+
+  # converts the displayed Bayes factors to the log scale
+  logBf <- switch(
+    options[["bayesFactorType"]],
+    "BF10"    = log(bf),
+    "BF01"    = -log(bf),
+    "LogBF10" = bf
+  )
+
+  return(any(abs(logBf) > log(100), na.rm = TRUE))
+}
+
+.robmaPrintBf                          <- function(bf) {
 
   bf <- sapply(bf, function(x) {
     if (is.na(x)) {
@@ -293,15 +299,13 @@
       return("\U221E")
     } else if (is.infinite(x) && x < 0) {
       return("-\U221E")
-    } else if (x < 1) {
+    } else if (abs(x) < 1) {
       return(sprintf("%1$.3f", x))
-    } else if (x < 10) {
+    } else if (abs(x) < 10) {
       return(sprintf("%1$.2f", x))
-    } else if (x < 100) {
+    } else if (abs(x) < 100) {
       return(sprintf("%1$.1f", x))
-    } else if (x < 100) {
-      return(sprintf("%1$.1f", x))
-    } else if (x < 1e5){
+    } else if (abs(x) < 1e5) {
       return(sprintf("%1$.0f", x))
     } else {
       return(sprintf("%1$.3g", x))
@@ -310,7 +314,7 @@
   return(bf)
 }
 
-.robmaPrintBfTest         <- function(out, options) {
+.robmaPrintBfTest                      <- function(out, options) {
 
   bfText <- switch(
     options[["bayesFactorType"]],
@@ -319,13 +323,58 @@
     "LogBF10" = "logBF\U2081\U2080"
   )
 
-  return(sprintf("%1$s = %2$s", bfText, .robmaPrintBf(out[["bf"]])))
+  # e.g., tests of terms without an alternative hypothesis
+  if (is.null(out[["bf"]]) || is.na(out[["bf"]][1]))
+    return(gettextf("%1$s not available", bfText))
+
+  # Bayes factors of components whose posterior samples stayed in one hypothesis are bounds
+  bound <- if (!is.null(out[["bfBound"]]) && !is.na(out[["bfBound"]][1]) && out[["bfBound"]][1] != "") out[["bfBound"]][1] else "="
+
+  return(sprintf("%1$s %2$s %3$s", bfText, bound, .robmaPrintBf(out[["bf"]])))
 }
 
-.robmaPrintTest           <- function(fit, options, component, includeName = TRUE) {
+.robmaDropHelperColumns                <- function(rows) {
+  # columns used only for building footnotes are not part of the table output
+  if (is.null(rows))
+    return(rows)
+  return(rows[, !colnames(rows) %in% c("bfBound", "predictionIntervalFromSamples"), drop = FALSE])
+}
+
+.robmaBfBound                          <- function(bf) {
+  # the bound operators ('>' or '<') of the RoBMA inclusion Bayes factors, already inverted for BF01
+  bound <- attr(bf, "bound_operator")
+  if (is.null(bound))
+    return(rep("", length(bf)))
+  return(ifelse(is.na(bound), "", bound))
+}
+
+.robmaAddBfBoundFootnotes              <- function(jaspTable, rows, labelColumn, options) {
+
+  if (is.null(rows) || is.null(rows[["bfBound"]]) || !any(rows[["bfBound"]] != "", na.rm = TRUE))
+    return()
+
+  bounded <- rows[!is.na(rows[["bfBound"]]) & rows[["bfBound"]] != "", , drop = FALSE]
+  labels  <- if (is.null(labelColumn)) rep("", nrow(bounded)) else paste0(bounded[[labelColumn]], ": ")
+  if (options[["subgroup"]] != "" && !is.null(bounded[["subgroup"]]))
+    labels <- paste0(gettextf("Subgroup '%1$s'", bounded[["subgroup"]]), ", ", labels)
+
+  tests <- vapply(seq_len(nrow(bounded)), function(i) .robmaPrintBfTest(bounded[i, , drop = FALSE], options), character(1))
+  jaspTable$addFootnote(gettextf(
+    "The posterior samples did not visit both hypotheses, the Bayes factor is only bounded by the number of posterior samples (%1$s).",
+    paste0(labels, tests, collapse = "; ")
+  ))
+
+  return()
+}
+
+.robmaPrintTest                        <- function(fit, options, component, includeName = TRUE) {
 
   out <- .robmaRowTests(fit, options)
   out <- out[out$test == .robmaComponentNames(component, options),, drop = FALSE]
+
+  # components without model averaging have no test
+  if (nrow(out) == 0)
+    return("")
 
   if (includeName) {
     return(sprintf("%1$s: %2$s", out[["test"]], .robmaPrintBfTest(out, options)))
@@ -334,22 +383,22 @@
   }
 }
 
-.robmaPrintPooledEstimate <- function(fit, options, digits, parameter, conditional) {
+.robmaPrintPooledEstimate              <- function(fit, options, digits, parameter, conditional) {
 
-  options[["heterogeneityTau"]]    <- parameter == "tau"
-  options[["heterogeneityTau2"]]   <- parameter == "tau2"
-  options[["heterogeneityI2"]]     <- parameter == "I2"
-  options[["heterogeneityH2"]]     <- parameter == "H2"
+  heterogeneity <- try(.robmaComputeHeterogeneity(fit, options, conditional), silent = TRUE)
 
-  out <- .robmaRowPooledEstimates(fit, options, conditional)
-  out <- out[rownames(out) == switch(
+  label <- switch(
     parameter,
-    "effect" = "effectSize",
-    "tau"    = "heterogeneityTau",
-    "tau2"   = "heterogeneityTau2",
-    "I2"     = "heterogeneityI2",
-    "H2"     = "heterogeneityH2"
-  ),,drop = FALSE]
+    "tau"  = "\U1D70F",
+    "tau2" = "\U1D70F\U00B2",
+    "I2"   = "I\U00B2",
+    "H2"   = "H\U00B2"
+  )
+
+  if (jaspBase::isTryError(heterogeneity))
+    return(gettextf("%1$s: not available", label))
+  if (!parameter %in% rownames(heterogeneity))
+    return(gettextf("%1$s: available only for the model-averaged estimates", label))
 
   return(sprintf(paste0(
     "%1$s  = ",
@@ -359,9 +408,9 @@
     ", ",
     "%4$.", digits, "f",
     "]"
-  ), out$par, out$mean, out$lCi, out$uCi))
+  ), label, heterogeneity[parameter, "mean"], heterogeneity[parameter, "lCi"], heterogeneity[parameter, "uCi"]))
 }
 
-.robmaLargeBayesFactorWarning <- function() {
+.robmaLargeBayesFactorWarning          <- function() {
   return(gettext("Large Bayes factors, i.e., BF > 100 or BF < 1/100, might be computationally unstable (a small change in posterior inclusion probability corresponds to a very large change in the Bayes factor). Consider increasing the number of chains and posterior samples to obtain more stable estimates."))
 }

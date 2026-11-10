@@ -36,7 +36,7 @@ Form
 	"- Bartoš F, Otte WM, Gronau QF, Timmers B, Ly A, Wagenmakers EJ (2023). “Empirical prior distributions for Bayesian meta-analyses of binary and time to event outcomes.” _arXiv Preprint_ https://doi.org/10.48550/arXiv.2306.11468\n" + 
 	"- Bartoš F, Maier M, Stanley TD, Wagenmakers EJ (2025). “Robust Bayesian meta-regression: Model-averaged moderation analysis in the presence of publication bias.” _Psychological Methods_.  https://doi.org/10.1037/met0000737\n" +
 	"- Bartoš F, Maier M, Wagenmakers EJ (2026). “Robust Bayesian multilevel meta-analysis: Adjusting for publication bias in the presence of dependent effect sizes”  _Behavior Research Methods 58_(165) https://doi.org/10.3758/s13428-026-03023-y\n" +
-    "- Bartoš F, Maier M, (2025) _RoBMA: An R package for robust Bayesian meta-analyses_. R package version 3.5.0 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
+    "- Bartoš F, Maier M, (2026) _RoBMA: Robust Bayesian meta-analyses_. R package version 4.1.1 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
 	"## " + qsTr("R Packages") + "\n" +
 	"- RoBMA"
 
@@ -160,8 +160,8 @@ Form
 			info:		qsTr("Specify the type of prior distributions for the effect size and heterogeneity.")
 			values: 
 			[
-				{ label: qsTr("Default"),		value: "default",		info: qsTr("Use default prior distributions for the effect size and heterogeneity based on Bartoš et al. (2022).")},
-				{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2021)")},
+				{ label: qsTr("Default"),		value: "default",		info: qsTr("Use the default prior distributions of the RoBMA R package for the effect size, heterogeneity, and moderators of log odds ratios.")},
+				{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2023).")},
 				{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
 			]
 		}
@@ -241,7 +241,7 @@ Form
 			componentType:			"alternative"
 		}
 
-		// baseline prior
+		// base rate prior (the same in all models)
 		MA.RobustBayesianMetaAnalysisBaseline
 		{
 			Layout.preferredWidth:	parent.width
@@ -284,12 +284,6 @@ Form
 			componentType:			"null"
 		}
 
-		// baseline prior
-		MA.RobustBayesianMetaAnalysisBaseline
-		{
-			Layout.preferredWidth:	parent.width
-			componentType:			"priorsBaselineNull"
-		}
 	}
 
 	//// Inference Section ////

@@ -744,6 +744,30 @@ Upgrades
 		ChangeRename { condition: function(options) { return options["forestPlotRelativeSizeMiddlePanel"] !== undefined && options["forestPlotSizePlotArea"] === undefined; }; from: "forestPlotRelativeSizeMiddlePanel"; to: "forestPlotSizePlotArea" }
 		ChangeRename { condition: function(options) { return options["forestPlotRelativeSizeRightPanel"] !== undefined && options["forestPlotSizeRightPanel"] === undefined; }; from: "forestPlotRelativeSizeRightPanel"; to: "forestPlotSizeRightPanel" }
 	}
+
+	Upgrade
+	{
+		functionName:	"BayesianBinomialMetaAnalysis"
+		fromVersion:	"0.99.0"
+		toVersion:		"0.99.1"
+
+		// RoBMA 4 uses a single base rate prior distribution shared by all models instead of the null and alternative baseline prior distributions
+		ChangeJS
+		{
+			condition: function(options) { return options["priorsBaselineNull"] !== undefined; }
+			name: "priorsBaseline"
+			jsFunction: function(options)
+			{
+				var priors = options["priorsBaselineNull"].length > 0 ? options["priorsBaselineNull"] : options["priorsBaseline"];
+				if (priors === undefined || priors.length === 0)
+					return [{ "name": "#", "type": "beta", "alpha": "1", "beta": "1", "truncationLower": "0", "truncationUpper": "1" }];
+				var prior = {};
+				for (var key in priors[0])
+					if (key !== "priorWeight")
+						prior[key] = priors[0][key];
+				return [prior];
+			}
+		}
+		ChangeRemove { condition: function(options) { return options["priorsBaselineNull"] !== undefined; }; name: "priorsBaselineNull" }
+	}
 }
-
-

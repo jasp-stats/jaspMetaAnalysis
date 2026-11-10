@@ -246,6 +246,13 @@
         conditional = options[["forestPlotConditionalEstimates"]]
       )
       tempTestText               <- .robmaPrintBfTest(tempTermTest, options)
+
+      # marginal means that RoBMA cannot compute (e.g., conditional on a component without an alternative hypothesis)
+      if (is.null(tempEstimatedMarginalMeans) || nrow(tempEstimatedMarginalMeans) == 0) {
+        state <- .forestPlotAppendAdditionalRow(state = state, label = gettextf("%1$s: not available", variable))
+        state <- .forestPlotAppendAdditionalSpacer(state)
+        next
+      }
     }
 
 
@@ -282,7 +289,10 @@
   }
 
   # add adjusted effect size estimate
+  # (RoBMA marginal means fix factors with treatment contrasts at their reference level, the intercept is then not an adjusted estimate)
   if (options[["forestPlotEstimatedMarginalMeansAdjustedEffectSizeEstimate"]]) {
+
+    adjustedEstimateLabel <- if (!classical && !.robmaIsMetaregressionCentered(options)) gettext("Intercept estimate") else gettext("Adjusted estimate")
 
     if (classical) {
       tempEstimatedMarginalMeans <- .maComputeMarginalMeansVariable(
@@ -300,12 +310,16 @@
         "intercept",
         conditional = options[["forestPlotConditionalEstimates"]]
       )
+      if (is.null(tempEstimatedMarginalMeans) || nrow(tempEstimatedMarginalMeans) == 0) {
+        state <- .forestPlotAppendAdditionalRow(state = state, label = gettextf("%1$s: not available", adjustedEstimateLabel))
+        return(.forestPlotFinalizeAdditionalSectionState(state))
+      }
       tempCoefficientTest <- .robmaPrintBfTest(tempEstimatedMarginalMeans[1,], options)
     }
 
     state <- .forestPlotAppendEstimateWithInterval(
       state                   = state,
-      label                   = gettext("Adjusted estimate"),
+      label                   = adjustedEstimateLabel,
       estimate                = tempEstimatedMarginalMeans,
       testText                = tempCoefficientTest,
       testPlacement           = coefficientTestPlacement,
@@ -440,7 +454,8 @@
   }
 
   if (options[["forestPlotPublicationBiasTest"]] &&
-      (!.maIsSelection(options) || .smHasPublicationBiasTest(fit))) {
+      (!.maIsSelection(options) || .smHasPublicationBiasTest(fit)) &&
+      (.maIsClassical(options) || (.robmaHasPublicationBias(options) && options[["bayesianModelAveragingPublicationBias"]]))) {
     state <- .forestPlotAppendAdditionalRow(
       state = state,
       label = if (.maIsSelection(options)) {
@@ -526,59 +541,46 @@
     )
 
     effectSizeName         <- gettext("Pooled effect")
-    tempPooledEstimate     <- .robmaComputePooledEffect(fit, options, conditional = options[["forestPlotConditionalEstimates"]])
-    tempPooledEstimate$est <- tempPooledEstimate$mean
+    tempPooledEstimate     <- try(.robmaComputePooledEffect(fit, options, conditional = options[["forestPlotConditionalEstimates"]]), silent = TRUE)
     tempTestText           <- .robmaPrintTest(fit, options, "effect", includeName = FALSE)
+    isMetaregression       <- .maIsMetaregression(options)
 
-    if (!.maIsMetaregression(options)) {
-
-      # only in nonmeta-regression models the pooled effect size matches the overall test
-      state <- .forestPlotAppendEstimateWithInterval(
-        state                   = state,
-        label                   = effectSizeName,
-        estimate                = tempPooledEstimate,
-        testText                = tempTestText,
-        testPlacement           = pooledEffectTestPlacement,
-        showPredictionIntervals = options[["forestPlotPredictionIntervals"]]
-      )
-
+    # estimates that RoBMA cannot compute (e.g., conditional on an effect component without an alternative hypothesis) are listed as not available
+    if (jaspBase::isTryError(tempPooledEstimate)) {
+      state <- .forestPlotAppendAdditionalRow(state = state, label = gettextf("%1$s: not available", effectSizeName))
     } else {
-
-
       # only in nonmeta-regression models the pooled effect size matches the overall test
+      tempPooledEstimate$est <- tempPooledEstimate$mean
       state <- .forestPlotAppendEstimateWithInterval(
         state                   = state,
         label                   = effectSizeName,
         estimate                = tempPooledEstimate,
-        testText                = "",
-        testPlacement           = list(right = FALSE, below = FALSE, left = FALSE),
+        testText                = if (isMetaregression) "" else tempTestText,
+        testPlacement           = if (isMetaregression) list(right = FALSE, below = FALSE, left = FALSE) else pooledEffectTestPlacement,
         showPredictionIntervals = options[["forestPlotPredictionIntervals"]]
       )
+    }
 
-      if (options[["forestPlotEffectSizePooledEstimateTest"]]) {
+    if (isMetaregression && options[["forestPlotEffectSizePooledEstimateTest"]]) {
 
-        # add adjusted effect size for meta-regression since they match the meta-analytic test
-        if (.robmaIsMetaregressionCentered(options)) {
-          tempTestEstimate     <- .robmaComputeAdjustedEffect(fit, options, conditional = options[["forestPlotConditionalEstimates"]])
-          tempTestEstimate$est <- tempPooledEstimate$mean
-          effectSizeName       <- gettext("Adjusted estimate")
-        } else {
-          tempTestEstimate     <- .robmaComputeInterceptEffect(fit, options, conditional = options[["forestPlotConditionalEstimates"]])
-          tempTestEstimate$est <- tempPooledEstimate$mean
-          effectSizeName       <- gettext("Intercept estimate")
-        }
+      # add the meta-regression intercept (the adjusted effect for centered contrasts) since it matches the meta-analytic test
+      # (prediction intervals are available only for the pooled effect)
+      effectSizeName   <- if (.robmaIsMetaregressionCentered(options)) gettext("Adjusted estimate") else gettext("Intercept estimate")
+      tempTestEstimate <- try(.robmaComputeInterceptEffect(fit, options, conditional = options[["forestPlotConditionalEstimates"]]), silent = TRUE)
 
+      if (jaspBase::isTryError(tempTestEstimate)) {
+        state <- .forestPlotAppendAdditionalRow(state = state, label = gettextf("%1$s: not available", effectSizeName))
+      } else {
+        tempTestEstimate$est <- tempTestEstimate$mean
         state <- .forestPlotAppendEstimateWithInterval(
           state                   = state,
           label                   = effectSizeName,
           estimate                = tempTestEstimate,
           testText                = tempTestText,
           testPlacement           = pooledEffectTestPlacement,
-          showPredictionIntervals = options[["forestPlotPredictionIntervals"]],
-          drawRectangle           = options[["forestPlotPredictionIntervals"]] && .robmaIsMetaregressionCentered(options)
+          showPredictionIntervals = FALSE
         )
       }
-
     }
   }
 

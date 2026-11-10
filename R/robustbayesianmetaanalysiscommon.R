@@ -22,31 +22,20 @@
 
 RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, state = NULL) {
 
-  # this is needed to register the contrasts till BayesTools is updated
-  contr.meandif     <<- BayesTools::contr.meandif
-  contr.orthonormal <<- BayesTools::contr.orthonormal
-  contr.independent <<- BayesTools::contr.independent
-
   # check for interactions
   .robmaCheckOptions(options)
 
-  # devel settings
-  # options[["advancedMcmcChains"]]     <- 2
-  # options[["advancedMcmcAdaptation"]] <- 500
-  # options[["advancedMcmcBurnin"]]     <- 1000
-  # options[["advancedMcmcSamples"]]    <- 2000
-
-  # attach priors to options
+  # attach the prior distribution arguments of the RoBMA call to options
   options <- .robmaAttachPriors(options)
 
-  # get priors and show model specification table
+  # show model specification table
   if (options[["showModelSpecification"]])
-    .robmaModelSpecificationTables(jaspResults, options)
+    .robmaModelSpecificationTables(jaspResults, dataset, options)
 
   # fit the model
   .maFitModel(jaspResults, dataset, options)
   .maUpdateFitModelDataset(jaspResults, dataset, options)
-  .robmaAddMarginalSummary(jaspResults, options)
+  .robmaAddMarginalMeans(jaspResults, options)
 
   # model summary
   .robmaOverallTestsTable(jaspResults, options)
@@ -90,7 +79,7 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
     .robmaPriorAndPosteriorPlot(jaspResults, options, "moderation")
   if (options[["priorAndPosteriorPlotWeightFunction"]] && .robmaHasWeightfunction(options))
     .robmaPriorAndPosteriorPlot(jaspResults, options, "weightFunction")
-  if (options[["priorAndPosteriorPlotPetPeese"]] && .robmaHasPetPeese(options))
+  if (options[["priorAndPosteriorPlotPetPeese"]] && .robmaHasPetPeese(options) && !.maIsMetaregression(options))
     .robmaPriorAndPosteriorPlot(jaspResults, options, "petPeese")
 
   # plots
@@ -132,7 +121,7 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
   "priorsEffect", "priorsEffectNull", "priorsHeterogeneity", "priorsHeterogeneityNull",
   "priorsModeratorsFactor", "priorsModeratorsFactorNull", "priorsModeratorsContinuous", "priorsModeratorsContinuousNull",
   "priorsBiasSelectionModels", "priorsBiasSelectionModelsNull", "priorsBiasPet", "priorsBiasPetNull", "priorsBiasPeese", "priorsBiasPeeseNull",
-  "priorsBaseline", "priorsBaselineNull",
+  "priorsBaseline",
 
   # MCMC settings
   "advancedMcmcAdaptation", "advancedMcmcBurnin", "advancedMcmcSamples", "advancedMcmcChains", "advancedMcmcThin",
@@ -144,13 +133,14 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
 
 .robmaCheckOptions <- function(options) {
 
-  if (length(options[["effectSizeModelTerms"]]) == 0)
-    return()
-
-  sapply(options[["effectSizeModelTerms"]], function(x) {
-    if (length(x[["components"]]) > 1)
+  for (term in options[["effectSizeModelTerms"]]) {
+    if (length(term[["components"]]) > 1)
       .quitAnalysis(gettext("Interaction terms are currently not possible in Bayesian meta-analyses."))
-  })
+  }
+
+  # the default PEESE prior distribution is scaled by the unit information standard deviation of the effect size measure
+  if (.robmaHasPublicationBias(options) && options[["publicationBiasAdjustment"]] %in% c("PSMA", "PP") && options[["effectSizeMeasure"]] %in% c("RD", "general"))
+    .quitAnalysis(gettext("The RoBMA-PSMA and RoBMA-PP publication bias adjustments scale the PEESE prior distribution by the unit information standard deviation of the effect size measure, which is unavailable for risk differences and general effect sizes. Select the RoBMA-original or a custom publication bias adjustment."))
 
   return()
 }
