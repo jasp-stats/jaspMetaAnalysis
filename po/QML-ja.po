@@ -6,7 +6,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Language: ja\n"
 "X-Qt-Contexts: true\n"
-"PO-Revision-Date: 2026-11-28 05:03+0000\n"
+"PO-Revision-Date: 2026-11-28 18:17+0000\n"
 "Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/"
 "jaspmetaanalysis-qml/ja/>\n"
@@ -2235,7 +2235,7 @@ msgstr "DerSimonian-Laird法"
 
 msgctxt "FunnelPlot|"
 msgid "Hedges"
-msgstr "ヘッジ(Hedges)"
+msgstr "ヘッジズ(Hedges)"
 
 msgctxt "FunnelPlot|"
 msgid "Hunter-Schmidt"
@@ -3049,7 +3049,7 @@ msgstr "DerSimonian-Laird法"
 
 msgctxt "PredictionPerformanceInference|"
 msgid "Hedges"
-msgstr "ヘッジ(Hedges)"
+msgstr "ヘッジズ(Hedges)"
 
 msgctxt "PredictionPerformanceInference|"
 msgid "Hunter-Schmidt"
@@ -3638,7 +3638,7 @@ msgstr "標準化平均差"
 
 msgctxt "BayesianMetaAnalysis|"
 msgid "Standardized mean difference such as Cohen's d, Hedge's g"
-msgstr "コーエンのdやヘッジのgなどの標準化平均差"
+msgstr "コーエンのdやヘッジズのgなどの標準化平均差"
 
 msgctxt "BayesianMetaAnalysis|"
 msgid "Fisher's z"
@@ -5876,7 +5876,7 @@ msgstr "標準化平均差"
 
 msgctxt "RobustBayesianMetaAnalysis|"
 msgid "Standardized mean difference such as Cohen's d, Hedge's g"
-msgstr "コーエンのdやヘッジのgなどの標準化平均差"
+msgstr "コーエンのdやヘッジズのgなどの標準化平均差"
 
 msgctxt "RobustBayesianMetaAnalysis|"
 msgid "Fisher's z"
@@ -8517,7 +8517,7 @@ msgstr "DerSimonian-Laird法"
 
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Hedges"
-msgstr "ヘッジ(Hedges)"
+msgstr "ヘッジズ(Hedges)"
 
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Hunter-Schmidt"
@@ -10268,7 +10268,7 @@ msgstr "もとのアウトカムの尺度での平均差"
 
 msgctxt "ClassicalNetworkMetaAnalysis|"
 msgid "Standardized mean difference such as Cohen's d or Hedges' g"
-msgstr "コーエンのdやヘッジのgなどの標準化平均差"
+msgstr "コーエンのdやヘッジズのgなどの標準化平均差"
 
 msgctxt "ClassicalNetworkMetaAnalysis|"
 msgid "Fisher's z"
