@@ -713,10 +713,17 @@
       newscale  = contrastMatrixHeterogeneity,
       level     = 100 * options[["confidenceIntervalsLevel"]]
     )
-    computedContrastsTests <- anova(
-      fit,
-      Z         = contrastMatrixHeterogeneity,
-      adjust    = .maGetPValueAdjustment(options[["contrastsEffectSizePValueAdjustment"]])
+
+    # Test rows separately because metafor errors on rank-deficient Z matrices.
+    # https://github.com/wviechtb/metafor/issues/110
+    contrastTests <- lapply(seq_len(nrow(contrastMatrixHeterogeneity)), function(i) {
+      anova(fit, Z = contrastMatrixHeterogeneity[i, , drop = FALSE])
+    })
+    adjustment <- .maGetPValueAdjustment(options[["contrastsHeterogeneityPValueAdjustment"]])
+    computedContrastsTests <- list(
+      zval = vapply(contrastTests, `[[`, numeric(1), "zval"),
+      pval = stats::p.adjust(vapply(contrastTests, `[[`, numeric(1), "pval"), method = adjustment),
+      ddf  = fit[["ddf.alpha"]]
     )
 
     # neither link or tau transformation cannot be applied
@@ -899,7 +906,7 @@
       messages <- c(messages, gettext("Contrasts of estimated marginal means cannot be transformed via the heterogeneity transformation. As such, the contrasts are summarized as \U1D70F\U00B2."))
     }
 
-    if (options[["contrastsEffectSizePValueAdjustment"]] != "none") {
+    if (options[["contrastsHeterogeneityPValueAdjustment"]] != "none") {
       messages <- c(messages, gettextf("Contrasts of estimated marginal means are adjusted for multiple comparisons using %1$s correction.", .maGetOptionsNamePValueAdjustment(options[["contrastsHeterogeneityPValueAdjustment"]])))
     }
   }
