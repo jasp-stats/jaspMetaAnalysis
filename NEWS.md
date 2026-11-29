@@ -13,6 +13,12 @@
 >   * **Deprecated / Removed:** Outdated analyses, options, or legacy code.
 
 ---
+# jaspMetaAnalysis 0.99.1
+## Fixes
+* Test heterogeneity contrasts one row at a time to work around metafor #110.
+* Pooled-effect prediction intervals of location-scale models without effect size moderators use τ², the confidence level, and the t/Knapp-Hartung critical value.
+* Update readme and references
+
 # jaspMetaAnalysis 0.99.0
 ## Added
 * Added Classical Network Meta-Analysis (netmeta): contrast- and arm-based input, network plot, league table, treatment ranking, inconsistency assessment, comparison-adjusted funnel plot, network meta-regression, subgroup analysis, rare-event methods, and component network meta-analysis.
@@ -30,7 +36,6 @@
 * Saving the computed variance-covariance matrix reports an error when the file cannot be written.
 * Failed models are reported without the internal function call; models with too few estimates say so.
 * Forest plot predicted effects are unavailable when the study information is aggregated.
-* Pooled-effect prediction intervals of location-scale models without effect size moderators use τ², the confidence level, and the t/Knapp-Hartung critical value.
 
 # jaspMetaAnalysis 0.98.0
 ## Changed
