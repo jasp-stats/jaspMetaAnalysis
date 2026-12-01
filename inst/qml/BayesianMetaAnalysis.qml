@@ -41,7 +41,7 @@ Form
 	"- Gronau QF, Heck DW, Berkhout SW, Haaf JM, & Wagenmakers EJ (2021). A primer on Bayesian model-averaged meta-analysis.” _Advances in Methods and Practices in Psychological Science, 4_(3), 25152459211031256. https://doi.org/10.1177/25152459211031256\n" +
 	"- Maier M, Bartoš F, Wagenmakers EJ (2023). “Robust Bayesian meta-analysis: Addressing publication bias with model-averaging.” _Psychological Methods, 28_(1), 107–122. https://doi.org/10.1037/met0000405\n" +
 	"- van Erp S, Verhagen J, Grasman RP, Wagenmakers EJ (2017). “Estimates of between-study heterogeneity for 705 meta-analyses reported in Psychological Bulletin from 1990–2013.” _Journal of Open Psychology Data, 5_(1), 1–5. https://doi.org/10.5334/jopd.33\n" +
-    "- Bartoš F, Maier M, (2026) _RoBMA: Robust Bayesian meta-analyses_. R package version 4.1.1 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
+    "- Bartoš F, Maier M, (2026) _RoBMA: Robust Bayesian meta-analyses_. R package version 5.0.0 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
 	"## " + qsTr("R Packages") + "\n" +
 	"- RoBMA"
 

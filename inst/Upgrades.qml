@@ -748,8 +748,8 @@ Upgrades
 	Upgrade
 	{
 		functionName:	"BayesianBinomialMetaAnalysis"
-		fromVersion:	"0.99.0"
-		toVersion:		"0.99.1"
+		fromVersion:	"0.99.1"
+		toVersion:		"0.99.2"
 
 		// RoBMA 4 places a single base-rate prior distribution on the midpoint of the two group probabilities instead of the null and alternative baseline
 		// prior distributions of RoBMA 3, the baseline prior distributions are replaced by the RoBMA default Beta(1, 1) base-rate prior distribution
@@ -853,14 +853,14 @@ Upgrades
 	Upgrade
 	{
 		functionName:	"RobustBayesianMetaAnalysis"
-		fromVersion:	"0.99.0"
-		toVersion:		"0.99.1"
+		fromVersion:	"0.99.1"
+		toVersion:		"0.99.2"
 
 		// risk differences and general effect sizes are no longer available in the robust Bayesian meta-analysis
 		ChangeIncompatible
 		{
 			condition:	function(options) { return options["effectSizeMeasure"] === "RD" || options["effectSizeMeasure"] === "general"; }
-			msg:		qsTr("Results of this analysis cannot be updated. The robust Bayesian meta-analysis no longer supports risk differences and general effect sizes. Please, redo the analysis with the Bayesian meta-analysis or download the 0.99.0 version of JASP to rerun or edit the analysis.")
+			msg:		qsTr("Results of this analysis cannot be updated. The robust Bayesian meta-analysis no longer supports risk differences and general effect sizes. Please, redo the analysis with the Bayesian meta-analysis, or use the Meta-Analysis module 0.99.1 to rerun or edit the analysis.")
 		}
 
 		// the continuous and factor moderator prior distributions are specified in one list (which also contains interaction terms)
@@ -925,8 +925,8 @@ Upgrades
 	Upgrade
 	{
 		functionName:	"BayesianMetaAnalysis"
-		fromVersion:	"0.99.0"
-		toVersion:		"0.99.1"
+		fromVersion:	"0.99.1"
+		toVersion:		"0.99.2"
 
 		// the continuous and factor moderator prior distributions are specified in one list (which also contains interaction terms)
 		ChangeJS

@@ -36,7 +36,7 @@ Form
 	"- Bartoš F, Otte WM, Gronau QF, Timmers B, Ly A, Wagenmakers EJ (2023). “Empirical prior distributions for Bayesian meta-analyses of binary and time to event outcomes.” _arXiv Preprint_ https://doi.org/10.48550/arXiv.2306.11468\n" + 
 	"- Bartoš F, Maier M, Stanley TD, Wagenmakers EJ (2025). “Robust Bayesian meta-regression: Model-averaged moderation analysis in the presence of publication bias.” _Psychological Methods_.  https://doi.org/10.1037/met0000737\n" +
 	"- Bartoš F, Maier M, Wagenmakers EJ (2026). “Robust Bayesian multilevel meta-analysis: Adjusting for publication bias in the presence of dependent effect sizes”  _Behavior Research Methods 58_(165) https://doi.org/10.3758/s13428-026-03023-y\n" +
-    "- Bartoš F, Maier M, (2026) _RoBMA: Robust Bayesian meta-analyses_. R package version 4.1.1 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
+    "- Bartoš F, Maier M, (2026) _RoBMA: Robust Bayesian meta-analyses_. R package version 5.0.0 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
 	"## " + qsTr("R Packages") + "\n" +
 	"- RoBMA"
 
