@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspMetaAnalysis 0.13.0\n"
-"POT-Creation-Date: 2026-11-07 02:33\n"
-"PO-Revision-Date: 2026-08-23 05:51+0000\n"
-"Last-Translator: Koji Kosugi <kosugitti@gmail.com>\n"
+"POT-Creation-Date: 2026-11-28 02:32\n"
+"PO-Revision-Date: 2026-11-16 06:38+0000\n"
+"Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/"
 "jaspmetaanalysis-r/ja/>\n"
 "Language: ja\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 msgid "There must be at least one observation in each group."
 msgstr "各群に少なくとも1つの観測が必要です。"
@@ -404,6 +404,13 @@ msgid ""
 msgstr ""
 "異質性についてのメタ回帰を含むモデルでは、プロファイル尤度は利用できません。"
 
+msgid ""
+"Profile likelihood is not available for equal effects, fixed effects, or "
+"unrestricted weighted least squares models."
+msgstr ""
+"等効果、固定効果、制約なし重みつき最小二乗法のモデルでは、プロファイル尤度は"
+"利用できません。"
+
 msgid "Baujat Plot"
 msgstr "Baujatプロット"
 
@@ -513,7 +520,7 @@ msgstr "影響の大きいケースは見つかりませんでした。"
 msgid "%1$sNo influential cases found."
 msgstr "%1$s影響の大きいケースは見つかりませんでした。"
 
-msgid "Diagnostics are based on the the subgroup models."
+msgid "Diagnostics are based on the subgroup models."
 msgstr "診断はサブグループのモデルに基づいています。"
 
 msgid "Diagnostics are based on the non-clustered model."
@@ -679,15 +686,17 @@ msgstr "すべての観測値が影響力の大きいものとして除外され
 msgid "Intercept"
 msgstr "切片"
 
-#, fuzzy
 msgid "Heterogeneity test: not available"
-msgstr "異質性の推定値"
+msgstr "異質性の検定: 利用できません"
 
 msgid "%1$s: not available"
 msgstr "%1$s: 利用できません"
 
 msgid "Residual heterogeneity"
 msgstr "残差異質性"
+
+msgid "not available"
+msgstr "利用できません"
 
 msgid "Moderation (effect size): %1$s"
 msgstr "調整 (効果量): %1$s"
@@ -702,7 +711,7 @@ msgid "%s%% CI"
 msgstr "%s%% 信頼区間"
 
 msgid "%s%% PI"
-msgstr "%s%% PI"
+msgstr "%s%% 予測区間"
 
 msgid "Subgroup"
 msgstr "サブグループ"
@@ -723,6 +732,9 @@ msgid ""
 msgstr ""
 "Knapp-Hartungの推測が、ごく少ない残差自由度に基づいています。結果は敏感になり"
 "うるため、慎重に解釈してください。"
+
+msgid "There are too few estimates to estimate the model."
+msgstr "モデルを推定するには推定値が少なすぎます。"
 
 msgid ""
 "The model estimation failed with the following message: %1$s. Please, "
@@ -952,6 +964,9 @@ msgstr "AICc"
 msgid "R²"
 msgstr "R²"
 
+msgid "Fixed effects tested using cluster-robust t-distribution."
+msgstr "固定効果はクラスタに頑健なt分布で検定されています。"
+
 msgid "Fixed effects tested using z-distribution."
 msgstr "固定効果はz分布で検定されています。"
 
@@ -973,11 +988,8 @@ msgstr "統合効果"
 msgid "adjusted effect"
 msgstr "調整後の効果"
 
-msgid "%1$i observations were ommited due to missing values."
-msgstr "欠測値のため %1$i 件の観測値が除外されました。"
-
-msgid "%1$s: %2$i observations were ommited due to missing values."
-msgstr "%1$s: 欠測値のため %2$i 件の観測値が除外されました。"
+msgid "Subgroup %1$s"
+msgstr "サブグループ %1$s"
 
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
@@ -998,7 +1010,7 @@ msgstr ""
 "のスケールにおける中央値として解釈されます。"
 
 msgid "The pooled effect is evaluated at the average moderator design vector."
-msgstr ""
+msgstr "統合された効果は、モデレータのデザインベクトルの平均で評価しています。"
 
 msgid ""
 "The pooled effect size corresponds to the weighted average effect across "
@@ -1221,7 +1233,7 @@ msgstr "有理二次"
 msgid "Spherical"
 msgstr "球面"
 
-msgid "Random Effects / Model Stucture Summary"
+msgid "Random Effects / Model Structure Summary"
 msgstr "変量効果・モデル構造の要約"
 
 msgid "Simple / Nested Summary"
@@ -1300,6 +1312,13 @@ msgstr "𝜏² の推定値"
 
 msgid "Estimates ρ"
 msgstr "ρ の推定値"
+
+msgid ""
+"Confidence intervals are not available for variance components fixed to zero "
+"(e.g., levels with a single estimate)."
+msgstr ""
+"0に固定された分散成分(推定値が1つしかない水準など)については、信頼区間は利用"
+"できません。"
 
 msgid "ρ"
 msgstr "ρ"
@@ -1437,6 +1456,808 @@ msgstr "%1$s、および %2$s"
 
 msgid "Error writing the variance-covariance matrix file: %1$s"
 msgstr "分散共分散行列のファイルの書き出しでエラーが発生しました: %1$s"
+
+msgid ""
+"The selected method is only available for the penalized logistic regression "
+"pooling method."
+msgstr ""
+
+msgid ""
+"The variable '%1$s' must contain positive values, but it contains %2$s in "
+"the study '%3$s'."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The variable '%1$s' must contain non-negative values, but it contains %2$s "
+"in the study '%3$s'."
+msgstr ""
+"重みの変数は、有限で非負の値を含み、少なくとも1つは正の値である必要がありま"
+"す。"
+
+msgid ""
+"The number of events exceeds the sample size in the study '%1$s' (treatment "
+"'%2$s')."
+msgstr ""
+
+msgid "The network meta-analysis requires at least two different treatments."
+msgstr ""
+
+msgid ""
+"The study '%1$s' contains the treatment '%2$s' in more than one arm. Each "
+"treatment can appear in a study only once."
+msgstr ""
+
+msgid ""
+"The study '%1$s' contains a comparison of the treatment '%2$s' with itself. "
+"The two treatments of a comparison must differ."
+msgstr ""
+
+msgid ""
+"The study '%1$s' contains the comparison '%2$s' vs. '%3$s' more than once. "
+"Each comparison can appear in a study only once."
+msgstr ""
+
+msgid ""
+"The variable '%1$s' is not constant within the study '%2$s'. The predictor "
+"and the subgroup must be study-level variables."
+msgstr ""
+
+#, fuzzy
+msgid "Evidence Structure"
+msgstr "構造化"
+
+msgid "Direct Evidence"
+msgstr ""
+
+msgid "Direct evidence proportion"
+msgstr ""
+
+msgid "Mean path length"
+msgstr ""
+
+msgid "Minimal parallelism"
+msgstr ""
+
+msgid ""
+"The mean path length and the minimal parallelism are not available for the "
+"Mantel-Haenszel, non-central hypergeometric, and penalized logistic "
+"regression pooling methods."
+msgstr ""
+
+msgid ""
+"For the non-central hypergeometric method, the direct evidence proportion "
+"compares the variance of the network estimate with the variance of the "
+"Mantel-Haenszel direct estimate, so comparisons with only direct evidence "
+"can have proportions below 1."
+msgstr ""
+
+msgid "The minimal parallelism is not defined for a network of two treatments."
+msgstr ""
+
+msgid "Computing Contribution Matrix"
+msgstr ""
+
+#, fuzzy
+msgid "Contribution Matrix"
+msgstr "相関行列"
+
+#, fuzzy
+msgid "Network comparison"
+msgstr "モデル比較"
+
+msgid ""
+"Percentage contribution of each direct comparison (columns) to each network "
+"estimate (rows)."
+msgstr ""
+
+msgid ""
+"The study impact cannot be computed because removing a single study "
+"disconnects the network."
+msgstr ""
+
+msgid "Computing Study Impact"
+msgstr ""
+
+msgid "Study Impact"
+msgstr ""
+
+msgid ""
+"Percentage loss of precision of each network estimate (columns) when the "
+"study (rows) is removed."
+msgstr ""
+
+msgid "Pairwise Meta-Analyses"
+msgstr ""
+
+msgid ""
+"The confidence intervals and tests of the pairwise meta-analyses use the "
+"normal distribution, also if the t-distribution is used for the treatment "
+"effects of the network."
+msgstr ""
+
+msgid ""
+"The fixed between-study variance of the network meta-analysis is not "
+"applied: each pairwise meta-analysis estimates its own between-study "
+"variance by the %1$s estimator (a comparison with a single study has no "
+"between-study variance)."
+msgstr ""
+
+msgid ""
+"Penalized logistic regression provides no between-study variance: 𝜏² is not "
+"available for the pairwise meta-analyses."
+msgstr ""
+
+#, fuzzy
+msgid "%1$s vs. %2$s"
+msgstr "%1$s を %2$s として"
+
+#, fuzzy
+msgid "Network Meta-Regression"
+msgstr "メタ回帰の要約"
+
+#, fuzzy
+msgid "Not available for the selected pooling method."
+msgstr "表示するモデルとして指定したものに、あてはめたモデルがありません。"
+
+msgid ""
+"Network meta-regression supports a continuous predictor or a predictor with "
+"two levels."
+msgstr ""
+
+msgid "The predictor has no variation among the studies."
+msgstr ""
+
+msgid ""
+"For this input, netmeta treats the comparisons of a multi-arm study as "
+"independent in the meta-regression, so the standard errors may be "
+"understated."
+msgstr ""
+
+msgid ""
+"The predictor does not vary among the studies that include the reference "
+"treatment '%1$s'. Please, select another reference treatment."
+msgstr ""
+
+msgid ""
+"The network meta-regression does not support the DerSimonian-Laird "
+"estimator: the restricted maximum likelihood estimator is used."
+msgstr ""
+
+msgid ""
+"The network meta-regression uses z-tests (the t-distribution is not "
+"available)."
+msgstr ""
+
+msgid ""
+"The fixed value of the between-study variance is not applied in the network "
+"meta-regression: the between-study variance is estimated."
+msgstr ""
+
+#, fuzzy
+msgid "Network Meta-Regression Tests"
+msgstr "異質性のメタ回帰の項の検定"
+
+msgid "Moderation"
+msgstr "調整"
+
+msgid ""
+"The treatment effects are estimated at %1$s = %2$s (the reference level of "
+"the predictor); the slopes are the differences in the treatment effects "
+"between %1$s = %3$s and %1$s = %2$s."
+msgstr ""
+
+msgid "The treatment effects are estimated at %1$s = 0."
+msgstr ""
+
+#, fuzzy
+msgid "Network Meta-Regression Coefficients"
+msgstr "メタ回帰の係数"
+
+msgid ""
+"The slopes and their standard errors are not transformed (they are shown on "
+"the scale of the analysis). No standard errors are shown for the transformed "
+"treatment effects."
+msgstr ""
+
+msgid ""
+"The slopes are not transformed (they are shown on the scale of the analysis)."
+msgstr ""
+
+#, fuzzy
+msgid "%1$s vs. %2$s × %3$s"
+msgstr "%1$s を %2$s %3$s として"
+
+#, fuzzy
+msgid "Test for Subgroup Differences"
+msgstr "サブグループ間の差"
+
+msgid ""
+"The test for subgroup differences requires network estimates from at least "
+"two subgroups."
+msgstr ""
+
+msgid "No treatment comparison is estimated in at least two subgroups."
+msgstr ""
+
+msgid ""
+"The test is based on the estimates on the scale of the analysis (not "
+"transformed)."
+msgstr ""
+
+msgid "The component separator must be a single character."
+msgstr ""
+
+msgid "The inactive treatment '%1$s' must consist of a single component."
+msgstr ""
+
+#, fuzzy
+msgid "Please, assign the component indicator variables."
+msgstr "相関行列の変数を指定してください。"
+
+msgid "The component indicator '%1$s' must contain only the values 0 and 1."
+msgstr ""
+
+msgid ""
+"The component indicator '%1$s' is not constant within the treatment '%2$s'."
+msgstr ""
+
+msgid "The component indicators are 0 for all treatments."
+msgstr ""
+
+msgid ""
+"The interaction combination '%1$s' must consist of at least two active "
+"components."
+msgstr ""
+
+#, fuzzy
+msgid "The component model is not available for the selected pooling method."
+msgstr "表示するモデルとして指定したものに、あてはめたモデルがありません。"
+
+msgid ""
+"The network is disconnected: the component model is fitted to the "
+"subnetworks jointly (the standard model is not available)."
+msgstr ""
+
+msgid "The following components are not uniquely identifiable: %1$s."
+msgstr ""
+
+#, fuzzy
+msgid "Component Effects"
+msgstr "成分:"
+
+#, fuzzy
+msgid "Component"
+msgstr "成分:"
+
+msgid ""
+"The effects of the components are relative to the inactive treatment %1$s."
+msgstr ""
+
+msgid ""
+"No inactive treatment was selected. Each treatment name contributes its "
+"components to the model, including the reference treatment."
+msgstr ""
+
+#, fuzzy
+msgid "Components"
+msgstr "成分:"
+
+#, fuzzy
+msgid "Component Forest Plot"
+msgstr "フォレストプロット"
+
+msgid ""
+"The network is disconnected: it consists of %1$s separate subnetworks, %2$s."
+msgstr ""
+
+msgid "A component network meta-analysis can analyse disconnected networks."
+msgstr ""
+
+msgid ""
+"Study '%1$s' has a wrong number of comparisons: a study with %2$s arms needs "
+"all %3$s pairwise comparisons."
+msgstr ""
+
+msgid ""
+"Please check the data of the multi-arm studies. The tolerance of the "
+"consistency check can be changed by the 'Multi-arm consistency tolerance' "
+"option in the 'Advanced' section."
+msgstr ""
+
+msgid "Please check the data of the multi-arm studies."
+msgstr ""
+
+msgid ""
+"The analysis failed after the studies and designs that the selected pooling "
+"method cannot analyse (studies without events or with all events, and "
+"treatment arms without events or with all events in a design) were excluded: "
+"the exclusions can disconnect the network. Penalized logistic regression "
+"keeps all studies and designs."
+msgstr ""
+
+msgid "The error of the analysis: %1$s"
+msgstr ""
+
+msgid "Penalized logistic regression requires at least three treatments."
+msgstr ""
+
+#, fuzzy
+msgid "Estimating Network Meta-Analysis"
+msgstr "メタ分析モデルを推定しています"
+
+msgid "Inconsistency"
+msgstr ""
+
+#, fuzzy
+msgid "Within-Design Heterogeneity"
+msgstr "異質性の検定"
+
+msgid "Design"
+msgstr ""
+
+msgid "Between-Designs Inconsistency After Detaching Single Designs"
+msgstr ""
+
+msgid "Detached design"
+msgstr ""
+
+msgid "Not available for a network of two treatments."
+msgstr ""
+
+msgid ""
+"Designs whose removal disconnects the network cannot be detached and are not "
+"shown."
+msgstr ""
+
+msgid "Separating Direct and Indirect Evidence"
+msgstr ""
+
+msgid "Direct and Indirect Evidence"
+msgstr ""
+
+#, fuzzy
+msgid "Direct proportion"
+msgstr "対数オッズから割合へ"
+
+msgid "Network"
+msgstr ""
+
+msgid "Direct"
+msgstr ""
+
+msgid "Indirect"
+msgstr ""
+
+msgid "Ratio"
+msgstr ""
+
+#, fuzzy
+msgid "Difference"
+msgstr "サブグループ間の差"
+
+#, fuzzy
+msgid "Lower %s%% CI"
+msgstr "95%%信頼区間の下限"
+
+#, fuzzy
+msgid "Upper %s%% CI"
+msgstr "95%%信頼区間の上限"
+
+#, fuzzy
+msgid "The direct and indirect evidence were separated using the %1$s method."
+msgstr "モデルは %1$s 法で推定されました."
+
+msgid ""
+"The SIDDE method of the Mantel-Haenszel and non-central hypergeometric fits "
+"provides no direct evidence proportion."
+msgstr ""
+
+msgid "Node splitting uses normal-theory (z) inference."
+msgstr ""
+
+msgid ""
+"The node-splitting forest plot shows normal-theory (z) intervals, also for "
+"the network estimates."
+msgstr ""
+
+msgid "The test of disagreement (z, p) is on the analysis scale."
+msgstr ""
+
+msgid "There are no comparisons with both direct and indirect evidence."
+msgstr ""
+
+msgid "Direct vs. indirect"
+msgstr ""
+
+msgid "Net Heat Plot"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The net heat plot is not available for a network with only %1$s designs."
+msgstr "観測が1つだけの場合、この方法は利用できません。"
+
+msgid ""
+"The net heat plot is not available because the network does not contain a "
+"loop of more than one design."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The net heat plot is not available because the network contains no between-"
+"design heterogeneity."
+msgstr ""
+"異質性についてのメタ回帰を含むモデルでは、Baujatプロットは利用できません。"
+
+msgid ""
+"The net heat plot is not available because the network contains too few "
+"informative designs."
+msgstr ""
+
+msgid "Reduction in Q"
+msgstr ""
+
+#, fuzzy
+msgid "Network Plot"
+msgstr "フォレストプロット"
+
+msgid ""
+"The edge widths by precision are not available for the component model of a "
+"disconnected network: the edge widths show the number of studies."
+msgstr ""
+
+msgid "Multi-arm study"
+msgstr ""
+
+msgid "vs. %1$s"
+msgstr ""
+
+#, fuzzy
+msgid "Small-Study Effects"
+msgstr "推定された研究の効果"
+
+msgid "Comparison-Adjusted Funnel Plot"
+msgstr ""
+
+msgid "There are no comparisons with an effect size and a standard error."
+msgstr ""
+
+#, fuzzy
+msgid "Comparison-Adjusted Effect Size"
+msgstr "調整後の効果"
+
+msgid "Funnel Plot Asymmetry Tests"
+msgstr "ファンネルプロットの非対称性検定"
+
+#, fuzzy
+msgid "Statistic"
+msgstr "t統計量"
+
+msgid "Asymmetry tests require at least 10 comparisons."
+msgstr ""
+
+#, fuzzy
+msgid "Egger (t)"
+msgstr "Egger (重みなし)"
+
+msgid "Begg and Mazumdar (z)"
+msgstr ""
+
+msgid "Thompson and Sharp (t)"
+msgstr ""
+
+#, fuzzy
+msgid "netmeta R Code"
+msgstr "metaforのRコード"
+
+msgid "Complete cases of the variables used by the analysis"
+msgstr ""
+
+#, fuzzy
+msgid "The contrasts could not be computed:"
+msgstr "推定値の検出力を計算できませんでした: %1$s"
+
+msgid "The module reported: %1$s"
+msgstr "モジュールからの報告: %1$s"
+
+msgid ""
+"The standard network meta-analysis is not available for a disconnected "
+"network:"
+msgstr ""
+
+#, fuzzy
+msgid "The network meta-analysis could not be fitted:"
+msgstr "モデルをあてはめられませんでした: %1$s"
+
+msgid "Network meta-regression"
+msgstr ""
+
+msgid ""
+"The levels of the predictor are renamed (see the factor() call): "
+"netmetareg() fails if a level has the name of a treatment."
+msgstr ""
+
+msgid ""
+"Labels of the levels in metareg$results (columns cov_lvl and cov_ref; the "
+"first level is the reference level):"
+msgstr ""
+
+msgid "Component model (additive component network meta-analysis)"
+msgstr ""
+
+msgid "Not estimable (reported as NA by the module): %1$s."
+msgstr ""
+
+msgid "Treatment Ranking"
+msgstr ""
+
+#, fuzzy
+msgid "Simulating Rank Probabilities"
+msgstr "出版確率"
+
+msgid "Ranking of Treatments"
+msgstr ""
+
+msgid "Treatment"
+msgstr ""
+
+msgid "P-score"
+msgstr ""
+
+msgid "SUCRA"
+msgstr ""
+
+msgid "P(best)"
+msgstr ""
+
+#, fuzzy
+msgid "Mean rank"
+msgstr "平均値"
+
+#, fuzzy
+msgid "Median rank"
+msgstr "中央値"
+
+msgid "Negative treatment effects are considered beneficial."
+msgstr ""
+
+msgid "Positive treatment effects are considered beneficial."
+msgstr ""
+
+msgid ""
+"The ranking metrics other than the P-score are based on %1$s simulations of "
+"the treatment effects."
+msgstr ""
+
+msgid ""
+"The P-scores are based on the p-values of the normal distribution because "
+"the network has no degrees of freedom for heterogeneity (the t-distribution "
+"is not available)."
+msgstr ""
+
+msgid "Rankogram"
+msgstr ""
+
+#, fuzzy
+msgid "Rank"
+msgstr "順位検定"
+
+#, fuzzy
+msgid "Cumulative probability"
+msgstr "出版確率"
+
+#, fuzzy
+msgid "Probability"
+msgstr "モデルの確率"
+
+#, fuzzy
+msgid ""
+"NAs in the treatment effects were introduced due to the %1$s transformation. "
+"Please verify that you are using the correct effect size transformation."
+msgstr ""
+"%1$s 変換のため、周辺平均の推定値に欠測値が生じました。正しい効果量の変換を"
+"使っているか確認してください。"
+
+#, fuzzy
+msgid ""
+"The treatment effects are transformed using %1$s transformation. For "
+"nonlinear transformations, the transformed estimates are interpreted as "
+"medians on the transformed scale."
+msgstr ""
+"%1$s は %2$s 変換で変換されています。非線形の変換では、変換後の推定値は変換後"
+"のスケールにおける中央値として解釈されます。"
+
+msgid ""
+"Estimates above one indicate higher values for the treatment than for %1$s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Positive estimates indicate higher values for the treatment than for %1$s."
+msgstr "推定値と区間は %1$s に対応します。"
+
+msgid ""
+"Estimates above one indicate higher values for the first treatment of the "
+"comparison than for the second."
+msgstr ""
+
+msgid ""
+"Positive estimates indicate higher values for the first treatment of the "
+"comparison than for the second."
+msgstr ""
+
+#, fuzzy
+msgid "Subgroup '%1$s'"
+msgstr "サブグループ %1$s"
+
+#, fuzzy
+msgid "%1$s: the results could not be computed: %2$s"
+msgstr "推定値の検出力を計算できませんでした: %1$s"
+
+msgid ""
+"The ranking is not available because some treatment comparisons are not "
+"estimable (the treatments are in different subnetworks and their components "
+"do not identify the contrasts)."
+msgstr ""
+
+msgid "Network Meta-Analysis Summary"
+msgstr ""
+
+#, fuzzy
+msgid "Input Summary"
+msgstr "要約"
+
+#, fuzzy
+msgid "Studies (k)"
+msgstr "研究"
+
+#, fuzzy
+msgid "Comparisons (m)"
+msgstr "比較"
+
+msgid "Treatments (n)"
+msgstr ""
+
+msgid "Designs (d)"
+msgstr ""
+
+msgid "Multi-arm studies"
+msgstr ""
+
+msgid "Person-time"
+msgstr ""
+
+msgid "and %1$i more"
+msgstr ""
+
+msgid ""
+"Penalized logistic regression models random effects by a dispersion factor. "
+"The between-study variance, the Q statistics, I², and the prediction "
+"intervals are not available."
+msgstr ""
+
+#, fuzzy
+msgid "Network Meta-Analytic Tests"
+msgstr "メタ分析の検定"
+
+msgid "Select a reference treatment to see results that depend on this choice."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Heterogeneity and inconsistency tests are not available for the selected "
+"pooling method."
+msgstr "このGLMMのモデルの種類では、異質性の信頼区間は利用できません。"
+
+msgid ""
+"No heterogeneity or inconsistency tests are available because the network "
+"has no degrees of freedom."
+msgstr ""
+
+msgid "Additive model"
+msgstr ""
+
+#, fuzzy
+msgid "Standard model"
+msgstr "標準誤差"
+
+msgid "Total"
+msgstr ""
+
+msgid "Within designs"
+msgstr ""
+
+msgid "Between designs"
+msgstr ""
+
+msgid "Between designs (design-by-treatment interaction)"
+msgstr ""
+
+msgid "The between-study variance 𝜏² was fixed to %1$s."
+msgstr ""
+
+msgid "Network Treatment Effects"
+msgstr ""
+
+#, fuzzy
+msgid "Treatment Effects vs. %1$s"
+msgstr "集約された効果量と %1$s"
+
+#, fuzzy
+msgid "Treatment Effects"
+msgstr "効果量の検定"
+
+msgid ""
+"%1$s: the t-distribution is not available because the network has no degrees "
+"of freedom for heterogeneity; z-tests are reported (the statistic is z, df "
+"is empty)."
+msgstr ""
+
+msgid ""
+"The t-distribution is not available because the network has no degrees of "
+"freedom for heterogeneity; z-tests are reported."
+msgstr ""
+
+msgid ""
+"Prediction intervals are based on very few degrees of freedom and may be "
+"very wide."
+msgstr ""
+
+msgid ""
+"Prediction intervals are not available because the network has fewer than "
+"two degrees of freedom for heterogeneity (the degrees of freedom of the "
+"overall Q statistic)."
+msgstr ""
+
+msgid ""
+"Reference treatment '%1$s' is not part of the analysed network (%2$s); "
+"'%3$s' is used as reference."
+msgstr ""
+
+msgid ""
+"Reference treatment '%1$s' is not part of the analysed network; '%2$s' is "
+"used as reference."
+msgstr ""
+
+msgid ""
+"The effect of a comparison is not estimable (NA) if the treatments are in "
+"different subnetworks and their components do not identify the contrast."
+msgstr ""
+
+msgid "League Table"
+msgstr ""
+
+#, fuzzy
+msgid "The treatments could not be ordered by the ranking: %1$s"
+msgstr "モデルをあてはめられませんでした: %1$s"
+
+msgid ""
+"Lower triangle: network estimates of the column treatment versus the row "
+"treatment. Upper triangle: direct estimates of the row treatment versus the "
+"column treatment."
+msgstr ""
+
+msgid ""
+"Lower triangle: network estimates of the column treatment versus the row "
+"treatment. Upper triangle: network estimates of the row treatment versus the "
+"column treatment."
+msgstr ""
+
+msgid ""
+"The confidence intervals of the direct estimates (upper triangle) are based "
+"on the normal distribution; the confidence intervals of the network "
+"estimates (lower triangle) are based on the t-distribution."
+msgstr ""
+
+msgid ""
+"The component model with indicators requires the component indicator "
+"variables."
+msgstr ""
+
+#, fuzzy
+msgid "The fixed value for tau2 must be a finite, non-negative number."
+msgstr "tau2の固定値は正の数である必要があります。"
 
 msgid ""
 "The within-cluster correlation is set to 0. This corresponds to no "
@@ -1610,6 +2431,18 @@ msgstr "固定効果の推定値"
 msgid "Intercept estimate"
 msgstr "切片の推定値"
 
+msgid "Unadjusted fixed effect"
+msgstr "補正なしの固定効果"
+
+msgid "Unadjusted random effects"
+msgstr "補正なしの変量効果"
+
+msgid "The unadjusted fixed effect estimate could not be calculated."
+msgstr "補正なしの固定効果の推定値を計算できませんでした。"
+
+msgid "The unadjusted random effects estimate could not be calculated."
+msgstr "補正なしの変量効果の推定値を計算できませんでした。"
+
 msgid ""
 "No rows to display. Check that the visualization type mapping assigns at "
 "least one level to 'Study' or 'Estimate'."
@@ -1708,9 +2541,6 @@ msgstr "μ の調整後推定値"
 msgid "Adjusted Estimate 𝜏"
 msgstr "𝜏 の調整後推定値"
 
-msgid "Funnel Plot Asymmetry Tests"
-msgstr "ファンネルプロットの非対称性検定"
-
 msgid "Meta-Regression Test for Funnel Plot Asymmetry"
 msgstr "ファンネルプロットの非対称性に関するメタ回帰検定"
 
@@ -1742,7 +2572,7 @@ msgid "Rosenberg"
 msgstr "Rosenberg"
 
 msgid "General"
-msgstr "一般的方法"
+msgstr "一般因子"
 
 msgid "The funnel plot asymmetry test failed with the following error:"
 msgstr "ファンネルプロットの非対称性検定が次のエラーで失敗しました:"
@@ -1935,6 +2765,98 @@ msgstr ""
 "す。精度を上げるには、オプションで「Iterations」または「Adapt delta」を増やし"
 "てください。"
 
+msgid "Regression Plot"
+msgstr "回帰プロット"
+
+msgid "The regression plot could not be created."
+msgstr "回帰プロットを作成できませんでした。"
+
+msgid "Subject to selection"
+msgstr "選択の対象"
+
+msgid "Unaffected"
+msgstr "影響を受けない"
+
+msgid "R code unavailable: %1$s"
+msgstr "Rコードは利用できません: %1$s"
+
+msgid "Publication bias (PEESE)"
+msgstr "出版バイアス(PEESE)"
+
+msgid "Publication bias (PET)"
+msgstr "出版バイアス(PET)"
+
+msgid "PET-PEESE Summary"
+msgstr "PET-PEESEの要約"
+
+msgid "Bias Coefficient Estimates"
+msgstr "バイアス係数の推定値"
+
+msgid "The coefficient is not transformed."
+msgstr "係数は変換されていません。"
+
+msgid "Results are based on the %1$s model."
+msgstr "結果は %1$s モデルに基づいています。"
+
+msgid ""
+"Results are based on the %1$s model: the PET adjusted effect test resulted "
+"in %2$s (threshold %3$s)."
+msgstr ""
+"結果は %1$s モデルに基づいています。PETで補正した効果の検定の結果は %2$s でし"
+"た(閾値 %3$s)。"
+
+msgid "Standard error (PET)"
+msgstr "標準誤差(PET)"
+
+msgid "Standard error² (PEESE)"
+msgstr "標準誤差²(PEESE)"
+
+msgid ""
+"The unaffected level is not present in the no-selection variable. Choose an "
+"available level."
+msgstr ""
+"影響を受けない水準が「選択なし」の変数にありません。存在する水準を選んでくだ"
+"さい。"
+
+msgid ""
+"No estimates are subject to selection (all estimates are at the unaffected "
+"level). The publication bias adjustment is not estimable."
+msgstr ""
+"選択の対象となる推定値がありません(すべての推定値が影響を受けない水準にありま"
+"す)。出版バイアスの補正は推定できません。"
+
+msgid ""
+"The publication bias adjustment is not estimable: the standard errors are "
+"constant or redundant with the moderators."
+msgstr ""
+"出版バイアスの補正は推定できません。標準誤差が一定であるか、モデレータと冗長"
+"です。"
+
+msgid ""
+"PET-PEESE model selection is unavailable because the test of the PET "
+"adjusted effect could not be computed."
+msgstr ""
+"PETで補正した効果の検定を計算できなかったため、PET-PEESEのモデル選択は利用で"
+"きません。"
+
+msgid ""
+"The PET model could not be estimated because there are too few estimates "
+"(%1$i)."
+msgstr "推定値が少なすぎる(%1$i)ため、PETモデルを推定できませんでした。"
+
+msgid "The PET model could not be estimated: %1$s"
+msgstr "PETモデルを推定できませんでした: %1$s"
+
+msgid ""
+"The PET model for subgroup '%1$s' could not be estimated because there are "
+"too few estimates (%2$i)."
+msgstr ""
+"推定値が少なすぎる(%2$i)ため、サブグループ '%1$s' のPETモデルを推定できません"
+"でした。"
+
+msgid "The PET model for subgroup '%1$s' could not be estimated: %2$s"
+msgstr "サブグループ '%1$s' のPETモデルを推定できませんでした: %2$s"
+
 msgid "t-statistic"
 msgstr "t統計量"
 
@@ -2031,9 +2953,6 @@ msgstr "調整後の効果"
 msgid "Pooled Effect"
 msgstr "統合効果"
 
-msgid "Moderation"
-msgstr "調整"
-
 msgid "Weights"
 msgstr "重み"
 
@@ -2087,7 +3006,7 @@ msgid "Estimating Marginal Means"
 msgstr "周辺平均を推定しています"
 
 msgid "Publication Bias Adjustment Summary"
-msgstr "出版バイアス調整の要約"
+msgstr "出版バイアスの補正の要約"
 
 msgid "Estimated Marginal Means Summary"
 msgstr "推定周辺平均の要約"
@@ -2253,324 +3172,315 @@ msgstr "出版バイアスの補正の推定値(PET-PEESE)"
 msgid "Interaction terms are currently not possible in Bayesian meta-analyses."
 msgstr "ベイズメタ分析では、現在のところ交互作用項は利用できません。"
 
-#, fuzzy
 msgid "Model %1$i"
-msgstr "モデル %i"
+msgstr "モデル %1$i"
 
-#, fuzzy
 msgid "Model Comparison"
-msgstr "モデルの対比較"
+msgstr "モデル比較"
 
-#, fuzzy
 msgid "Model"
 msgstr "モデル"
 
-#, fuzzy
 msgid "AIC weight"
-msgstr "重み"
+msgstr "AICの重み"
 
 msgid "AICc weight"
-msgstr ""
+msgstr "AICcの重み"
 
-#, fuzzy
 msgid "BIC weight"
-msgstr "重み"
+msgstr "BICの重み"
 
 msgid "Add at least one weight-function model in the Custom section."
 msgstr ""
+"「カスタム」のセクションで、重み関数のモデルを少なくとも1つ追加してください。"
 
-#, fuzzy
 msgid "Model %1$i: %2$s"
-msgstr "%1$s: %2$s"
+msgstr "モデル %1$i: %2$s"
 
-#, fuzzy
 msgid "Model %1$i, %2$s: %3$s"
-msgstr "%1$s を %2$s %3$s として"
+msgstr "モデル %1$i、%2$s: %3$s"
 
-#, fuzzy
 msgid "Model %1$i: %2$s: %3$s"
-msgstr "%1$s を %2$s %3$s として"
+msgstr "モデル %1$i: %2$s: %3$s"
 
 msgid "Assign a sample-size variable for this precision measure."
-msgstr ""
+msgstr "この精度の指標には、サンプルサイズの変数を割り当ててください。"
 
 msgid ""
 "No estimates are marked as subject to selection. Use the unadjusted model "
 "(None) or choose a different unaffected level."
 msgstr ""
+"選択の対象となる推定値がありません。補正なしのモデル(「なし」)を使うか、別の"
+"影響を受けない水準を選んでください。"
 
 msgid ""
 "The reference interval or an interval with an estimated weight contains no "
 "selected estimates. Change the cutoffs or fix the empty interval's weight; "
 "intervals are not merged automatically."
 msgstr ""
+"基準の区間、または重みを推定する区間に、選択の対象となる推定値が含まれていま"
+"せん。カットオフを変えるか、空の区間の重みを固定してください。区間は自動では"
+"併合されません。"
 
 msgid ""
 "Selection model fitting failed. In Advanced Options, try a different "
 "optimizer or increase the maximum number of iterations. Also check the "
 "cutoffs and fixed selection parameters."
 msgstr ""
+"選択モデルのあてはめに失敗しました。「詳細」のオプションで、別の最適化の方法"
+"を試すか、最大反復回数を増やしてください。カットオフと固定した選択パラメータ"
+"も確認してください。"
 
 msgid ""
 "Enter comma-separated numbers, optionally enclosed in parentheses. Use NA "
 "for parameters to estimate."
 msgstr ""
+"カンマ区切りの数値を入力してください。全体をカッコで囲んでもかまいません。推"
+"定するパラメータにはNAを使います。"
 
-#, fuzzy
 msgid "All specified numbers must be finite."
-msgstr "すべての人時の値は正でなければなりません。"
+msgstr "指定する数値はすべて有限である必要があります。"
 
 msgid ""
 "Step-function cutoffs must be strictly increasing and greater than 0, with a "
 "maximum of 1."
 msgstr ""
+"ステップ関数のカットオフは、0より大きく、狭義に増加し、最大が1である必要があ"
+"ります。"
 
 msgid "Specify at least one cutoff below 1."
-msgstr ""
+msgstr "1未満のカットオフを少なくとも1つ指定してください。"
 
 msgid ""
 "Beta truncation requires two increasing p-value cutoffs strictly between 0 "
 "and 1."
 msgstr ""
+"ベータの切断には、0と1の間(両端を含まない)にある、増加する2つのp値のカットオ"
+"フが必要です。"
 
 msgid "Specify one effect-size cutoff for the truncated model."
-msgstr ""
+msgstr "切断のモデルには、効果量のカットオフを1つ指定してください。"
 
 msgid ""
 "Specify a single p-value threshold strictly between 0 and 1, or leave the "
 "threshold empty."
 msgstr ""
+"0と1の間(両端を含まない)にあるp値の閾値を1つ指定するか、閾値を空欄にしてくだ"
+"さい。"
 
 msgid ""
 "This model requires %1$i selection parameters. Use NA for each parameter to "
 "estimate, or leave the field empty to estimate all parameters."
 msgstr ""
+"このモデルには選択パラメータが %1$i 個必要です。推定するパラメータにはそれぞ"
+"れNAを使うか、欄を空にしてすべてのパラメータを推定してください。"
 
 msgid ""
 "Selection parameters must be non-negative; beta parameters must be strictly "
 "positive."
 msgstr ""
+"選択パラメータは非負である必要があります。ベータのパラメータは正である必要が"
+"あります。"
 
 msgid "The first step-function weight must equal 1 (the reference interval)."
-msgstr ""
+msgstr "ステップ関数の最初の重みは1(基準の区間)である必要があります。"
 
 msgid ""
 "Ordinality requires estimated non-reference weights. Clear the parameters or "
 "turn off ordinality."
 msgstr ""
+"順序制約には、基準以外の重みを推定する必要があります。パラメータを消すか、順"
+"序制約をオフにしてください。"
 
-#, fuzzy
 msgid "Invalid specification"
-msgstr "モデルの指定"
+msgstr "不正な指定"
 
-#, fuzzy
 msgid "None (unadjusted)"
-msgstr "変量効果(調整済み)"
+msgstr "なし(補正なし)"
 
-#, fuzzy
 msgid "Step function"
-msgstr "重み関数"
+msgstr "ステップ関数"
 
 msgid "Beta"
-msgstr ""
+msgstr "ベータ"
 
 msgid "Half-normal"
-msgstr ""
+msgstr "ハーフノーマル"
 
-#, fuzzy
 msgid "Negative exponential"
-msgstr "指数"
+msgstr "負の指数"
 
 msgid "Logistic"
-msgstr ""
+msgstr "ロジスティック"
 
 msgid "Negative exponential power"
-msgstr ""
+msgstr "負の指数べき"
 
-#, fuzzy
 msgid "Truncation"
-msgstr "イテレーション"
+msgstr "切断"
 
-#, fuzzy
 msgid "Estimated truncation"
-msgstr "推定された研究の効果"
+msgstr "切断(推定)"
 
-#, fuzzy
 msgid "Variance"
-msgstr "共分散"
+msgstr "分散"
 
-#, fuzzy
 msgid "Inverse sample size"
-msgstr "サンプルサイズ"
+msgstr "サンプルサイズの逆数"
 
 msgid "Inverse square root sample size"
-msgstr ""
+msgstr "サンプルサイズの平方根の逆数"
 
 msgid "; ordinal"
-msgstr ""
+msgstr "; 順序制約"
 
 msgid "; two-sided"
-msgstr ""
+msgstr "; 両側"
 
-#, fuzzy
 msgid "; one-sided"
-msgstr "P値(片側)"
+msgstr "; 片側"
 
-#, fuzzy
 msgid "; sample size: %1$s"
-msgstr "サンプルサイズ"
+msgstr "; サンプルサイズ: %1$s"
 
 msgid "; unscaled precision"
-msgstr ""
+msgstr "; 再スケールしない精度"
 
-#, fuzzy
 msgid "Publication bias test: not available"
-msgstr "出版バイアス: %1$s"
+msgstr "出版バイアスの検定: 利用できません"
 
 msgid "Precision index: %1$.3f"
-msgstr ""
+msgstr "精度の指標: %1$.3f"
 
-#, fuzzy
 msgid "P-value"
 msgstr "p値"
 
-#, fuzzy
 msgid "P-value (two-sided)"
-msgstr "P値(片側)"
+msgstr "p値(両側)"
 
-#, fuzzy
 msgid "P-value (one-sided)"
-msgstr "P値(片側)"
+msgstr "p値(片側)"
 
 msgid "Relative selection likelihood"
-msgstr ""
+msgstr "選択の相対尤度"
 
 msgid "No fitted model is available for profile likelihood diagnostics."
-msgstr ""
+msgstr "プロファイル尤度による診断に使える、あてはめたモデルがありません。"
 
-#, fuzzy
 msgid "The model could not be fitted: %1$s"
-msgstr "ケースワイズ診断を計算できませんでした: %1$s"
+msgstr "モデルをあてはめられませんでした: %1$s"
 
-#, fuzzy
 msgid ""
 "Profile likelihood diagnostics are not available for ordinal selection "
 "models."
 msgstr ""
-"異質性についてのメタ回帰を含むモデルでは、プロファイル尤度は利用できません。"
+"順序制約を課した選択モデルでは、プロファイル尤度による診断は利用できません。"
 
 msgid "There are no free heterogeneity or selection parameters to profile."
 msgstr ""
+"プロファイル尤度を求める、固定されていない異質性のパラメータや選択パラメータ"
+"がありません。"
 
 msgid "Selection Parameter %1$i"
-msgstr ""
+msgstr "選択パラメータ %1$i"
 
 msgid "Fewer than two finite profile likelihood values are available."
-msgstr ""
+msgstr "有限なプロファイル尤度の値が2つ未満しかありません。"
 
 msgid "R code unavailable until the specification is valid: %1$s"
-msgstr ""
+msgstr "指定が妥当になるまでRコードは利用できません: %1$s"
 
-msgid "The module reported: %1$s"
-msgstr ""
-
-#, fuzzy
 msgid "R Code"
-msgstr "RoBMAのRコード"
+msgstr "Rコード"
 
 msgid ""
 "Selection p-values were supplied rather than calculated from effect sizes "
 "and standard errors."
 msgstr ""
+"選択に使うp値は、効果量と標準誤差から計算したものではなく、与えられたもので"
+"す。"
 
 msgid ""
 "Coefficient standard errors could not be estimated. Wald tests and "
 "coefficient confidence intervals are unavailable; review the fitting "
 "warnings before interpreting this model."
 msgstr ""
+"係数の標準誤差を推定できませんでした。ワルド検定と係数の信頼区間は利用できま"
+"せん。このモデルを解釈する前に、あてはめの警告を確認してください。"
 
 msgid ""
 "The publication-bias test is not applicable with fixed selection parameters."
-msgstr ""
+msgstr "選択パラメータを固定した場合、出版バイアスの検定は適用できません。"
 
-#, fuzzy
 msgid ""
 "The heterogeneity likelihood-ratio test could not be computed. Review the "
 "fitting warnings before interpreting this model."
 msgstr ""
-"このモデルのあてはめでは、一部のGLMMの異質性の検定を計算できませんでした。"
+"異質性の尤度比検定を計算できませんでした。このモデルを解釈する前に、あてはめ"
+"の警告を確認してください。"
 
-#, fuzzy
 msgid "Heterogeneity confidence interval unavailable: %1$s"
-msgstr "このGLMMのモデルの種類では、異質性の信頼区間は利用できません。"
+msgstr "異質性の信頼区間は利用できません: %1$s"
 
-#, fuzzy
 msgid "Weight Function Summary"
-msgstr "重み関数"
+msgstr "重み関数の要約"
 
-#, fuzzy
 msgid "Weight Function Estimates"
-msgstr "重み関数の推定"
+msgstr "重み関数の推定値"
 
 msgid "The unadjusted model has no selection parameters."
-msgstr ""
+msgstr "補正なしのモデルには選択パラメータがありません。"
 
-#, fuzzy
 msgid "Selection Parameter Estimates"
-msgstr "H₁のファンネルのパラメータ推定値"
+msgstr "選択パラメータの推定値"
 
 msgid "Selection uses two-sided p-values."
-msgstr ""
+msgstr "選択には両側のp値を使います。"
 
-#, fuzzy
 msgid "Expected effect direction: %1$s."
-msgstr "効果量 (係数: %1$s)"
+msgstr "予想される効果の向き: %1$s。"
 
 msgid ""
 "Fixed selection parameters have no standard errors or confidence intervals."
-msgstr ""
+msgstr "固定した選択パラメータには標準誤差も信頼区間もありません。"
 
-#, fuzzy
 msgid "P-Value Frequencies"
-msgstr "p値の度数(Frequency)"
+msgstr "p値の度数"
 
 msgid "P-value frequencies require valid p-value cutoffs and study p-values."
-msgstr ""
+msgstr "p値の度数には、妥当なp値のカットオフと研究のp値が必要です。"
 
-#, fuzzy
 msgid "Selected Estimates"
-msgstr "モデル推定値"
+msgstr "選択の対象となる推定値"
 
 msgid "P-value frequencies include only estimates to which selection applies."
-msgstr ""
+msgstr "p値の度数には、選択が適用される推定値だけが含まれます。"
 
-#, fuzzy
 msgid "Model Results"
-msgstr "モデル検定"
+msgstr "モデルの結果"
 
 msgid "No fitted model is available for the requested selection."
-msgstr ""
-
-msgid ""
-"The unaffected level is not present in the no-selection variable. Choose an "
-"available level."
-msgstr ""
+msgstr "表示するモデルとして指定したものに、あてはめたモデルがありません。"
 
 msgid "P-values must be finite, greater than zero, and at most one."
-msgstr ""
+msgstr "p値は有限で、0より大きく1以下である必要があります。"
 
 msgid ""
 "Sample-size variable not found in the data. Assign an available sample-size "
 "variable."
 msgstr ""
+"サンプルサイズの変数がデータに見つかりません。存在するサンプルサイズの変数を"
+"割り当ててください。"
 
 msgid "Sample sizes must be finite and greater than zero."
-msgstr ""
+msgstr "サンプルサイズは有限で、0より大きい必要があります。"
 
 msgid ""
 "Standard errors are too small or too large to yield finite positive sampling "
 "variances. Rescale effect sizes and standard errors."
 msgstr ""
+"標準誤差が小さすぎるか大きすぎるため、有限で正の標本分散が得られません。効果"
+"量と標準誤差を再スケールしてください。"
 
 msgid "Estimating: %1$s"
 msgstr "推定しています: %1$s"
@@ -2611,69 +3521,121 @@ msgstr "係数の要約"
 msgid "Computed Estimates Summary"
 msgstr "計算された推定値の要約"
 
+msgid "Results are based on the WAAP model."
+msgstr "結果はWAAPモデルに基づいています。"
+
+msgid "Results are based on the WLS model. %1$s"
+msgstr "結果はWLSモデルに基づいています。%1$s"
+
 msgid ""
-"Cannot compute results. All entries of the correlation coefficient variable "
-"(%s) must be between -1 and 1."
+"Results are based on the WLS model: the WAAP model requires at least %1$i "
+"adequately powered estimates."
 msgstr ""
-"結果を計算できません。相関係数変数 (%s) のすべてのエントリは -1 から 1 の間で"
-"なければなりません。"
+"結果はWLSモデルに基づいています。WAAPモデルには、十分な検出力を持つ推定値が少"
+"なくとも %1$i 個必要です。"
 
 msgid ""
-"Cannot compute results. All entries of the sample size variable (%s) must be "
-"greater than four."
+"Results are based on the WLS model: the WAAP model requires at least %1$i "
+"adequately powered or unaffected estimates."
 msgstr ""
-"結果を計算できません。サンプルサイズ変数 (%s) のすべてのエントリは 4 より大き"
-"い値でなければなりません。"
-
-msgid "95%% Confidence Interval"
-msgstr "95%% 信頼区間"
-
-msgid "Error: There were not enough adequately powered studies (k = %1$i)"
-msgstr "エラー: 十分な検出力のある研究がありませんでした(k = %1$i)"
-
-msgid "Note: There were %1$i adequately powered studies"
-msgstr "注: 十分に検出力のある研究が %1$i ありました"
-
-msgid "Model Tests"
-msgstr "モデル検定"
-
-msgid "Test of Effect"
-msgstr "効果量の検定"
-
-msgid "Test of Publication Bias"
-msgstr "出版バイアス(Publication Bias)の検定"
-
-msgid "Mean Estimates (%s)"
-msgstr "平均推定値(%s)"
-
-msgid "Multiplicative Heterogeneity Estimates"
-msgstr "乗法異質性の推定値"
-
-msgid "Estimated %1$s Regression"
-msgstr "推定された %1$s 回帰"
-
-msgid "Cohen's d"
-msgstr "コーエン(Cohen)のd"
-
-msgid "Fisher's z"
-msgstr "フィッシャーのz"
-
-msgid "Mean Model Estimates (%s)"
-msgstr "平均モデル推定値 (%s)"
+"結果はWLSモデルに基づいています。WAAPモデルには、十分な検出力を持つか影響を受"
+"けない推定値が少なくとも %1$i 個必要です。"
 
 msgid ""
-"The figure could not be created since one of the estimates is not a number."
-msgstr "推定値の1つが数字ではないため、図は作成できませんでした。"
-
-msgid ""
-"WAAP was not estimated: There were only %1$i adequately powered studies "
-"(power > 80%%)."
+"The power is evaluated at the moderator-specific predicted effects of the "
+"WLS model."
 msgstr ""
-"WAAP は推定されなかった: 十分な検出力を持つ研究は %1$i のみであった(検出力"
-">80%%)。"
+"検出力は、WLSモデルからモデレータごとに予測される効果で評価しています。"
 
-msgid "There were %1$i adequately powered studies (power > 80%%)."
-msgstr "十分な検出力を持つ研究は %1$i あった(検出力>80%%)。"
+msgid "The power is evaluated at the pooled effect of the WLS model."
+msgstr "検出力は、WLSモデルの統合効果で評価しています。"
+
+msgid "The power of the estimates could not be computed: %1$s"
+msgstr "推定値の検出力を計算できませんでした: %1$s"
+
+msgid "The WAAP model failed: %1$s"
+msgstr "WAAPモデルのあてはめに失敗しました: %1$s"
+
+msgid ""
+"The moderators of the WAAP model are not estimable from the retained "
+"estimates."
+msgstr "残した推定値からは、WAAPモデルのモデレータを推定できません。"
+
+msgid "%1$i observation was omitted due to missing values."
+msgid_plural "%1$i observations were omitted due to missing values."
+msgstr[0] "欠測値のため %1$i 件の観測値が除外されました。"
+
+msgid "%1$s: %2$i observation was omitted due to missing values."
+msgid_plural "%1$s: %2$i observations were omitted due to missing values."
+msgstr[0] "%1$s: 欠測値のため %2$i 件の観測値が除外されました。"
+
+msgid ""
+"The component indicator %1$s is 0 for all treatments of the scope and is not "
+"used as a component."
+msgid_plural ""
+"The component indicators %1$s are 0 for all treatments of the scope and are "
+"not used as components."
+msgstr[0] ""
+
+msgid ""
+"The component indicator %1$s is 0 for all treatments of the network and is "
+"not used as a component."
+msgid_plural ""
+"The component indicators %1$s are 0 for all treatments of the network and "
+"are not used as components."
+msgstr[0] ""
+
+msgid ""
+"The multi-arm study %1$s has comparisons without an effect size (e.g., "
+"events in all or in none of the participants of two of its arms), but a "
+"multi-arm study needs all of its comparisons. Set 'Drop studies with no "
+"cases/events' in the 'Advanced' section to 'No' to keep these comparisons "
+"(with the continuity correction), or remove the study."
+msgid_plural ""
+"The multi-arm studies %1$s have comparisons without an effect size (e.g., "
+"events in all or in none of the participants of two of their arms), but a "
+"multi-arm study needs all of its comparisons. Set 'Drop studies with no "
+"cases/events' in the 'Advanced' section to 'No' to keep these comparisons "
+"(with the continuity correction), or remove the studies."
+msgstr[0] ""
+
+msgid "%1$i more study has a wrong number of comparisons."
+msgid_plural "%1$i more studies have a wrong number of comparisons."
+msgstr[0] ""
+
+msgid ""
+"%1$i study with a single arm was excluded (a study needs at least two arms): "
+"%2$s."
+msgid_plural ""
+"%1$i studies with a single arm were excluded (a study needs at least two "
+"arms): %2$s."
+msgstr[0] ""
+
+msgid ""
+"%1$i study was excluded because none of its effect sizes could be computed "
+"(e.g., events in all or in none of the participants of the compared arms): "
+"%2$s."
+msgid_plural ""
+"%1$i studies were excluded because none of their effect sizes could be "
+"computed (e.g., events in all or in none of the participants of the compared "
+"arms): %2$s."
+msgstr[0] ""
+
+msgid ""
+"%1$i study had arms omitted due to missing values and is analysed with its "
+"remaining arms: %2$s."
+msgid_plural ""
+"%1$i studies had arms omitted due to missing values and are analysed with "
+"their remaining arms: %2$s."
+msgstr[0] ""
+
+msgid ""
+"%1$i multi-arm study had comparisons omitted due to missing values and is "
+"analysed with its remaining comparisons: %2$s."
+msgid_plural ""
+"%1$i multi-arm studies had comparisons omitted due to missing values and are "
+"analysed with their remaining comparisons: %2$s."
+msgstr[0] ""
 
 msgid "%i observation was removed due to missing values."
 msgid_plural "%i observations were removed due to missing values."
@@ -2718,6 +3680,14 @@ msgstr[0] ""
 "最大ツリー深度を超えました。「最大ツリー深度」を慎重に大きくすれば解決できま"
 "す。"
 
+msgid "The bias adjustment applies to %1$i estimate."
+msgid_plural "The bias adjustment applies to %1$i estimates."
+msgstr[0] "バイアスの補正は %1$i 個の推定値に適用されます。"
+
+msgid "%1$i estimate at level '%2$s' is unaffected."
+msgid_plural "%1$i estimates at level '%2$s' are unaffected."
+msgstr[0] "水準 '%2$s' の推定値 %1$i 個は選択の影響を受けません。"
+
 msgid ""
 "The selection weight for p-value interval %1$s is fixed at zero, but the "
 "interval contains %2$i selected estimate. Use a positive weight or NA to "
@@ -2727,14 +3697,13 @@ msgid_plural ""
 "interval contains %2$i selected estimates. Use a positive weight or NA to "
 "estimate the weight."
 msgstr[0] ""
+"p値の区間 %1$s の選択の重みは0に固定されていますが、この区間には選択の対象と"
+"なる推定値が %2$i 個含まれています。正の重みを使うか、NAにして重みを推定して"
+"ください。"
 
 msgid "Selection applies to %1$i estimate."
 msgid_plural "Selection applies to %1$i estimates."
-msgstr[0] ""
-
-msgid "%1$i estimate at level '%2$s' is unaffected."
-msgid_plural "%1$i estimates at level '%2$s' are unaffected."
-msgstr[0] ""
+msgstr[0] "選択は %1$i 個の推定値に適用されます。"
 
 msgid ""
 "For numerical stability, metafor clips selection p-values to [%1$s, %2$s]. "
@@ -2743,18 +3712,83 @@ msgid_plural ""
 "For numerical stability, metafor clips selection p-values to [%1$s, %2$s]. "
 "This affects %3$i selected estimates."
 msgstr[0] ""
+"数値的な安定のため、metaforは選択に使うp値を [%1$s, %2$s] の範囲に切り詰めま"
+"す。これは選択の対象となる推定値 %3$i 個に影響します。"
+
+msgid "%1$i of %2$i estimates is adequately powered (power ≥ %3$s%%)."
+msgid_plural "%1$i of %2$i estimates are adequately powered (power ≥ %3$s%%)."
+msgstr[0] ""
+"%2$i 個の推定値のうち %1$i 個が十分な検出力を持ちます(検出力 ≥ %3$s%%)。"
+
+msgid "%1$i estimate at level '%2$s' is unaffected and always retained."
+msgid_plural ""
+"%1$i estimates at level '%2$s' are unaffected and always retained."
+msgstr[0] "水準 '%2$s' の推定値 %1$i 個は影響を受けないため、常に残ります。"
+
+#~ msgid ""
+#~ "Cannot compute results. All entries of the correlation coefficient "
+#~ "variable (%s) must be between -1 and 1."
+#~ msgstr ""
+#~ "結果を計算できません。相関係数変数 (%s) のすべてのエントリは -1 から 1 の"
+#~ "間でなければなりません。"
+
+#~ msgid ""
+#~ "Cannot compute results. All entries of the sample size variable (%s) must "
+#~ "be greater than four."
+#~ msgstr ""
+#~ "結果を計算できません。サンプルサイズ変数 (%s) のすべてのエントリは 4 より"
+#~ "大きい値でなければなりません。"
+
+#~ msgid "95%% Confidence Interval"
+#~ msgstr "95%% 信頼区間"
+
+#~ msgid "Error: There were not enough adequately powered studies (k = %1$i)"
+#~ msgstr "エラー: 十分な検出力のある研究がありませんでした(k = %1$i)"
+
+#~ msgid "Note: There were %1$i adequately powered studies"
+#~ msgstr "注: 十分に検出力のある研究が %1$i ありました"
+
+#~ msgid "Model Tests"
+#~ msgstr "モデル検定"
+
+#~ msgid "Test of Publication Bias"
+#~ msgstr "出版バイアス(Publication Bias)の検定"
+
+#~ msgid "Mean Estimates (%s)"
+#~ msgstr "平均推定値(%s)"
+
+#~ msgid "Multiplicative Heterogeneity Estimates"
+#~ msgstr "乗法異質性の推定値"
+
+#~ msgid "Estimated %1$s Regression"
+#~ msgstr "推定された %1$s 回帰"
+
+#~ msgid "Cohen's d"
+#~ msgstr "コーエン(Cohen)のd"
+
+#~ msgid "Fisher's z"
+#~ msgstr "フィッシャーのz"
+
+#~ msgid "Mean Model Estimates (%s)"
+#~ msgstr "平均モデル推定値 (%s)"
+
+#~ msgid ""
+#~ "The figure could not be created since one of the estimates is not a "
+#~ "number."
+#~ msgstr "推定値の1つが数字ではないため、図は作成できませんでした。"
+
+#~ msgid ""
+#~ "WAAP was not estimated: There were only %1$i adequately powered studies "
+#~ "(power > 80%%)."
+#~ msgstr ""
+#~ "WAAP は推定されなかった: 十分な検出力を持つ研究は %1$i のみであった(検出力"
+#~ ">80%%)。"
 
 #~ msgid "Weight Function (%s)"
 #~ msgstr "重み関数(%s)"
 
-#~ msgid "Publication Probability"
-#~ msgstr "出版確率"
-
 #~ msgid "Fixed effects (adjusted)"
 #~ msgstr "固定効果 (調整済み)"
-
-#~ msgid "Test of Heterogeneity"
-#~ msgstr "異質性の検定"
 
 #~ msgid "Note:"
 #~ msgstr "注:"
@@ -2767,9 +3801,6 @@ msgstr[0] ""
 
 #~ msgid "Assuming heterogeneity"
 #~ msgstr "異質性を仮定"
-
-#~ msgid "Fixed Effects Estimates"
-#~ msgstr "固定効果の推定値"
 
 #~ msgid "Estimated Weights"
 #~ msgstr "推定ウェイト"
@@ -2878,9 +3909,6 @@ msgstr[0] ""
 
 #~ msgid "Prior Plots"
 #~ msgstr "事前分布プロット"
-
-#~ msgid "Effect"
-#~ msgstr "効果"
 
 #~ msgid "Model Preview"
 #~ msgstr "モデルプレビュー"
@@ -3053,17 +4081,11 @@ msgstr[0] ""
 #~ msgid "Test of Residual Heterogeneity"
 #~ msgstr "残差異質性の検定"
 
-#~ msgid "The model was estimated using %1$s method."
-#~ msgstr "モデルは %1$s 法で推定されました."
-
 #~ msgid "I%s (%%)"
 #~ msgstr "I%s (%%)"
 
 #~ msgid "H%s"
 #~ msgstr "H%s"
-
-#~ msgid "Rank test"
-#~ msgstr "順位検定"
 
 #~ msgid "Cases marked with %s are influential."
 #~ msgstr "%s でマークされたケースは影響力があります."

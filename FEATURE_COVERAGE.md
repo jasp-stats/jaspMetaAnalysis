@@ -14,6 +14,7 @@
 | `metafor::vcalc()` | Classical Meta-Analysis (Multilevel/Multivariate); Effect Size Aggregation. Variance-covariance matrix construction for dependent effect sizes; cluster-based dependence; subgrouped dependence; construct/type variables; within-study correlations; contrast groups; weights for contrast-based dependence. |
 | `metafor::robust()` | Classical Meta-Analysis; Classical Meta-Analysis (Multilevel/Multivariate); PET-PEESE; WAAP-WLS. Cluster-robust coefficient tests and confidence intervals when a clustering variable is supplied. |
 | `metafor::permutest()` | Classical Meta-Analysis; Classical Meta-Analysis (Multilevel/Multivariate). Permutation tests for effect-size moderation and heterogeneity moderation; omnibus and term-level tests. |
+| `metafor::anova.rma()` | Classical Network Meta-Analysis. Wald test of the slope coefficients (`btt`) of network meta-regression fits (the `rma.mv` model returned by `netmeta::netmetareg()`), called through `stats::anova()`; the moderation test of the network meta-regression. |
 | `metafor::selmodel()` | Selection Models. Publication-bias selection models with 3PSM/4PSM presets and custom step, continuous, and truncation weight functions; moderator and subgroup models; one- or two-sided selection; precision dependence; ordinal weight constraints; multiple candidate models with fit statistics and AIC/AICc/BIC weights. |
 | `metafor::trimfill()` | Funnel Plot. Trim-and-fill publication-bias adjustment; missing-study estimates; adjusted funnel plot; trim-and-fill parameter table. |
 | `metafor::regtest()` | Funnel Plot. Funnel-plot asymmetry tests through meta-regression and weighted-regression/Egger-style tests. |
@@ -131,3 +132,50 @@ Major `robvis` functions/features not implemented yet:
 - `robvis::rob_forest()` for appending risk-of-bias traffic-light plots to forest plots.
 - `robvis::rob_append_weights()` for deriving weights directly from `metafor` model objects; current UI requires a weights column.
 - Dynamic `robvis::rob_tools()` template listing; current UI hard-codes RoB 2, ROBINS-I, and QUADAS-2.
+
+## netmeta (3.7-0)
+
+| Function | Analysis |
+| --- | --- |
+| `netmeta::netmeta()` | Classical Network Meta-Analysis. Graph-theoretical inverse-variance analysis of contrasts or arm-based data via `meta::pairwise()`. Equal- and random-effects models with DerSimonian–Laird, REML, ML, or a fixed τ² for random effects. Supports multi-arm consistency checks, subgroup fits and comparison-specific Cochran Q tests, z or t inference (t uses Q degrees of freedom), confidence and prediction intervals, and τ, τ², I², and Q statistics. Outputs include reference-based and all-pairs estimates, effect-size transformations, forest plots, and fitted R code. League tables show network estimates below the diagonal and direct estimates above. |
+| `netmeta::netmetabin()` | Classical Network Meta-Analysis. Log odds ratios for rare binary events from arm-level counts. Common-effect Mantel–Haenszel and non-central hypergeometric models, plus penalized logistic regression with common effects or dispersion-based random effects. Includes P-scores, league tables, forest and network plots, direct evidence, pairwise analyses, funnel plots, and study impact. SIDDE is available for Mantel–Haenszel and non-central hypergeometric models. Penalized logistic regression requires at least three treatments and uses normal intervals for random-effects direct estimates. Mantel–Haenszel and non-central hypergeometric exclusions can disconnect the network or change the reference treatment. |
+| `netmeta::netconnection()` | Classical Network Meta-Analysis. Checks network connectivity and identifies subnetworks. Disconnected networks require inverse-variance component network meta-analysis. |
+| `netmeta::netrank()` | Classical Network Meta-Analysis. P-scores for either direction of benefit, with ranking tables and ordering of league tables and forest plots. P-scores require all treatment contrasts to be estimable. Tables and plots use treatment order when ranking is unavailable. |
+| `netmeta::rankogram()` | Classical Network Meta-Analysis. Resampling-based SUCRA, probability of being best, mean and median rank, and rankograms with optional cumulative plots, simulation count, and seed. Requires at least three treatments and inverse-variance pooling. |
+| `netmeta::decomp.design()` | Classical Network Meta-Analysis. Q decomposition into within-design heterogeneity and between-design inconsistency, including the random-effects design-by-treatment interaction model. Requires at least three treatments and inverse-variance pooling. |
+| `netmeta::netsplit()` | Classical Network Meta-Analysis. Back-calculation and SIDDE node splitting with direct, indirect, and network estimates, tests of direct–indirect differences, comparison filters, and forest plots. Count-based node splitting is limited to SIDDE for Mantel–Haenszel and non-central hypergeometric models, with direct evidence proportions unavailable. |
+| `netmeta::netheat()` | Classical Network Meta-Analysis. Net heat plot of design-level inconsistency for inverse-variance fits. |
+| `netmeta::netmeasures()` | Classical Network Meta-Analysis. Direct evidence proportion, mean path length, and minimal parallelism. Path length and parallelism require inverse-variance fits, and parallelism requires at least three treatments. Non-central hypergeometric proportions use Mantel–Haenszel direct variances and can fall below 1 for direct-only comparisons. |
+| `netmeta::netcontrib()` | Classical Network Meta-Analysis. Contribution matrices for inverse-variance fits using shortest paths, random walks, or a pseudoinverse. |
+| `netmeta::netimpact()` | Classical Network Meta-Analysis. Impact of each study on the network estimates. |
+| `netmeta::netpairwise()` | Classical Network Meta-Analysis. Meta-analyses of direct comparisons. Tests and intervals use the normal distribution, including when the network uses t inference. |
+| `netmeta::netgraph()` | Classical Network Meta-Analysis. Circular, minimum-crossing circular, and stress-majorization layouts. Edge widths can reflect study count or precision, and node sizes can reflect study count or sample size. Both can be fixed. Supports study-count labels and multi-arm highlighting. Two-treatment and disconnected component networks use a circular layout. Disconnected component networks use study counts for edge widths when precision is selected. |
+| `meta::funnel()` (the `funnel.netmeta()` method of `netmeta`) | Classical Network Meta-Analysis. Comparison-adjusted funnel plots centered on the pooled direct estimates, with pseudo confidence intervals and reference-first or custom treatment order. |
+| `netmeta::netmetareg()` | Classical Network Meta-Analysis. Inverse-variance network meta-regression with a continuous or two-level predictor, common or independent slopes, moderation tests, residual heterogeneity, and subgroup fits. Uses retained comparisons. Multi-arm comparisons are treated as independent for contrast-based, general arm-level, log ratio of means, and incidence-rate inputs. |
+| `netmeta::netcomb()` / `netmeta::discomb()` | Classical Network Meta-Analysis. Additive component models for connected or disconnected networks. Supports components from treatment names or binary arm-level indicators, an inactive treatment, and component interactions. Outputs include treatment and component effects, heterogeneity, league tables, rankings, and forest and network plots. Includes a test of the additive model. Standard and difference tests require a connected network. Unidentified treatment contrasts are reported as missing. |
+
+Major `netmeta` functions/features not implemented yet:
+
+- `netmeta::netposet()` / `netmeta::hasse()` / `netmeta::vikor()` for ranking of treatments across several outcomes (partial order, Hasse diagrams, VIKOR).
+- `netmeta::netbind()` for combining several network meta-analyses (for example, of several outcomes).
+- `netmeta::netleague()` with two outcomes (league table of two network meta-analyses).
+- `netmeta::netpath()` for the path-based inconsistency method.
+- `netmeta::netcomparison()` / `netmeta::netcomplex()` for arbitrary complex interventions in component network meta-analysis.
+- Three-dimensional network graphs (`netmeta::netgraph()` with `dim = "3d"`).
+- Network meta-regression under the unrelated mean effects model (inconsistency meta-regression with `consistency = FALSE`).
+- Contributions by the `cccp` solver (`netmeta::netcontrib()`, requires an additional package).
+- Radial plots of netmeta objects (`radial()` method) and `netmeta::nettable()` summary tables.
+
+## meta (8.5-0)
+
+| Function | Analysis |
+| --- | --- |
+| `meta::pairwise()` | Classical Network Meta-Analysis. Transformation of arm-based data into pairwise contrasts for binary (log odds ratio, log risk ratio, risk difference, arcsine square root difference), continuous (mean difference, standardized mean difference as Cohen's d without the small-sample correction, log ratio of means), incidence rate (log incidence rate ratio, rate difference, square root rate difference), and general arm-level effect size data; continuity correction value, application rule, and treatment of studies without cases or events (the option to drop them applies to the odds ratio and the risk ratio, as `allstudies` of `meta`; the group is disabled for the count-based pooling methods, which do not use it); the log ratio of means requires positive means. |
+| `meta::metagen()` | Classical Network Meta-Analysis. Meta-analysis of the comparison-adjusted effects (DerSimonian-Laird) for the funnel plot asymmetry tests; also used inside `netmeta::netpairwise()`. |
+| `meta::metabias()` | Classical Network Meta-Analysis. Egger, Begg and Mazumdar, and Thompson and Sharp funnel plot asymmetry tests on the comparison-adjusted effects (a test that fails, e.g., because all comparisons have the same precision, shows its error in a note; the note on at least 10 comparisons is for tests that return no statistic). |
+
+Major `meta` functions/features not implemented yet:
+
+- Pairwise meta-analysis functions such as `meta::metabin()`, `meta::metacont()`, `meta::metainc()`, `meta::metamean()`, `meta::metaprop()`, `meta::metacor()`, and `meta::metareg()` (pairwise meta-analyses are available in other analyses through `metafor`).
+- `meta::forest()` and `meta::funnel()` plots of pairwise meta-analyses (the network forest and funnel plots are drawn by the module).
+- Other `meta::metabias()` asymmetry tests (for example, Harbord, Peters, Macaskill, Deeks, Pustejovsky-Rodgers, arcsine, and Schwarzer) and `meta::trimfill()`.

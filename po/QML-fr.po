@@ -265,18 +265,6 @@ msgctxt "MultilevelMetaAnalysis|"
 msgid "Profile Random Effects Parameters (takes time)"
 msgstr "Paramètres profils des effets aléatoires (long)"
 
-msgctxt "PetPeese|"
-msgid "Effect sizes & SE"
-msgstr "Tailles d'effet et erreur standard"
-
-msgctxt "PetPeese|"
-msgid "Correlations & N"
-msgstr "Corrélations et N"
-
-msgctxt "PetPeese|"
-msgid "Correlation"
-msgstr "Corrélation"
-
 #, fuzzy
 msgctxt "PetPeese|"
 msgid "Effect Size"
@@ -286,43 +274,6 @@ msgstr "Taille d'Effet"
 msgctxt "PetPeese|"
 msgid "Effect Size Standard Error"
 msgstr "Erreur Standard de la Taille d'Effet"
-
-msgctxt "PetPeese|"
-msgid "Transform correlations to"
-msgstr "Transformer les corrélations en"
-
-msgctxt "PetPeese|"
-msgid "Fisher's z"
-msgstr "z de Fisher"
-
-msgctxt "PetPeese|"
-msgid "Cohen's d"
-msgstr "d de Cohen"
-
-msgctxt "PetPeese|"
-msgid "Inference"
-msgstr "Inférence"
-
-msgctxt "PetPeese|"
-msgid "Multiplicative heterogeneity estimates"
-msgstr "Estimations d'hétérogénéité multiplicative"
-
-#, fuzzy
-msgctxt "PetPeese|"
-msgid "Plots"
-msgstr "Tracés"
-
-msgctxt "PetPeese|"
-msgid "PET"
-msgstr "PET"
-
-msgctxt "PetPeese|"
-msgid "PEESE"
-msgstr "PEESE"
-
-msgctxt "PetPeese|"
-msgid "Mean model estimates"
-msgstr "Estimations moyennes du modèle"
 
 msgctxt "BayesianMetaAnalysisAdvanced|"
 msgid "Advanced"
@@ -936,18 +887,6 @@ msgctxt "SelectionModels|"
 msgid "Negative"
 msgstr "Négative"
 
-msgctxt "WaapWls|"
-msgid "Effect sizes & SE"
-msgstr "Tailles d'effet et erreur standard"
-
-msgctxt "WaapWls|"
-msgid "Correlations & N"
-msgstr "Corrélations et N"
-
-msgctxt "WaapWls|"
-msgid "Correlation"
-msgstr "Corrélation"
-
 #, fuzzy
 msgctxt "WaapWls|"
 msgid "Effect Size"
@@ -957,31 +896,6 @@ msgstr "Taille d'Effet"
 msgctxt "WaapWls|"
 msgid "Effect Size Standard Error"
 msgstr "Erreur Standard de la Taille d'Effet"
-
-msgctxt "WaapWls|"
-msgid "Transform correlations to"
-msgstr "Transformer les corrélations en"
-
-msgctxt "WaapWls|"
-msgid "Fisher's z"
-msgstr "z de Fisher"
-
-msgctxt "WaapWls|"
-msgid "Cohen's d"
-msgstr "d de Cohen"
-
-msgctxt "WaapWls|"
-msgid "Inference"
-msgstr "Inférence"
-
-#, fuzzy
-msgctxt "WaapWls|"
-msgid "Plots"
-msgstr "Tracés"
-
-msgctxt "WaapWls|"
-msgid "Mean model estimates"
-msgstr "Estimations moyennes du modèle"
 
 msgctxt "Description|"
 msgid "Penalized Meta-Analysis"
@@ -1150,17 +1064,9 @@ msgctxt "PenalizedMetaAnalysis|"
 msgid "Maximum treedepth"
 msgstr "Profondeur d'arbre maximale"
 
-msgctxt "PetPeese|"
-msgid "Measure"
-msgstr "Mesure"
-
 msgctxt "BayesianMetaAnalysisAdvanced|"
 msgid "samples:"
 msgstr "échantillons :"
-
-msgctxt "WaapWls|"
-msgid "Measure"
-msgstr "Mesure"
 
 msgctxt "PenalizedMetaAnalysis|"
 msgid "Terms"
@@ -1181,22 +1087,6 @@ msgstr "Termes disponibles"
 msgctxt "PenalizedMetaAnalysis|"
 msgid "Selected terms"
 msgstr "Termes sélectionnés"
-
-msgctxt "PetPeese|"
-msgid "Sample size"
-msgstr "Taille d'échantillon"
-
-msgctxt "PetPeese|"
-msgid "Mean estimates table"
-msgstr "Tableau des estimations moyennes"
-
-msgctxt "PetPeese|"
-msgid "Regression estimates table"
-msgstr "Tableau des estimations de régression"
-
-msgctxt "PetPeese|"
-msgid "Regression Estimate"
-msgstr "Estimation de régression"
 
 msgctxt "PredictionPerformanceData|"
 msgid "O/E Ratio"
@@ -1241,18 +1131,6 @@ msgstr "tau : hétérogénéité (écart-type inter-études)"
 msgctxt "PredictionPerformancePriors|"
 msgid "T"
 msgstr "T"
-
-msgctxt "WaapWls|"
-msgid "Sample size"
-msgstr "Taille d'échantillon"
-
-msgctxt "WaapWls|"
-msgid "Mean estimates table"
-msgstr "Tableau des estimations moyennes"
-
-msgctxt "WaapWls|"
-msgid "Multiplicative heterogeneity estimates table"
-msgstr "Tableau des estimations d'hétérogénéité multiplicative"
 
 msgctxt "PredictionPerformanceInference|"
 msgid "Normal/Logit"
@@ -1471,16 +1349,6 @@ msgstr ""
 "Variable contenant les erreurs standard correspondant aux tailles d'effet."
 
 msgctxt "ClassicalMetaAnalysis|"
-msgid ""
-"Method for testing the model coefficients: 'z' uses standard normal "
-"approximation, 't' uses t-distribution, and 'knha' uses the Knapp and "
-"Hartung adjustment (default)."
-msgstr ""
-"Méthode de test des coefficients du modèle : « z » utilise l'approximation "
-"normale standard, « t » utilise la distribution t, et « knha » utilise "
-"l'ajustement de Knapp et Hartung (par défaut)."
-
-msgctxt "ClassicalMetaAnalysis|"
 msgid "Predictors"
 msgstr "Prédicteurs"
 
@@ -1525,14 +1393,6 @@ msgid "Fixed effect test"
 msgstr "Test de l'effet fixe"
 
 msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Method for testing the model coefficients: 'z' uses standard normal "
-"approximation, 't' uses t-distribution."
-msgstr ""
-"Méthode de test des coefficients du modèle : « z » utilise l'approximation "
-"normale standard, « t » utilise la distribution t."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
 msgid "Predictors"
 msgstr "Prédicteurs"
 
@@ -1566,316 +1426,6 @@ msgid ""
 msgstr ""
 "Variable contenant les étiquettes des études. Utilisée pour étiqueter les "
 "sorties et les graphiques."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Type of random effect to include in the model."
-msgstr "Type d'effet aléatoire à inclure dans le modèle."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Simple"
-msgstr "Simple"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Nested (multilevel)"
-msgstr "Imbriqué (multiniveau)"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Random slopes"
-msgstr "Pentes aléatoires"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Structured"
-msgstr "Structuré"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Autoregressive"
-msgstr "Autorégressif"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Spatial"
-msgstr "Spatial"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Known correlation"
-msgstr "Corrélation connue"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Structure"
-msgstr "Structure"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Structure of the random effect when the type is 'Structured', "
-"'Autoregressive', or 'Spatial'. Available structures depend on the selected "
-"type."
-msgstr ""
-"Structure de l'effet aléatoire lorsque le type est « Structuré », "
-"« Autorégressif » ou « Spatial ». Les structures disponibles dépendent du "
-"type sélectionné."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Compound symmetry"
-msgstr "Symétrie composée"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Heteroscedastic compound symmetry"
-msgstr "Symétrie composée hétéroscédastique"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Unstructured "
-msgstr "Non structuré "
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Identity"
-msgstr "Identité"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Diagonal"
-msgstr "Diagonal"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "AR(1)"
-msgstr "AR(1)"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Heteroscedastic AR(1)"
-msgstr "AR(1) hétéroscédastique"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Continuous-time AR"
-msgstr "AR en temps continu"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Exponential"
-msgstr "Exponentielle"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Gaussian"
-msgstr "Gaussien"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Linear"
-msgstr "Linéaire"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Rational quadratic"
-msgstr "Quadratique rationnelle"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Spherical"
-msgstr "Sphérique"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Specification"
-msgstr "Spécification"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Random Slope Terms"
-msgstr "Termes de pente aléatoire"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Variables to include as random slope terms in the model. Available when the "
-"random effect type is 'Random slopes'."
-msgstr ""
-"Variables à inclure comme termes de pente aléatoire dans le modèle. "
-"Disponible lorsque le type d'effet aléatoire est « Pentes aléatoires »."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Factor Levels"
-msgstr "Niveaux de facteur"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Variable indicating the factor levels ('Inner Term') for the structured "
-"random effect. Available when the random effect type is 'Structured'."
-msgstr ""
-"Variable indiquant les niveaux de facteur (« Terme interne ») pour l'effet "
-"aléatoire structuré. Disponible lorsque le type d'effet aléatoire est "
-"« Structuré »."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Level 1"
-msgstr "Niveau 1"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Level 2"
-msgstr "Niveau 2"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Level 3"
-msgstr "Niveau 3"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Level 4"
-msgstr "Niveau 4"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Level 5"
-msgstr "Niveau 5"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Time"
-msgstr "Temps"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Variable indicating time points for an autoregressive random effects "
-"structure. Available when the random effect type is 'Autoregressive'."
-msgstr ""
-"Variable indiquant les moments temporels pour une structure d'effets "
-"aléatoires autorégressive. Disponible lorsque le type d'effet aléatoire est "
-"« Autorégressif »."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Spatial Coordinates"
-msgstr "Coordonnées spatiales"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Variables representing spatial coordinates for a spatial random effects "
-"structure. Available when the random effect type is 'Spatial' and the "
-"distance metric is not 'Great-circle' or prespecified in a file."
-msgstr ""
-"Variables représentant les coordonnées spatiales pour une structure d'effets "
-"aléatoires spatiale. Disponible lorsque le type d'effet aléatoire est "
-"« Spatial » et que la métrique de distance n'est pas « Grand cercle » ou "
-"prédéfinie dans un fichier."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Longitude"
-msgstr "Longitude"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Variable representing longitude (in decimal degrees, with minus signs for "
-"West) for a spatial random effects structure using the 'Great-circle' "
-"distance metric. Available when the random effect type is 'Spatial' and the "
-"distance metric is 'Great-circle'."
-msgstr ""
-"Variable représentant la longitude (en degrés décimaux, avec des signes "
-"négatifs pour l'Ouest) pour une structure d'effets aléatoires spatiale "
-"utilisant la métrique de distance « Grand cercle ». Disponible lorsque le "
-"type d'effet aléatoire est « Spatial » et que la métrique de distance est "
-"« Grand cercle »."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Latitude"
-msgstr "Latitude"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Variable representing latitude (in decimal degrees, with minus signs for "
-"South) for a spatial random effects structure using the 'Great-circle' "
-"distance metric. Available when the random effect type is 'Spatial' and the "
-"distance metric is 'Great-circle'."
-msgstr ""
-"Variable représentant la latitude (en degrés décimaux, avec des signes "
-"négatifs pour le Sud) pour une structure d'effets aléatoires spatiale "
-"utilisant la métrique de distance « Grand cercle ». Disponible lorsque le "
-"type d'effet aléatoire est « Spatial » et que la métrique de distance est "
-"« Grand cercle »."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Location Identifier"
-msgstr "Identifiant du lieu"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Variable identifying locations when loading distances matrix from a file for "
-"a spatial random effects structure. The location corresponds to the row and "
-"column names of the distance matrix. The names cannot start with a number."
-msgstr ""
-"Variable identifiant les lieux lors du chargement d'une matrice de distances "
-"depuis un fichier pour une structure d'effets aléatoires spatiale. Le lieu "
-"correspond aux noms des lignes et des colonnes de la matrice de distances. "
-"Les noms ne peuvent pas commencer par un chiffre."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Grouping Factor"
-msgstr "Facteur de groupement"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Grouping variable specifying which observations share the same random effect "
-"('Outer Term'). Available for random effect types other than 'Nested "
-"(Multilevel)'. The 'Grouping Factor' is not required for 'Spatial' Random "
-"Effects."
-msgstr ""
-"Variable de groupement spécifiant quelles observations partagent le même "
-"effet aléatoire (« Terme externe »). Disponible pour les types d'effets "
-"aléatoires autres que « Imbriqué (multiniveau) ». Le « Facteur de "
-"groupement » n'est pas requis pour les effets aléatoires « Spatial »."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Distance metric"
-msgstr "Métrique de distance"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Distance metric used to calculate distances in a spatial random effects "
-"structure. Available when the random effect type is 'Spatial'."
-msgstr ""
-"Métrique de distance utilisée pour calculer les distances dans une structure "
-"d'effets aléatoires spatiale. Disponible lorsque le type d'effet aléatoire "
-"est « Spatial »."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Euclidean"
-msgstr "Euclidienne"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Manhattan"
-msgstr "Manhattan"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Maximum"
-msgstr "Maximum"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Great-circle"
-msgstr "Grand cercle"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Load from file"
-msgstr "Charger depuis un fichier"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Distance matrix file"
-msgstr "Fichier de matrice de distances"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"CSV file containing the distance matrix for the spatial random effects "
-"structure. The first row and the first column of the file must contain names "
-"that map the matrix entries to the 'Location Identifier' (the names cannot "
-"start with a number). Available when the random effect type is 'Spatial' and "
-"the distance metric is loaded from a file."
-msgstr ""
-"Fichier CSV contenant la matrice de distances pour la structure d'effets "
-"aléatoires spatiale. La première ligne et la première colonne du fichier "
-"doivent contenir des noms qui associent les entrées de la matrice à "
-"l'« Identifiant du lieu » (les noms ne peuvent pas commencer par un "
-"chiffre). Disponible lorsque le type d'effet aléatoire est « Spatial » et "
-"que la métrique de distance est chargée depuis un fichier."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Correlation matrix file"
-msgstr "Fichier de matrice de corrélation"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"CSV file containing the known correlation matrix for the random effects "
-"structure. The first row and the first column of the file must contain names "
-"that map the matrix entries to the 'Grouping Factor' (the names cannot start "
-"with a number). Available when the random effect type is 'Known correlation'."
-msgstr ""
-"Fichier CSV contenant la matrice de corrélation connue pour la structure "
-"d'effets aléatoires. La première ligne et la première colonne du fichier "
-"doivent contenir des noms qui associent les entrées de la matrice au "
-"« Facteur de groupement » (les noms ne peuvent pas commencer par un "
-"chiffre). Disponible lorsque le type d'effet aléatoire est « Corrélation "
-"connue »."
 
 #, qt-format
 msgctxt "EffectSizeComputation|"
@@ -2965,14 +2515,6 @@ msgid "Weighted estimation"
 msgstr "Estimation pondérée"
 
 msgctxt "ClassicalMetaAnalysisAdvanced|"
-msgid ""
-"Perform weighted estimation using inverse-variance weights. Uncheck for "
-"unweighted estimation."
-msgstr ""
-"Effectuer une estimation pondérée à l'aide des poids d'inverse de la "
-"variance. Décocher pour une estimation non pondérée."
-
-msgctxt "ClassicalMetaAnalysisAdvanced|"
 msgid "Clustering"
 msgstr "Regroupement"
 
@@ -2998,14 +2540,6 @@ msgid "Apply a small-sample correction to the clustered standard errors."
 msgstr ""
 "Appliquer une correction pour petits échantillons aux erreurs standard "
 "regroupées."
-
-msgctxt "ClassicalMetaAnalysisAdvanced|"
-msgid "Random Effects / Modele Structure"
-msgstr "Effets aléatoires / Structure du modèle"
-
-msgctxt "ClassicalMetaAnalysisAdvanced|"
-msgid "Use sparse matricies"
-msgstr "Utiliser des matrices creuses"
 
 msgctxt "ClassicalMetaAnalysisAdvanced|"
 msgid ""
@@ -3054,13 +2588,6 @@ msgstr ""
 msgctxt "ClassicalMetaAnalysisAdvanced|"
 msgid "Weights"
 msgstr "Poids"
-
-msgctxt "ClassicalMetaAnalysisAdvanced|"
-msgid ""
-"Use custom weights for the effect sizes instead of inverse-variance weights."
-msgstr ""
-"Utiliser des poids personnalisés pour les tailles d'effet au lieu des poids "
-"d'inverse de la variance."
 
 msgctxt "ClassicalMetaAnalysisAdvanced|"
 msgid "Add Omibus Moderator Test"
@@ -3236,12 +2763,6 @@ msgstr ""
 msgctxt "ClassicalMetaAnalysisDiagnostics|"
 msgid "Profile likelihood"
 msgstr "Vraisemblance de profil"
-
-msgctxt "ClassicalMetaAnalysisDiagnostics|"
-msgid "Include a profile likelihood plot for the heterogeneity parameter (τ²)."
-msgstr ""
-"Inclure un graphique de vraisemblance de profil pour le paramètre "
-"d'hétérogénéité (τ²)."
 
 msgctxt "ClassicalMetaAnalysisDiagnostics|"
 msgid "Baujat"
@@ -3512,10 +3033,6 @@ msgstr "Inclure les intervalles de confiance dans la sortie tabulaire."
 msgctxt "ClassicalMetaAnalysisStatistics|"
 msgid "Prediction intervals"
 msgstr "Intervalles de prédiction"
-
-msgctxt "ClassicalMetaAnalysisStatistics|"
-msgid "Include prediction intervals in the tabular output."
-msgstr "Inclure les intervalles de prédiction dans la sortie tabulaire."
 
 msgctxt "ClassicalMetaAnalysisStatistics|"
 msgid "Transform effect size"
@@ -3899,28 +3416,6 @@ msgid ""
 msgstr ""
 "Définir la taille d'effet cible pour les tests fail-safe N d'Orwin et "
 "général."
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Random Effects / Model Components"
-msgstr "Effets aléatoires / Composants du modèle"
-
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid ""
-"Options for specifying the random effects components for the meta-analysis "
-"model, including the types of random effects and their associated variables. "
-"Allows modeling of complex data structures such as multilevel, multivariate, "
-"autoregressive, spatial, and other forms of dependency."
-msgstr ""
-"Options pour spécifier les composants d'effets aléatoires du modèle de méta-"
-"analyse, notamment les types d'effets aléatoires et leurs variables "
-"associées. Permet de modéliser des structures de données complexes telles "
-"que multiniveau, multivariées, autorégressives, spatiales et d'autres formes "
-"de dépendance."
-
-#, qt-format
-msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
-msgid "Component %1"
-msgstr "Composant %1"
 
 #, qt-format
 msgctxt "ClassicalMetaAnalysisAdvanced|"
@@ -4657,10 +4152,6 @@ msgstr "Inclure les intervalles de confiance des tailles d'effet estimées."
 msgctxt "BubblePlot|"
 msgid "Prediction intervals"
 msgstr "Intervalles de prédiction"
-
-msgctxt "BubblePlot|"
-msgid "Include prediction intervals of the estimated effect sizes."
-msgstr "Inclure les intervalles de prédiction des tailles d'effet estimées."
 
 msgctxt "BubblePlot|"
 msgid "Theme"
@@ -8811,14 +8302,6 @@ msgid "Predicted effects"
 msgstr "Effets prédits"
 
 msgctxt "ForestPlotStudyInformation|"
-msgid ""
-"Include predicted effect sizes in the middle section of the study-level "
-"information panel."
-msgstr ""
-"Inclure les tailles d'effet prédites dans la section centrale du panneau "
-"d'informations au niveau de l'étude."
-
-msgctxt "ForestPlotStudyInformation|"
 msgid "Study weights"
 msgstr "Poids des études"
 
@@ -10030,4 +9513,2740 @@ msgid ""
 "this analysis replaces the saved results and may reset incompatible "
 "settings. To rerun the original analysis, use JASP 0.98.1 with Meta-Analysis "
 "module 0.95.5."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysis|"
+msgid ""
+"Method for testing the model coefficients: 'z' uses standard normal "
+"approximation, 't' uses t-distribution, and 'knha' uses the Knapp and "
+"Hartung adjustment (default). Clustered models use t-distribution based "
+"tests."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisMultilevelMultivariate|"
+msgid ""
+"Method for testing the model coefficients: 'z' uses standard normal "
+"approximation, 't' uses t-distribution. Clustered models use t-distribution "
+"based tests."
+msgstr ""
+
+msgctxt "PetPeese|"
+msgid ""
+"Adjust for publication bias with PET-PEESE meta-regressions fitted with "
+"metafor. PET includes the standard errors and PEESE the sampling variances "
+"as an additional moderator; the adjusted estimates correspond to a study "
+"with a standard error of zero. Moderators, subgroups, clustering, and the "
+"optional multilevel/multivariate model use the same specification as the "
+"classical meta-analyses."
+msgstr ""
+
+#, fuzzy
+msgctxt "PetPeese|"
+msgid "References"
+msgstr "Références"
+
+#, fuzzy
+msgctxt "PetPeese|"
+msgid "R Packages"
+msgstr "Packages R"
+
+msgctxt "PetPeese|"
+msgid "Observed effect sizes, on the scale used to fit the model."
+msgstr ""
+
+msgctxt "PetPeese|"
+msgid "Standard errors corresponding to the effect sizes."
+msgstr ""
+
+#, fuzzy
+msgctxt "PetPeese|"
+msgid "Fixed effects test"
+msgstr "Test des effets fixes"
+
+msgctxt "PetPeese|"
+msgid ""
+"Method for testing the model coefficients: 'z' uses standard normal "
+"approximation, 't' uses t-distribution, and 'knha' uses the Knapp and "
+"Hartung adjustment (default). Unrestricted weighted least squares always "
+"uses the 'knha' test; clustered models use t-distribution based tests. The "
+"multilevel/multivariate model uses 'z' or 't' tests."
+msgstr ""
+
+#, fuzzy
+msgctxt "PetPeese|"
+msgid "Predictors"
+msgstr "Prédicteurs"
+
+msgctxt "PetPeese|"
+msgid ""
+"Continuous and categorical moderators. Specify interactions and the "
+"intercept in Model. The bias term (standard error or sampling variance) is "
+"always included."
+msgstr ""
+
+#, fuzzy
+msgctxt "PetPeese|"
+msgid "Clustering"
+msgstr "Regroupement"
+
+msgctxt "PetPeese|"
+msgid ""
+"Variable indicating clustering of effect sizes for robust variance "
+"estimation. If the variable is specified, cluster-robust tests and "
+"confidence intervals are provided, including the test used for the PET-PEESE "
+"model selection. See the 'Advanced' section for additional clustering "
+"options."
+msgstr ""
+
+#, fuzzy
+msgctxt "PetPeese|"
+msgid "Study Labels"
+msgstr "Étiquettes des études"
+
+msgctxt "PetPeese|"
+msgid ""
+"Labels for studies in plots. Missing labels do not exclude observations from "
+"fitting."
+msgstr ""
+
+#, fuzzy
+msgctxt "PetPeese|"
+msgid "Subgroup"
+msgstr "Sous-groupe"
+
+msgctxt "PetPeese|"
+msgid ""
+"Fit the models separately within each subgroup. The PET-PEESE model "
+"selection is performed separately for each subgroup."
+msgstr ""
+
+msgctxt "PetPeese|"
+msgid "No Selection"
+msgstr ""
+
+msgctxt "PetPeese|"
+msgid ""
+"Optional factor identifying estimates unaffected by publication bias. Choose "
+"the unaffected level below; the bias term is set to zero for estimates at "
+"that level, so only the remaining estimates inform the small-study effect. "
+"Both remain in the analysis."
+msgstr ""
+
+msgctxt "PetPeese|"
+msgid "Unaffected Level"
+msgstr ""
+
+msgctxt "PetPeese|"
+msgid ""
+"Estimates at this level are unaffected by publication bias. The bias "
+"adjustment applies to all other levels of the assigned factor."
+msgstr ""
+
+#, fuzzy
+msgctxt "PetPeese|"
+msgid "Publication bias adjustment"
+msgstr "Ajustement du biais de publication"
+
+msgctxt "PetPeese|"
+msgid ""
+"PET adjusts for the relationship between the effect sizes and their standard "
+"errors, PEESE for the relationship with the sampling variances. PET-PEESE "
+"reports PEESE if the PET adjusted effect is significant at the PET-PEESE "
+"threshold (see 'Advanced'), and PET otherwise (Stanley & Doucouliagos, 2014)."
+msgstr ""
+
+msgctxt "PetPeese|"
+msgid "Multilevel/multivariate"
+msgstr ""
+
+msgctxt "PetPeese|"
+msgid ""
+"Fit the PET and PEESE meta-regressions as multilevel/multivariate models "
+"(metafor's 'rma.mv' function). Specify the dependency between the effect "
+"sizes in the 'Effect Size Variance-Covariance Matrix' and 'Random Effects / "
+"Model Components' sections. The standard errors used as the bias term are "
+"the square roots of the sampling variances."
+msgstr ""
+
+msgctxt "BubblePlot|"
+msgid ""
+"Show the observed estimates as bubbles. Uncheck to show only the model-based "
+"estimates."
+msgstr ""
+
+msgctxt "BubblePlot|"
+msgid ""
+"Include prediction intervals of the estimated effect sizes. Unavailable for "
+"unrestricted weighted least squares."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisAdvanced|"
+msgid ""
+"Perform weighted estimation using inverse-variance weights. Uncheck for "
+"unweighted estimation. Unavailable for multilevel/multivariate models, which "
+"are always weighted by the inverse of the variance-covariance matrix."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisAdvanced|"
+msgid "PET-PEESE threshold"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisAdvanced|"
+msgid ""
+"Significance level of the two-sided test of the PET adjusted effect. If the "
+"test is significant, PEESE is reported; otherwise PET is reported (Stanley & "
+"Doucouliagos, 2014). Available for the conditional PET-PEESE adjustment."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisAdvanced|"
+msgid "Random Effects / Model Structure"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisAdvanced|"
+msgid "Use sparse matrices"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisAdvanced|"
+msgid ""
+"Use custom weights for the effect sizes instead of inverse-variance weights. "
+"Unavailable for PET-PEESE and WAAP-WLS estimated with unrestricted weighted "
+"least squares, which is defined by the inverse-variance weights."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisDiagnostics|"
+msgid ""
+"Include a profile likelihood plot for the heterogeneity parameter (τ²). "
+"Unavailable for equal effects, fixed effects, and unrestricted weighted "
+"least squares models."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisExport|"
+msgid ""
+"Export the publication bias adjusted predicted values (i.e., at a standard "
+"error of zero) and interval bounds."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisExport|"
+msgid ""
+"Export predicted values and interval bounds of the reported model. When WAAP "
+"is reported, only the retained estimates receive values."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisExport|"
+msgid "WAAP-WLS"
+msgstr "WAAP-WLS"
+
+msgctxt "ClassicalMetaAnalysisExport|"
+msgid "Estimated power"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisExport|"
+msgid ""
+"Export the power of each estimate to detect the effect of the WLS model (two-"
+"sided z-test, α = .05), i.e., the value compared with the power criterion. "
+"Exported for all estimates, also when WLS is reported."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisExport|"
+msgid "Included in WAAP"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisExport|"
+msgid ""
+"Export an indicator of the estimates included in the WAAP model (the "
+"adequately powered and the unaffected estimates). Exported for all "
+"estimates, also when WLS is reported."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisMethod|"
+msgid ""
+"Method used for estimating the PET and PEESE meta-regressions. Unrestricted "
+"weighted least squares (default) corresponds to the original PET-PEESE "
+"specification with multiplicative heterogeneity (Stanley & Doucouliagos, "
+"2014); the remaining methods estimate additive heterogeneity. The multilevel/"
+"multivariate model is estimated with (restricted) maximum likelihood."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisMethod|"
+msgid ""
+"Method used for estimating the WLS and WAAP meta-analyses. Unrestricted "
+"weighted least squares (default) corresponds to the original WAAP-WLS "
+"specification with multiplicative heterogeneity (Stanley & Doucouliagos, "
+"2017); the remaining methods estimate additive heterogeneity. The multilevel/"
+"multivariate model is estimated with (restricted) maximum likelihood."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Random Effects / Model Components"
+msgstr "Effets aléatoires / Composants du modèle"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Options for specifying the random effects components for the meta-analysis "
+"model, including the types of random effects and their associated variables. "
+"Allows modeling of complex data structures such as multilevel, multivariate, "
+"autoregressive, spatial, and other forms of dependency."
+msgstr ""
+"Options pour spécifier les composants d'effets aléatoires du modèle de méta-"
+"analyse, notamment les types d'effets aléatoires et leurs variables "
+"associées. Permet de modéliser des structures de données complexes telles "
+"que multiniveau, multivariées, autorégressives, spatiales et d'autres formes "
+"de dépendance."
+
+#, fuzzy, qt-format
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Component %1"
+msgstr "Composant %1"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Type of random effect to include in the model."
+msgstr "Type d'effet aléatoire à inclure dans le modèle."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Simple"
+msgstr "Simple"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Nested (multilevel)"
+msgstr "Imbriqué (multiniveau)"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Random slopes"
+msgstr "Pentes aléatoires"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Structured"
+msgstr "Structuré"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Autoregressive"
+msgstr "Autorégressif"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Spatial"
+msgstr "Spatial"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Known correlation"
+msgstr "Corrélation connue"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Structure"
+msgstr "Structure"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Structure of the random effect when the type is 'Structured', "
+"'Autoregressive', or 'Spatial'. Available structures depend on the selected "
+"type."
+msgstr ""
+"Structure de l'effet aléatoire lorsque le type est « Structuré », "
+"« Autorégressif » ou « Spatial ». Les structures disponibles dépendent du "
+"type sélectionné."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Compound symmetry"
+msgstr "Symétrie composée"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Heteroscedastic compound symmetry"
+msgstr "Symétrie composée hétéroscédastique"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Unstructured "
+msgstr "Non structuré "
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Identity"
+msgstr "Identité"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Diagonal"
+msgstr "Diagonal"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "AR(1)"
+msgstr "AR(1)"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Heteroscedastic AR(1)"
+msgstr "AR(1) hétéroscédastique"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Continuous-time AR"
+msgstr "AR en temps continu"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Exponential"
+msgstr "Exponentielle"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Gaussian"
+msgstr "Gaussien"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Linear"
+msgstr "Linéaire"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Rational quadratic"
+msgstr "Quadratique rationnelle"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Spherical"
+msgstr "Sphérique"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Specification"
+msgstr "Spécification"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Random Slope Terms"
+msgstr "Termes de pente aléatoire"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Variables to include as random slope terms in the model. Available when the "
+"random effect type is 'Random slopes'."
+msgstr ""
+"Variables à inclure comme termes de pente aléatoire dans le modèle. "
+"Disponible lorsque le type d'effet aléatoire est « Pentes aléatoires »."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Factor Levels"
+msgstr "Niveaux de facteur"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Variable indicating the factor levels ('Inner Term') for the structured "
+"random effect. Available when the random effect type is 'Structured'."
+msgstr ""
+"Variable indiquant les niveaux de facteur (« Terme interne ») pour l'effet "
+"aléatoire structuré. Disponible lorsque le type d'effet aléatoire est "
+"« Structuré »."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Level 1"
+msgstr "Niveau 1"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Level 2"
+msgstr "Niveau 2"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Level 3"
+msgstr "Niveau 3"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Level 4"
+msgstr "Niveau 4"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Level 5"
+msgstr "Niveau 5"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Time"
+msgstr "Temps"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Variable indicating time points for an autoregressive random effects "
+"structure. Available when the random effect type is 'Autoregressive'."
+msgstr ""
+"Variable indiquant les moments temporels pour une structure d'effets "
+"aléatoires autorégressive. Disponible lorsque le type d'effet aléatoire est "
+"« Autorégressif »."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Spatial Coordinates"
+msgstr "Coordonnées spatiales"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Variables representing spatial coordinates for a spatial random effects "
+"structure. Available when the random effect type is 'Spatial' and the "
+"distance metric is not 'Great-circle' or prespecified in a file."
+msgstr ""
+"Variables représentant les coordonnées spatiales pour une structure d'effets "
+"aléatoires spatiale. Disponible lorsque le type d'effet aléatoire est "
+"« Spatial » et que la métrique de distance n'est pas « Grand cercle » ou "
+"prédéfinie dans un fichier."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Longitude"
+msgstr "Longitude"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Variable representing longitude (in decimal degrees, with minus signs for "
+"West) for a spatial random effects structure using the 'Great-circle' "
+"distance metric. Available when the random effect type is 'Spatial' and the "
+"distance metric is 'Great-circle'."
+msgstr ""
+"Variable représentant la longitude (en degrés décimaux, avec des signes "
+"négatifs pour l'Ouest) pour une structure d'effets aléatoires spatiale "
+"utilisant la métrique de distance « Grand cercle ». Disponible lorsque le "
+"type d'effet aléatoire est « Spatial » et que la métrique de distance est "
+"« Grand cercle »."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Latitude"
+msgstr "Latitude"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Variable representing latitude (in decimal degrees, with minus signs for "
+"South) for a spatial random effects structure using the 'Great-circle' "
+"distance metric. Available when the random effect type is 'Spatial' and the "
+"distance metric is 'Great-circle'."
+msgstr ""
+"Variable représentant la latitude (en degrés décimaux, avec des signes "
+"négatifs pour le Sud) pour une structure d'effets aléatoires spatiale "
+"utilisant la métrique de distance « Grand cercle ». Disponible lorsque le "
+"type d'effet aléatoire est « Spatial » et que la métrique de distance est "
+"« Grand cercle »."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Location Identifier"
+msgstr "Identifiant du lieu"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Variable identifying locations when loading distances matrix from a file for "
+"a spatial random effects structure. The location corresponds to the row and "
+"column names of the distance matrix. The names cannot start with a number."
+msgstr ""
+"Variable identifiant les lieux lors du chargement d'une matrice de distances "
+"depuis un fichier pour une structure d'effets aléatoires spatiale. Le lieu "
+"correspond aux noms des lignes et des colonnes de la matrice de distances. "
+"Les noms ne peuvent pas commencer par un chiffre."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Grouping Factor"
+msgstr "Facteur de groupement"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Grouping variable specifying which observations share the same random effect "
+"('Outer Term'). Available for random effect types other than 'Nested "
+"(Multilevel)'. The 'Grouping Factor' is not required for 'Spatial' Random "
+"Effects."
+msgstr ""
+"Variable de groupement spécifiant quelles observations partagent le même "
+"effet aléatoire (« Terme externe »). Disponible pour les types d'effets "
+"aléatoires autres que « Imbriqué (multiniveau) ». Le « Facteur de "
+"groupement » n'est pas requis pour les effets aléatoires « Spatial »."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Distance metric"
+msgstr "Métrique de distance"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"Distance metric used to calculate distances in a spatial random effects "
+"structure. Available when the random effect type is 'Spatial'."
+msgstr ""
+"Métrique de distance utilisée pour calculer les distances dans une structure "
+"d'effets aléatoires spatiale. Disponible lorsque le type d'effet aléatoire "
+"est « Spatial »."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Euclidean"
+msgstr "Euclidienne"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Manhattan"
+msgstr "Manhattan"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Maximum"
+msgstr "Maximum"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Great-circle"
+msgstr "Grand cercle"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Load from file"
+msgstr "Charger depuis un fichier"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Distance matrix file"
+msgstr "Fichier de matrice de distances"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"CSV file containing the distance matrix for the spatial random effects "
+"structure. The first row and the first column of the file must contain names "
+"that map the matrix entries to the 'Location Identifier' (the names cannot "
+"start with a number). Available when the random effect type is 'Spatial' and "
+"the distance metric is loaded from a file."
+msgstr ""
+"Fichier CSV contenant la matrice de distances pour la structure d'effets "
+"aléatoires spatiale. La première ligne et la première colonne du fichier "
+"doivent contenir des noms qui associent les entrées de la matrice à "
+"l'« Identifiant du lieu » (les noms ne peuvent pas commencer par un "
+"chiffre). Disponible lorsque le type d'effet aléatoire est « Spatial » et "
+"que la métrique de distance est chargée depuis un fichier."
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid "Correlation matrix file"
+msgstr "Fichier de matrice de corrélation"
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisRandomEffects|"
+msgid ""
+"CSV file containing the known correlation matrix for the random effects "
+"structure. The first row and the first column of the file must contain names "
+"that map the matrix entries to the 'Grouping Factor' (the names cannot start "
+"with a number). Available when the random effect type is 'Known correlation'."
+msgstr ""
+"Fichier CSV contenant la matrice de corrélation connue pour la structure "
+"d'effets aléatoires. La première ligne et la première colonne du fichier "
+"doivent contenir des noms qui associent les entrées de la matrice au "
+"« Facteur de groupement » (les noms ne peuvent pas commencer par un "
+"chiffre). Disponible lorsque le type d'effet aléatoire est « Corrélation "
+"connue »."
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "γ"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include γ, the multiplicative heterogeneity of the unrestricted weighted "
+"least squares model, i.e., the factor by which the sampling variances are "
+"multiplied."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "√γ"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include √γ, the square root of the multiplicative heterogeneity of the "
+"unrestricted weighted least squares model."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include prediction intervals in the tabular output. Unavailable for "
+"unrestricted weighted least squares."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "PET-PEESE"
+msgstr "PET-PEESE"
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include the estimate of the bias coefficient: the standard error (PET) or "
+"the sampling variance (PEESE) coefficient of the reported model."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Regression plot"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Visualize the fitted relationship between the effect sizes and their "
+"standard errors. The fitted line (PET) or curve (PEESE) at a standard error "
+"of zero corresponds to the adjusted estimate."
+msgstr ""
+
+msgctxt "ForestPlotSection|"
+msgid "Unadjusted fixed effect estimate"
+msgstr ""
+
+msgctxt "ForestPlotSection|"
+msgid ""
+"Include the fixed effect estimate without publication bias adjustment (same "
+"moderators and subgroups) for comparison with the adjusted estimate in the "
+"model information section."
+msgstr ""
+
+msgctxt "ForestPlotSection|"
+msgid "Unadjusted fixed effect estimate test"
+msgstr ""
+
+msgctxt "ForestPlotSection|"
+msgid ""
+"Include the test of the unadjusted fixed effect estimate in the model "
+"information section."
+msgstr ""
+
+msgctxt "ForestPlotSection|"
+msgid "Unadjusted random effects estimate"
+msgstr ""
+
+msgctxt "ForestPlotSection|"
+msgid ""
+"Include the random effects estimate (restricted maximum likelihood) without "
+"publication bias adjustment (same moderators and subgroups) for comparison "
+"with the adjusted estimate in the model information section."
+msgstr ""
+
+msgctxt "ForestPlotSection|"
+msgid "Unadjusted random effects estimate test"
+msgstr ""
+
+msgctxt "ForestPlotSection|"
+msgid ""
+"Include the test of the unadjusted random effects estimate in the model "
+"information section."
+msgstr ""
+
+msgctxt "ForestPlotStudyInformation|"
+msgid ""
+"Include predicted effect sizes in the middle section of the study-level "
+"information panel. Unavailable when the panel is aggregated."
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid ""
+"Adjust for publication bias with WAAP-WLS meta-analyses fitted with metafor. "
+"WLS is the meta-analysis of all estimates; WAAP (weighted average of the "
+"adequately powered) is the meta-analysis of the estimates whose power to "
+"detect the WLS effect reaches the power criterion. WAAP is reported if "
+"enough estimates are adequately powered, WLS otherwise (Stanley, "
+"Doucouliagos, & Ioannidis, 2017). Moderators, subgroups, clustering, and the "
+"optional multilevel/multivariate model use the same specification as the "
+"classical meta-analyses. When WAAP is reported, the study-level output "
+"(e.g., forest plot, diagnostics, and exported values) includes only the "
+"retained estimates."
+msgstr ""
+
+#, fuzzy
+msgctxt "WaapWls|"
+msgid "References"
+msgstr "Références"
+
+#, fuzzy
+msgctxt "WaapWls|"
+msgid "R Packages"
+msgstr "Packages R"
+
+msgctxt "WaapWls|"
+msgid "Observed effect sizes, on the scale used to fit the model."
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid ""
+"Standard errors corresponding to the effect sizes. The power of each "
+"estimate is computed from its standard error."
+msgstr ""
+
+#, fuzzy
+msgctxt "WaapWls|"
+msgid "Fixed effects test"
+msgstr "Test des effets fixes"
+
+msgctxt "WaapWls|"
+msgid ""
+"Method for testing the model coefficients: 'z' uses standard normal "
+"approximation, 't' uses t-distribution, and 'knha' uses the Knapp and "
+"Hartung adjustment (default). Unrestricted weighted least squares always "
+"uses the 'knha' test; clustered models use t-distribution based tests. The "
+"multilevel/multivariate model uses 'z' or 't' tests."
+msgstr ""
+
+#, fuzzy
+msgctxt "WaapWls|"
+msgid "Predictors"
+msgstr "Prédicteurs"
+
+msgctxt "WaapWls|"
+msgid ""
+"Continuous and categorical moderators. Specify interactions and the "
+"intercept in Model."
+msgstr ""
+
+#, fuzzy
+msgctxt "WaapWls|"
+msgid "Clustering"
+msgstr "Regroupement"
+
+msgctxt "WaapWls|"
+msgid ""
+"Variable indicating clustering of effect sizes for robust variance "
+"estimation. If the variable is specified, cluster-robust tests and "
+"confidence intervals are provided. See the 'Advanced' section for additional "
+"clustering options."
+msgstr ""
+
+#, fuzzy
+msgctxt "WaapWls|"
+msgid "Study Labels"
+msgstr "Étiquettes des études"
+
+msgctxt "WaapWls|"
+msgid ""
+"Labels for studies in plots. Missing labels do not exclude observations from "
+"fitting."
+msgstr ""
+
+#, fuzzy
+msgctxt "WaapWls|"
+msgid "Subgroup"
+msgstr "Sous-groupe"
+
+msgctxt "WaapWls|"
+msgid ""
+"Fit the models separately within each subgroup. The power of the estimates "
+"and the WAAP-WLS model selection are evaluated separately for each subgroup."
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid "No Selection"
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid ""
+"Optional factor identifying estimates unaffected by publication bias. Choose "
+"the unaffected level below; estimates at that level are always retained in "
+"the WAAP model, regardless of their power."
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid "Unaffected Level"
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid ""
+"Estimates at this level are unaffected by publication bias. The power "
+"criterion applies to all other levels of the assigned factor."
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid "Power criterion"
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid ""
+"Power that an estimate needs to reach to be retained in the WAAP model "
+"(default 80%, between 5% and 99%). The power is the probability that a two-"
+"sided z-test (α = .05) with the standard error of the estimate detects the "
+"effect of the WLS model. At 5%, all estimates are retained."
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid "Power conditional on moderators"
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid ""
+"Evaluate the power of each estimate at its predicted effect from the WLS "
+"meta-regression, i.e., conditional on its moderator values (default). If "
+"unticked, the power of all estimates is evaluated at the pooled effect of "
+"the WLS model (at the mean of the moderators). Available when the model "
+"includes moderators."
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid "Multilevel/multivariate"
+msgstr ""
+
+msgctxt "WaapWls|"
+msgid ""
+"Fit the WLS and WAAP models as multilevel/multivariate models (metafor's "
+"'rma.mv' function). Specify the dependency between the effect sizes in the "
+"'Effect Size Variance-Covariance Matrix' and 'Random Effects / Model "
+"Components' sections. The power of each estimate is computed from its "
+"standard error."
+msgstr ""
+
+msgctxt "Upgrades|"
+msgid ""
+"PET-PEESE was reworked in Meta-Analysis module 0.99.0. Refreshing this "
+"analysis replaces the saved results and may reset incompatible settings "
+"(e.g., correlations and sample sizes are no longer accepted as input; use "
+"Effect Size Computation to compute effect sizes and standard errors). To "
+"rerun the original analysis, use the Meta-Analysis module 0.98.0."
+msgstr ""
+
+msgctxt "Upgrades|"
+msgid ""
+"WAAP-WLS was reworked in Meta-Analysis module 0.99.0. Refreshing this "
+"analysis replaces the saved results and may reset incompatible settings "
+"(e.g., correlations and sample sizes are no longer accepted as input; use "
+"Effect Size Computation to compute effect sizes and standard errors). To "
+"rerun the original analysis, use the Meta-Analysis module 0.98.0."
+msgstr ""
+
+msgctxt "Description|"
+msgid "Network Meta-Analysis (beta)"
+msgstr ""
+
+msgctxt "Description|"
+msgid "Classical Network Meta-Analysis (beta)"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Classical network meta-analysis compares multiple treatments simultaneously "
+"by combining direct and indirect evidence from studies comparing different "
+"sets of treatments. It uses the frequentist graph-theoretical approach "
+"implemented in the netmeta package and supports contrast-based data (one row "
+"per treatment comparison) and arm-based data (one row per study arm) for "
+"binary, continuous, and incidence rate outcomes and for arm-level effect "
+"sizes with standard errors. The analysis provides common-effect and random-"
+"effects network estimates, heterogeneity and inconsistency assessments, "
+"treatment rankings, league tables, network and forest plots, small-study "
+"effects assessment, network meta-regression, subgroup analysis, rare-event "
+"pooling methods, component network meta-analysis, and the netmeta R code."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "References"
+msgstr "Références"
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "R Packages"
+msgstr "Packages R"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Outcome"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Type of the arm-level outcome data."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Binary"
+msgstr "Binaire"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Number of events and sample size per arm."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Continuous"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Mean, standard deviation, and sample size per arm."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Incidence rate"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Number of events and person-time at risk per arm."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Effect size and standard error"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Effect size and its standard error per arm (e.g., the mean of the arm and "
+"its standard error); the treatment effects are the differences of the arm "
+"effect sizes."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Effect size measure"
+msgstr "Mesure de la taille d'effet"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Effect size measure of the treatment effects: supplied as the 'Effect Size' "
+"(contrast-based data) or computed from the arm-level data (arm-based binary, "
+"continuous, and incidence rate data). The measure labels the netmeta model; "
+"the estimates of contrast-based data do not depend on it."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log odds ratio"
+msgstr "Log du rapport des cotes"
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log risk ratio"
+msgstr "Log du rapport des risques"
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Risk difference"
+msgstr "Différence de risques"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Arcsine square root difference"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Mean difference"
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Standardized mean difference"
+msgstr "Différence de moyennes standardisée"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Standardized mean difference (Cohen's d as computed by meta::pairwise(), "
+"without a small-sample correction)"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log ratio of means"
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log incidence rate ratio"
+msgstr "Log du rapport des taux d'incidence"
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Incidence rate difference"
+msgstr "Différence des taux d'incidence"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Square root incidence rate difference"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Mean difference on the original outcome scale"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Standardized mean difference such as Cohen's d or Hedges' g"
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Fisher's z"
+msgstr "z de Fisher"
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Fisher's z transformation of correlation coefficients"
+msgstr "Transformation z de Fisher des coefficients de corrélation"
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log hazard ratio"
+msgstr "Log du rapport des risques instantanés"
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "General"
+msgstr "Général"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"General effect size that does not correspond to any of the measures above."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Arm effect size measure"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Measure of the 'Arm Effect Size'. The treatment effects are the differences "
+"of the arm effect sizes, and the measure defines their effect size measure "
+"(e.g., the differences of arm means are mean differences). The measure "
+"labels the netmeta model; the estimates do not depend on it."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Mean"
+msgstr "Moyenne"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Mean of the arm; the treatment effects are mean differences."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log mean"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log mean of the arm; the treatment effects are log ratios of means."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Proportion"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Proportion of the arm; the treatment effects are risk differences."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log proportion"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log proportion of the arm; the treatment effects are log risk ratios."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Logit proportion"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Logit proportion (log odds) of the arm; the treatment effects are log odds "
+"ratios."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Incidence rate of the arm; the treatment effects are incidence rate "
+"differences."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Log incidence rate"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Log incidence rate of the arm; the treatment effects are log incidence rate "
+"ratios."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"General arm effect size that does not correspond to any of the measures "
+"above."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Effect Size"
+msgstr "Taille d'Effet"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Variable containing the observed treatment effect of 'Treatment 1' versus "
+"'Treatment 2', on the scale used to fit the model (e.g., log odds ratios for "
+"odds ratios)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Effect Size Standard Error"
+msgstr "Erreur Standard de la Taille d'Effet"
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Variable containing the standard errors corresponding to the effect sizes."
+msgstr ""
+"Variable contenant les erreurs standard correspondant aux tailles d'effet."
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Treatment 1"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Variable containing the first treatment of the comparison. The effect size "
+"is the effect of this treatment versus 'Treatment 2'."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Treatment 2"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Variable containing the second treatment of the comparison (the comparator)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Treatment"
+msgstr "Traitement"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Variable containing the treatment received in the study arm."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Events"
+msgstr "Événements"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Variable containing the number of events in the study arm."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Variable containing the mean outcome in the study arm."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Standard Deviation"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Variable containing the standard deviation of the outcome in the study arm."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Sample Size"
+msgstr "Taille d'échantillon"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Variable containing the number of participants in the study arm."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Person-Time"
+msgstr "Personnes-temps"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Variable containing the person-time at risk in the study arm."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Arm Effect Size"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Variable containing the effect size of the study arm, on the scale of the "
+"'Arm effect size measure' (e.g., the mean or the log incidence rate of the "
+"arm)."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Arm Effect Size Standard Error"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Variable containing the standard errors of the arm-level effect sizes."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Study ID"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Variable identifying the study. All rows (contrast-based data) or arms (arm-"
+"based data) with the same value belong to the same study; studies with more "
+"than two arms are handled as multi-arm studies."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Pooling method"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Method used to pool the binary data. The inverse variance method pools the "
+"log odds ratios. The Mantel-Haenszel, non-central hypergeometric, and "
+"penalized logistic regression methods (suitable for sparse data) work with "
+"the event counts directly. Available for log odds ratios of arm-based binary "
+"data. The Mantel-Haenszel and non-central hypergeometric methods provide "
+"only common-effect (equal effects) results. Penalized logistic regression "
+"models random effects by a dispersion factor instead of a between-study "
+"variance. These methods require the arm-level event counts and provide no "
+"heterogeneity statistics and prediction intervals. Penalized logistic "
+"regression can take a while to fit (about 15 seconds per model)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Inverse variance"
+msgstr "Inverse de la variance"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Inverse variance method applied to the pairwise log odds ratios."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Mantel-Haenszel"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Mantel-Haenszel method (common-effect only)."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Non-central hypergeometric"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Method based on the non-central hypergeometric distribution (common-effect "
+"only)."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Penalized logistic regression"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Penalized logistic regression (slow: about 15 seconds per model)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Fixed effects test"
+msgstr "Test des effets fixes"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Method for testing the treatment effects and computing their confidence "
+"intervals: 'z' uses the standard normal approximation, 't' uses the t-"
+"distribution with the degrees of freedom of the overall Q statistic (for the "
+"confidence intervals, the p-values, and the P-scores). The t-distribution is "
+"available for the random-effects model of the standard model only."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Component Indicators"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Variables containing 0/1 indicators of the components that form each "
+"treatment. The indicators must be constant within each treatment. An "
+"interaction between components is an additional indicator variable that is 1 "
+"for the treatments that contain all of its components. Available for arm-"
+"based data when the component model defines the components by indicator "
+"variables."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Predictor"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Study-level variable to include as a predictor (moderator) in the network "
+"meta-regression. The predictor must be constant within each study and can be "
+"continuous or have two levels. Continuous predictors are not centered; "
+"centering (e.g., years since 2000) can help the meta-regression converge. "
+"The moderation test is the Wald test of the slope coefficients of the "
+"predictor; the residual heterogeneity test is the test of the heterogeneity "
+"not explained by the treatment effects and the predictor. The network meta-"
+"regression is available for the standard model only (the input is hidden for "
+"the component model and the variable is returned to the available "
+"variables), and not for the Mantel-Haenszel, non-central hypergeometric, and "
+"penalized logistic regression pooling methods."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Subgroup"
+msgstr "Sous-groupe"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Study-level variable indicating subgroup stratification. For each subgroup, "
+"an independent network meta-analysis is fitted to the corresponding data set "
+"subset, and the network estimates of the subgroups are compared by a test "
+"for subgroup differences: for each comparison estimated in at least two "
+"subgroups, Cochran's Q test of the difference between the network estimates "
+"of the subgroups, with inverse-variance weights. The subgroup must be "
+"constant within each study."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Data format"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Specify whether the data contain one row per treatment comparison (contrast-"
+"based) or one row per study arm (arm-based)."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Contrast-based"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Each row contains a treatment effect (with its standard error) of 'Treatment "
+"1' versus 'Treatment 2'. A multi-arm study must be specified by all of its "
+"pairwise comparisons (three rows for a three-arm study, six rows for a four-"
+"arm study)."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Arm-based"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Each row contains the data of one treatment arm of a study. The treatment "
+"effects are computed from the arm-level data."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Input summary"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Include a table summarizing the analysed network: the numbers of studies, "
+"pairwise comparisons, treatments, designs, and multi-arm studies, and, for "
+"arm-based data, the number of observations or the person-time."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Reference treatment"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Select a reference treatment"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Select a treatment to see comparisons against it, including treatment "
+"effects, forest plots, and study impact. This choice also sets the reference "
+"for network meta-regression and for ordering the forest plot by effect size "
+"or the funnel plot and its tests by reference treatment. The network "
+"summary, network plot, and all-pairwise comparisons are available before a "
+"reference is selected. If the selected treatment is absent from an analysed "
+"network (e.g., in a subgroup), the first treatment in that network is used. "
+"A disconnected component model uses the inactive treatment if available."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Beneficial effect"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Direction of the treatment effects that indicates a benefit of the "
+"treatment. It determines the treatment ranking (P-score, SUCRA, probability "
+"of being best, mean and median rank, and rankogram) and the order by ranking "
+"of the league table and the forest plot. For ratio measures (e.g., odds "
+"ratios), negative effects are log ratios below zero (ratios below one)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Negative"
+msgstr "Négative"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Treatment effects below zero are beneficial (e.g., fewer adverse events or "
+"lower symptom scores)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Positive"
+msgstr "Positive"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Treatment effects above zero are beneficial (e.g., more recoveries or higher "
+"quality of life)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Model"
+msgstr "Modèle"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Model of the treatment effects. The standard model estimates a separate "
+"effect for each treatment. The component model (additive component network "
+"meta-analysis) estimates the effects of the components that form the "
+"treatments (e.g., the parts of combination therapies) and models each "
+"treatment effect as the sum of the effects of its components."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Standard"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Standard network meta-analysis: a separate effect for each treatment. The Q "
+"statistics of the network meta-analytic tests (total, within designs, and "
+"between designs) are based on the common-effect model, also for random-"
+"effects analyses; the design-by-treatment interaction model is a random-"
+"effects model."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Slopes"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Assumption about the effect of the predictor on the treatment effects "
+"(versus the reference treatment) in the network meta-regression, available "
+"when a predictor is included. 'Independent' estimates a separate slope for "
+"each treatment, 'Common' a single slope shared by all treatments. The slopes "
+"are not transformed; their standard errors are shown under an effect size "
+"transformation only if 'Standard errors' is checked."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Independent"
+msgstr "Indépendante"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Separate slope for each treatment versus the reference treatment."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Common"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Common slope for all treatments versus the reference treatment."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Component"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Additive component network meta-analysis: each treatment effect is the sum "
+"of the effects of its components (plus the checked interactions). The Q "
+"statistics of the additive (component) model and the standard model are "
+"based on the common-effect model; their difference tests whether the "
+"standard model, which does not restrict the treatment effects to the sums of "
+"the effects of their components, fits better than the additive model. The "
+"component model can also analyze disconnected networks whose subnetworks "
+"share components. It uses a moment estimator of the between-study variance "
+"and normal-theory inference; the inconsistency, small-study effects, and "
+"evidence structure analyses, the network meta-regression, the rank "
+"probabilities, and the prediction intervals are not available. Not available "
+"for the Mantel-Haenszel, non-central hypergeometric, and penalized logistic "
+"regression pooling methods (selecting one of them switches the model to "
+"Standard)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Components"
+msgstr "Composants"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Specify how the components of the treatments are defined."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Split names"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"The components are the parts of the treatment names split at the separator "
+"(e.g., 'A+B' consists of the components 'A' and 'B')."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Indicators"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"The components are defined by the 0/1 indicator variables assigned in "
+"'Component Indicators'. The treatment with all indicators equal to zero is "
+"the inactive treatment."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Character separating the components in the treatment names (a single "
+"character)."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Inactive treatment"
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "None"
+msgstr "Aucun"
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Treatment without active components (e.g., placebo), available if the "
+"components are defined by splitting the treatment names. Its effect is fixed "
+"to zero and it is not treated as a component. The list shows the treatments "
+"whose names do not contain the separator."
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid "Interactions"
+msgstr ""
+
+msgctxt "ClassicalNetworkMetaAnalysis|"
+msgid ""
+"Treatment combinations whose effect may differ from the sum of the effects "
+"of their components (synergy or antagonism): an interaction between the "
+"components of each checked combination is added to the additive model. The "
+"list shows the treatments whose names contain the separator. With "
+"indicators, an interaction is specified by an additional indicator variable "
+"(1 for the treatments that contain all of its components)."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisMethod|"
+msgid ""
+"Select the model for the between-study heterogeneity. 'Equal Effects' fits "
+"the common-effect network meta-analysis; the other methods fit the random-"
+"effects network meta-analysis with a common between-study variance estimated "
+"by the selected estimator. The restricted ML and maximum likelihood "
+"estimates of the between-study variance can depend on the choice of the "
+"reference treatment for contrast-based data with multi-arm studies. The "
+"component model estimates the between-study variance by the method of "
+"moments (DerSimonian-Laird). For penalized logistic regression, 'Random "
+"Effects (dispersion)' models the heterogeneity by a dispersion factor (no "
+"estimator is used), and for the Mantel-Haenszel and non-central "
+"hypergeometric methods only 'Equal Effects' is available."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisMethod|"
+msgid "Random Effects (dispersion)"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include I², the percentage of total variation across studies due to "
+"heterogeneity within designs and inconsistency between designs (it is based "
+"on the total Q statistic of the network, or, for the component model, on the "
+"Q statistic of the additive model), with its confidence interval."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Summarize the estimated relative treatment effects of the network."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Treatment effects"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Include a table with the estimated relative treatment effects."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Select the comparisons shown in the treatment effects table."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Versus reference"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Show the effect of each treatment versus the reference treatment."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "All pairwise comparisons"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Show the effects of all pairs of treatments."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "League table"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include a league table with the network estimates (lower triangle, column "
+"versus row treatment) and the direct estimates (upper triangle, row versus "
+"column treatment)."
+msgstr ""
+
+#, fuzzy
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Order"
+msgstr "Ordre"
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Order of the treatments in the league table."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Treatment order"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Order of the treatments in the network."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Ranking (P-score)"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Order by the P-score ranking of the treatments (the best treatment first, "
+"according to the 'Beneficial effect' setting below the data format)."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Direct estimates in upper triangle"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Show the direct (pairwise) estimates in the upper triangle. Otherwise, the "
+"upper triangle shows the network estimates. Not available for the component "
+"model, which shows its estimates in both triangles."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Show confidence intervals next to the estimates in the league table."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid "Component effects"
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include a table with the estimated effects of the components (relative to "
+"the inactive treatment if one is specified). Available for the component "
+"model."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include standard errors in the tabular output. Only available when no effect "
+"size transformation is applied (the standard errors of the network meta-"
+"regression slopes, which are not transformed, are shown under a "
+"transformation only if this option is checked)."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Include prediction intervals in the tabular output, based on the t-"
+"distribution with the degrees of freedom of the overall Q statistic. Only "
+"available for random-effects models of the standard model (not for the "
+"component model and the Mantel-Haenszel, non-central hypergeometric, and "
+"penalized logistic regression pooling methods)."
+msgstr ""
+
+msgctxt "ClassicalMetaAnalysisStatistics|"
+msgid ""
+"Select a transformation to apply to the treatment effect estimates in the "
+"output. This transformation applies to the estimates and intervals of the "
+"treatment effects, league table, direct and indirect evidence, network meta-"
+"regression, component effects, the forest plots, and the axis of the funnel "
+"plot. The heterogeneity statistics, the rankings, the tests, and the slopes "
+"of the network meta-regression are not transformed. The exponential "
+"transformation turns the differences between the direct and indirect "
+"estimates into ratios."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Advanced"
+msgstr "Avancé"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Advanced options for the network meta-analysis."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Show netmeta R code"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Display the R code that fits the model(s) of the analysis with the meta and "
+"netmeta packages (the code reproduces the fitted models, not the tables and "
+"plots of the selected outputs)."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Include full dataset in subgroup analysis"
+msgstr "Inclure l'ensemble des données dans l'analyse de sous-groupes"
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Include the full dataset output in the subgroup analysis. This option is "
+"only available when the subgroup analysis is selected."
+msgstr ""
+"Inclure la sortie de l'ensemble des données dans l'analyse de sous-groupes. "
+"Cette option n'est disponible que lorsque l'analyse de sous-groupes est "
+"sélectionnée."
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Multi-arm consistency tolerance"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Tolerance for the consistency check of the treatment effects of multi-arm "
+"studies specified by all of their pairwise comparisons (contrast-based "
+"data); only the consistency of the effect sizes is checked."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "League table decimal places"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Number of decimal places shown for estimates and confidence limits in the "
+"league table."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Number of ranking simulations"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Number of simulations used to resample the treatment effects for the SUCRA, "
+"probability of being best, mean and median rank, and the rankogram "
+"(reproducible with the 'Set seed' option)."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Fix Parameters"
+msgstr "Fixer les paramètres"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Fix model parameters instead of estimating them. Only available for random-"
+"effects models."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "𝜏²"
+msgstr "𝜏²"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Fix the value of 𝜏² (the common between-study variance) instead of "
+"estimating it. Only available for random-effects models."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Value of 𝜏² (the common between-study variance) used in the model."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Continuity Correction"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Options for handling zero frequencies in arm-based binary and incidence rate "
+"data. The continuity correction is applied to the pairwise effect sizes "
+"computed from the arm-level data, which the inverse variance analysis pools. "
+"The Mantel-Haenszel, non-central hypergeometric, and penalized logistic "
+"regression estimates are computed from the event counts without a continuity "
+"correction."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Add"
+msgstr "Ajouter"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Value added to the frequencies for the continuity correction."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "To"
+msgstr "À"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Select to which studies the continuity correction is applied."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "All"
+msgstr "Tout"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Add the value to all studies."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Only zero"
+msgstr "Uniquement zéro"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Add the value to studies with a zero frequency."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "If any zero"
+msgstr "Si un zéro"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Add the value to all studies if any study has a zero frequency."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "None"
+msgstr "Aucun"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Do not apply a continuity correction."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Drop studies with no cases/events"
+msgstr "Supprimer les études sans cas/événements"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid ""
+"Specify whether studies with zero events (or non-events) in all arms are "
+"dropped from the analysis. This applies to the inverse variance analysis of "
+"the odds ratio and the risk ratio (the other measures keep these studies). "
+"The group is disabled for the Mantel-Haenszel, non-central hypergeometric, "
+"and penalized logistic regression methods, which do not use it: the Mantel-"
+"Haenszel and non-central hypergeometric methods always exclude the studies "
+"without events (and the designs with zero cells), and penalized logistic "
+"regression keeps all studies."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Yes"
+msgstr "Oui"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Drop studies without cases/events in all arms."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "No"
+msgstr "Non"
+
+msgctxt "NetworkMetaAnalysisAdvanced|"
+msgid "Keep studies without cases/events in all arms."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Evidence Structure"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid ""
+"Options for describing how the evidence of the network contributes to the "
+"network estimates. Available for the standard model."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Direct evidence proportion"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid ""
+"Include a table with the proportion of direct evidence contributing to each "
+"network estimate, the mean path length, and the minimal parallelism (the "
+"last two describe the indirect evidence; König et al., 2013). The mean path "
+"length and the minimal parallelism are not available for the Mantel-"
+"Haenszel, non-central hypergeometric, and penalized logistic regression "
+"pooling methods. The minimal parallelism is not defined for a network of two "
+"treatments."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Contribution matrix"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid ""
+"Include a matrix with the contribution of each direct comparison to each "
+"network estimate. Not available for the Mantel-Haenszel, non-central "
+"hypergeometric, and penalized logistic regression pooling methods."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Method"
+msgstr "Méthode"
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Method used to compute the contributions of the direct comparisons."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Shortest path"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid ""
+"Iterative algorithm that decomposes the flow of evidence in the network into "
+"streams, each of them following a shortest path (Papakonstantinou et al., "
+"2018)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Random walk"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid ""
+"Analytical random walk approach that decomposes the flow of evidence in the "
+"network (Davies et al., 2022)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Pseudoinverse"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid ""
+"Contributions derived from an L2 solution based on a Moore-Penrose "
+"pseudoinverse (Rücker et al., 2024)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Study impact"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid ""
+"Include a matrix with the impact of each study on each network estimate, the "
+"reduction in precision of the network estimate if the study is removed. The "
+"columns follow the comparisons of the treatment effects table (versus the "
+"reference treatment, or all pairwise comparisons if selected there). The "
+"computation refits the network once per study and is slow: it can take "
+"several minutes, in particular for the Mantel-Haenszel and non-central "
+"hypergeometric pooling methods."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid "Pairwise meta-analyses"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisEvidence|"
+msgid ""
+"Include a table with the separate pairwise meta-analyses of the directly "
+"compared treatments (the studies that directly compare the two treatments, "
+"separately for each comparison). The between-study variance of each "
+"comparison is estimated by the method selected for the network meta-"
+"analysis; a comparison with a single study has no between-study variance."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Forest Plot"
+msgstr "Graphique en forêt"
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid ""
+"Options for visualizing the network estimates in a forest plot. The settings "
+"below apply to all forest plots of the analysis."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Forest plot"
+msgstr "Graphique en forêt"
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Include a forest plot of the network treatment effects."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Select the comparisons shown in the forest plot."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Versus reference"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Show the effect of each treatment versus the reference treatment."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "All pairwise comparisons"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid ""
+"Show the effects of all pairs of treatments, grouped by treatment (each "
+"treatment versus all other treatments)."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Order"
+msgstr "Ordre"
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Order of the treatments in the forest plot."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Treatment order"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Order of the treatments in the network."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Effect size"
+msgstr "Taille d'effet"
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Order by the estimated effect size."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Ranking (P-score)"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid ""
+"Order by the P-score ranking of the treatments (the best treatment first, "
+"according to the 'Beneficial effect' setting below the data format)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Component forest plot"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid ""
+"Include a forest plot of the component effects. Available for the component "
+"model."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid "Settings"
+msgstr "Paramètres"
+
+msgctxt "NetworkMetaAnalysisForestPlot|"
+msgid ""
+"Include the prediction intervals of the network treatment effects in the "
+"forest plots (random-effects model of the inverse variance pooling)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Inconsistency"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid ""
+"Options for assessing the inconsistency between direct and indirect evidence "
+"in the network. Available for the standard model."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Design decomposition"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid ""
+"Include the decomposition of the Cochran's Q statistic (common-effect model) "
+"into the within-design heterogeneity (per design) and the between-design "
+"inconsistency after detaching single designs. The test of the full design-by-"
+"treatment interaction model of the random-effects model is shown in the "
+"table of the network meta-analytic tests. Not available for the Mantel-"
+"Haenszel, non-central hypergeometric, and penalized logistic regression "
+"pooling methods."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Net heat plot"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid ""
+"Include a net heat plot visualizing the inconsistency between designs and "
+"its drivers. Available for networks with more than two designs and degrees "
+"of freedom for the between-design inconsistency. Not available for the "
+"Mantel-Haenszel, non-central hypergeometric, and penalized logistic "
+"regression pooling methods."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Direct and indirect evidence"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid ""
+"Include a table comparing the direct and indirect evidence for each "
+"treatment comparison (node-splitting) with a z-test of the disagreement "
+"between the direct and the indirect evidence. The difference is the direct "
+"minus the indirect estimate (under the exponential transformation, the ratio "
+"of the direct to the indirect estimate). For the Mantel-Haenszel and non-"
+"central hypergeometric pooling methods only SIDDE is available, which is "
+"slow (the computation takes several minutes); not available for penalized "
+"logistic regression. The test of the difference uses normal-theory (z) "
+"inference."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Method"
+msgstr "Méthode"
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid ""
+"Method used to split the direct and indirect evidence. Not available for the "
+"Mantel-Haenszel and non-central hypergeometric pooling methods, which always "
+"use SIDDE (slow: several minutes)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Back-calculation"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid ""
+"Back-calculation method: the indirect evidence is derived from the network "
+"and direct estimates."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "SIDDE"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid ""
+"Separate indirect from direct design evidence (SIDDE). Slow: the computation "
+"can take several minutes."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Show"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Select the comparisons included in the table."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "All comparisons"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Show all comparisons."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "With direct and indirect evidence"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Show only comparisons with both direct and indirect evidence."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "With direct evidence"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Show only comparisons with direct evidence."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid "Forest plot"
+msgstr "Graphique en forêt"
+
+msgctxt "NetworkMetaAnalysisInconsistency|"
+msgid ""
+"Visualize the direct, indirect, and network estimates of each comparison in "
+"a forest plot."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Network Plot"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Options for visualizing the structure of the treatment network."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Network plot"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid ""
+"Include a plot of the treatment network. Treatments are shown as nodes, and "
+"the direct comparisons as edges."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Layout"
+msgstr "Disposition"
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid ""
+"Arrangement of the treatments in the network plot. The network plot of the "
+"component model of a disconnected network and the network plot of a network "
+"of two treatments always use the circle layout."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Circle"
+msgstr "Cercle"
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Treatments arranged on a circle in the order of the network."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Circle (minimal crossings)"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid ""
+"Treatments arranged on a circle in an order that reduces the crossing of the "
+"edges."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Stress majorization"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid ""
+"Layout in which the distances between the treatments reflect the network "
+"structure."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Edge width"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Quantity determining the width of the edges."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Number of studies"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Edges are wider for comparisons with more studies."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Precision"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid ""
+"Edges are wider for more precise direct estimates (inverse standard error). "
+"The component model of a disconnected network has no direct estimates: the "
+"edge widths show the number of studies then."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Equal"
+msgstr "Égale"
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "All edges have the same width."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Node size"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid ""
+"Quantity determining the size of the nodes. The sample size is available for "
+"arm-based binary and continuous data."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "All nodes have the same size."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Nodes are larger for treatments evaluated in more studies."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Sample size"
+msgstr "Taille d'échantillon"
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Nodes are larger for treatments with more participants."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Number of studies on edges"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Show the number of studies of each comparison on the edges."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Highlight multi-arm studies"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Highlight the treatments of multi-arm studies by colored areas."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Size"
+msgstr "Taille"
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid ""
+"Adjust the size of the network plot elements (relative to the default size)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Nodes"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Relative size of the nodes (treatments)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Edges"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Relative width of the edges (direct comparisons)."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Text"
+msgstr "Texte"
+
+msgctxt "NetworkMetaAnalysisNetworkPlot|"
+msgid "Relative size of the treatment labels and the numbers of studies."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "Ranking"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid ""
+"Options for ranking the treatments of the network. The direction of "
+"beneficial treatment effects is set by 'Beneficial effect' below the data "
+"format."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "Treatment ranking"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "Include a table ranking the treatments."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "P-score"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid ""
+"Include the P-score of each treatment, the mean extent of certainty that the "
+"treatment is better than the other treatments (analytic, no simulation)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "SUCRA"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid ""
+"Include the surface under the cumulative ranking curve (SUCRA) of each "
+"treatment. Computed from resampled treatment effects (the number of "
+"simulations is set in the 'Advanced' section). Not available for the "
+"component model, a network of two treatments, and the Mantel-Haenszel, non-"
+"central hypergeometric, and penalized logistic regression pooling methods."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "Probability of being best"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid ""
+"Include the probability that each treatment is the best treatment. Computed "
+"from resampled treatment effects (the number of simulations is set in the "
+"'Advanced' section). Not available for the component model, a network of two "
+"treatments, and the Mantel-Haenszel, non-central hypergeometric, and "
+"penalized logistic regression pooling methods."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "Mean rank"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid ""
+"Include the mean rank of each treatment. Computed from resampled treatment "
+"effects (the number of simulations is set in the 'Advanced' section). Not "
+"available for the component model, a network of two treatments, and the "
+"Mantel-Haenszel, non-central hypergeometric, and penalized logistic "
+"regression pooling methods."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "Median rank"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid ""
+"Include the median rank of each treatment. Computed from resampled treatment "
+"effects (the number of simulations is set in the 'Advanced' section). Not "
+"available for the component model, a network of two treatments, and the "
+"Mantel-Haenszel, non-central hypergeometric, and penalized logistic "
+"regression pooling methods."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "Rankogram"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid ""
+"Visualize the probabilities of each treatment taking each rank, computed "
+"from resampled treatment effects (the number of simulations is set in the "
+"'Advanced' section). Not available for the component model, a network of two "
+"treatments, and the Mantel-Haenszel, non-central hypergeometric, and "
+"penalized logistic regression pooling methods."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid "Cumulative"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisRanking|"
+msgid ""
+"Show the cumulative rank probabilities instead of the rank probabilities."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Small-Study Effects"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Options for assessing small-study effects (e.g., publication bias) in the "
+"network. Available for the standard model."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Comparison-adjusted funnel plot"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Include a comparison-adjusted funnel plot. The treatment effects of the "
+"individual comparisons are centered at the pooled direct estimate of the "
+"comparison and plotted against their standard errors; asymmetry around zero "
+"suggests small-study effects."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Pseudo confidence intervals"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Include the 90%, 95%, and 99% pseudo confidence regions around zero in the "
+"funnel plot (shaded as in the Funnel Plot analysis)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Asymmetry Tests"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Tests of funnel plot asymmetry applied to the comparison-adjusted effects "
+"(the study effects minus the pooled direct effect of their comparison). The "
+"tests require at least 10 comparisons (study-level treatment effects)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Egger"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Include the regression test of funnel plot asymmetry (Egger)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Begg and Mazumdar"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Include the rank correlation test of funnel plot asymmetry (Begg and "
+"Mazumdar)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Thompson and Sharp"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Include the regression test of funnel plot asymmetry (Thompson and Sharp)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Treatment order"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Order of the treatments used by the comparison-adjusted funnel plot and the "
+"asymmetry tests: each comparison is oriented by the treatment that comes "
+"first. Available when the funnel plot or an asymmetry test is included."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Order of the treatments determining the direction of each comparison in the "
+"funnel plot and the asymmetry tests."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Reference treatment first"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"The reference treatment comes first, followed by the other treatments in the "
+"network order."
+msgstr ""
+
+#, fuzzy
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Custom"
+msgstr "Personnalisées"
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Specify the order of the treatments by moving them to 'Treatment Order' "
+"(shown below the options of the section)."
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Treatments"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid "Treatment Order"
+msgstr ""
+
+msgctxt "NetworkMetaAnalysisSmallStudyEffects|"
+msgid ""
+"Order of the treatments for the funnel plot and the asymmetry tests: each "
+"comparison is oriented by the treatment listed first (e.g., from the oldest "
+"to the newest treatment, so that all comparisons are 'older versus newer'). "
+"Treatments that are not listed follow in the order of the network."
 msgstr ""
