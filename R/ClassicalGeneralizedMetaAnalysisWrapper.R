@@ -48,6 +48,8 @@
 #' @param bubblePlotSeparateLines, Variable(s) according to which predictions are split across different lines.
 #' @param bubblePlotSeparatePlots, Variable(s) according to which predictions are split across different plots.
 #' @param bubblePlotTheme, Set the theme of the bubble plot.
+#' @param componentEffects, Include a table with the estimated effects of the components (relative to the inactive treatment if one is specified). Available for the component model.
+#'    Defaults to \code{TRUE}.
 #' @param confidenceIntervals, Include confidence intervals in the tabular output.
 #'    Defaults to \code{TRUE}.
 #' @param diagnosticsCasewiseDiagnostics, Include casewise diagnostics to assess the influence of individual studies on the meta-analysis results. Note that diagnostics are always based on the non-clustered model.
@@ -244,6 +246,17 @@
 #'    Defaults to \code{TRUE}.
 #' @param includeFullDatasetInSubgroupAnalysis, Include the full dataset estimate alongside the subgroup estimates.
 #'    Defaults to \code{TRUE}.
+#' @param leagueTable, Include a league table with the network estimates (lower triangle, column versus row treatment) and the direct estimates (upper triangle, row versus column treatment).
+#'    Defaults to \code{FALSE}.
+#' @param leagueTableConfidenceIntervals, Show confidence intervals next to the estimates in the league table.
+#'    Defaults to \code{TRUE}.
+#' @param leagueTableDirectEstimates, Show the direct (pairwise) estimates in the upper triangle. Otherwise, the upper triangle shows the network estimates. Not available for the component model, which shows its estimates in both triangles.
+#'    Defaults to \code{TRUE}.
+#' @param leagueTableOrder, Order of the treatments in the league table.
+#' \itemize{
+#'   \item \code{"treatmentOrder"} (default) : Order of the treatments in the network.
+#'   \item \code{"ranking"}: Order by the P-score ranking of the treatments (the best treatment first, according to the 'Beneficial effect' setting below the data format).
+#' }
 #' @param metaregressionCoefficientCorrelationMatrix, Include the correlation matrix of the regression coefficients.
 #'    Defaults to \code{FALSE}.
 #' @param metaregressionCoefficientEstimates, Include estimates of the regression coefficients in the meta-regression model.
@@ -269,6 +282,13 @@
 #' @param studyLabels, Variable containing labels for the studies.
 #' @param subgroup, Variable indicating subgroup stratification.
 #' @param transformEffectSize, Select a transformation to apply to the effect size estimates in the output. This transformation applies to the 'Meta-Analytic Estimates Table', 'Estimated Marginal Means Table', 'Forest Plot', and  the 'Bubble Plot'. The 'Meta-Regression Coeffient Estimates' are not transformed.
+#' @param treatmentEffects, Include a table with the estimated relative treatment effects.
+#'    Defaults to \code{TRUE}.
+#' @param treatmentEffectsComparisons, Select the comparisons shown in the treatment effects table.
+#' \itemize{
+#'   \item \code{"versusReference"}: Show the effect of each treatment versus the reference treatment.
+#'   \item \code{"allPairwise"}: Show the effects of all pairs of treatments.
+#' }
 #' @param weightFunctionCoefficientEstimates, Include weight function estimates in the output.
 #'    Defaults to \code{TRUE}.
 #' @param weightFunctionPValueFrequencyTable, Estimate counts within the specified p-value intervals.
@@ -302,6 +322,7 @@ ClassicalGeneralizedMetaAnalysis <- function(
           bubblePlotSeparatePlots = list(optionKey = "variable", types = list(), value = list()),
           bubblePlotTheme = "jasp",
           colorPalette = "colorblind",
+          componentEffects = TRUE,
           confidenceIntervals = TRUE,
           confidenceIntervalsLevel = 0.95,
           contrastsEffectSize = FALSE,
@@ -438,6 +459,10 @@ ClassicalGeneralizedMetaAnalysis <- function(
           heterogeneityTau = TRUE,
           heterogeneityTau2 = TRUE,
           includeFullDatasetInSubgroupAnalysis = TRUE,
+          leagueTable = FALSE,
+          leagueTableConfidenceIntervals = TRUE,
+          leagueTableDirectEstimates = TRUE,
+          leagueTableOrder = "treatmentOrder",
           metaregressionCoefficientCorrelationMatrix = FALSE,
           metaregressionCoefficientEstimates = TRUE,
           metaregressionTermTests = TRUE,
@@ -459,6 +484,8 @@ ClassicalGeneralizedMetaAnalysis <- function(
           studyLabels = list(types = list(), value = ""),
           subgroup = list(types = list(), value = ""),
           transformEffectSize = "none",
+          treatmentEffects = TRUE,
+          treatmentEffectsComparisons = "versusReference",
           weightFunctionCoefficientEstimates = TRUE,
           weightFunctionPValueFrequencyTable = FALSE,
           weightFunctionPlot = FALSE,
@@ -473,7 +500,7 @@ ClassicalGeneralizedMetaAnalysis <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("advancedExtendMetaforCallCode", "advancedTo", "bubblePlotBubblesSize", "bubblePlotLegendPosition", "bubblePlotSelectedVariable", "bubblePlotSeparateLines", "bubblePlotSeparatePlots", "bubblePlotTheme", "colorPalette", "contrastsEffectSizePValueAdjustment", "contrastsHeterogeneityPValueAdjustment", "effectSizeMeasure", "effectSizeModelTerms", "estimatedMarginalMeansEffectSizeSelectedVariables", "estimatedMarginalMeansHeterogeneitySelectedVariables", "estimatedMarginalMeansHeterogeneityTransformation", "eventsGroup1", "eventsGroup2", "fixedEffectTest", "forestPlotAlignLeftPanel", "forestPlotAuxiliaryPlotColor", "forestPlotAuxiliaryTestsInformation", "forestPlotEstimatedMarginalMeansSelectedVariables", "forestPlotMappingColor", "forestPlotMappingShape", "forestPlotStudyInformationAggregateBy", "forestPlotStudyInformationOrderBy", "forestPlotStudyInformationSelectedVariables", "forestPlotStudyInformationSelectedVariablesSettings", "glmmCoding", "glmmModel", "heterogeneityModelLink", "heterogeneityModelTerms", "method", "personTimeGroup1", "personTimeGroup2", "predictors", "sampleSizeGroup1", "sampleSizeGroup2", "studyLabels", "subgroup", "transformEffectSize")
+   optionsWithFormula <- c("advancedExtendMetaforCallCode", "advancedTo", "bubblePlotBubblesSize", "bubblePlotLegendPosition", "bubblePlotSelectedVariable", "bubblePlotSeparateLines", "bubblePlotSeparatePlots", "bubblePlotTheme", "colorPalette", "contrastsEffectSizePValueAdjustment", "contrastsHeterogeneityPValueAdjustment", "effectSizeMeasure", "effectSizeModelTerms", "estimatedMarginalMeansEffectSizeSelectedVariables", "estimatedMarginalMeansHeterogeneitySelectedVariables", "estimatedMarginalMeansHeterogeneityTransformation", "eventsGroup1", "eventsGroup2", "fixedEffectTest", "forestPlotAlignLeftPanel", "forestPlotAuxiliaryPlotColor", "forestPlotAuxiliaryTestsInformation", "forestPlotEstimatedMarginalMeansSelectedVariables", "forestPlotMappingColor", "forestPlotMappingShape", "forestPlotStudyInformationAggregateBy", "forestPlotStudyInformationOrderBy", "forestPlotStudyInformationSelectedVariables", "forestPlotStudyInformationSelectedVariablesSettings", "glmmCoding", "glmmModel", "heterogeneityModelLink", "heterogeneityModelTerms", "leagueTableOrder", "method", "personTimeGroup1", "personTimeGroup2", "predictors", "sampleSizeGroup1", "sampleSizeGroup2", "studyLabels", "subgroup", "transformEffectSize")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

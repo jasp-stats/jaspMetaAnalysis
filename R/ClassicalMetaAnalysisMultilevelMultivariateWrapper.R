@@ -54,6 +54,8 @@
 #'    Defaults to \code{TRUE}.
 #' @param clusteringUseClubSandwich, Use the clubSandwich package for robust variance estimation in clustered data. Enabled when a clustering variable is specified.
 #'    Defaults to \code{TRUE}.
+#' @param componentEffects, Include a table with the estimated effects of the components (relative to the inactive treatment if one is specified). Available for the component model.
+#'    Defaults to \code{TRUE}.
 #' @param computeCovarianceMatrix, Compute the covariance matrix of the parameter estimates. Available in multilevel/multivariate meta-analysis.
 #'    Defaults to \code{TRUE}.
 #' @param confidenceIntervals, Include confidence intervals in the tabular output.
@@ -252,6 +254,17 @@
 #'    Defaults to \code{TRUE}.
 #' @param includeFullDatasetInSubgroupAnalysis, Include the full dataset output in the subgroup analysis. This option is only available when the subgroup analysis is selected.
 #'    Defaults to \code{FALSE}.
+#' @param leagueTable, Include a league table with the network estimates (lower triangle, column versus row treatment) and the direct estimates (upper triangle, row versus column treatment).
+#'    Defaults to \code{FALSE}.
+#' @param leagueTableConfidenceIntervals, Show confidence intervals next to the estimates in the league table.
+#'    Defaults to \code{TRUE}.
+#' @param leagueTableDirectEstimates, Show the direct (pairwise) estimates in the upper triangle. Otherwise, the upper triangle shows the network estimates. Not available for the component model, which shows its estimates in both triangles.
+#'    Defaults to \code{TRUE}.
+#' @param leagueTableOrder, Order of the treatments in the league table.
+#' \itemize{
+#'   \item \code{"treatmentOrder"} (default) : Order of the treatments in the network.
+#'   \item \code{"ranking"}: Order by the P-score ranking of the treatments (the best treatment first, according to the 'Beneficial effect' setting below the data format).
+#' }
 #' @param metaregressionCoefficientCorrelationMatrix, Include the correlation matrix of the regression coefficients.
 #'    Defaults to \code{FALSE}.
 #' @param metaregressionCoefficientEstimates, Include estimates of the regression coefficients in the meta-regression model.
@@ -309,6 +322,13 @@
 #' @param studyLabels, Variable containing labels for the studies. Used for labeling outputs and plots.
 #' @param subgroup, Variable indicating subgroup stratification. For each subgroup, an independent model is fitted to the corresponding data set subset.
 #' @param transformEffectSize, Select a transformation to apply to the effect size estimates in the output. This transformation applies to the 'Meta-Analytic Estimates Table', 'Estimated Marginal Means Table', 'Forest Plot', and  the 'Bubble Plot'. The 'Meta-Regression Coeffient Estimates' are not transformed.
+#' @param treatmentEffects, Include a table with the estimated relative treatment effects.
+#'    Defaults to \code{TRUE}.
+#' @param treatmentEffectsComparisons, Select the comparisons shown in the treatment effects table.
+#' \itemize{
+#'   \item \code{"versusReference"}: Show the effect of each treatment versus the reference treatment.
+#'   \item \code{"allPairwise"}: Show the effects of all pairs of treatments.
+#' }
 #' @param useSparseMatrices, Use sparse matrix representations to speed up computations in models with large datasets or complex random effects structures. Available in multilevel/multivariate meta-analysis.
 #'    Defaults to \code{FALSE}.
 #' @param varianceCovarianceMatrixCheckPositiveDefiniteness, Check if the variance-covariance matrix is symmetric.
@@ -378,6 +398,7 @@ ClassicalMetaAnalysisMultilevelMultivariate <- function(
           clusteringSmallSampleCorrection = TRUE,
           clusteringUseClubSandwich = TRUE,
           colorPalette = "colorblind",
+          componentEffects = TRUE,
           computeCovarianceMatrix = TRUE,
           confidenceIntervals = TRUE,
           confidenceIntervalsLevel = 0.95,
@@ -514,6 +535,10 @@ ClassicalMetaAnalysisMultilevelMultivariate <- function(
           heterogeneityTau = TRUE,
           heterogeneityTau2 = TRUE,
           includeFullDatasetInSubgroupAnalysis = FALSE,
+          leagueTable = FALSE,
+          leagueTableConfidenceIntervals = TRUE,
+          leagueTableDirectEstimates = TRUE,
+          leagueTableOrder = "treatmentOrder",
           metaregressionCoefficientCorrelationMatrix = FALSE,
           metaregressionCoefficientEstimates = TRUE,
           metaregressionTermTests = TRUE,
@@ -562,6 +587,8 @@ ClassicalMetaAnalysisMultilevelMultivariate <- function(
           studyLabels = list(types = list(), value = ""),
           subgroup = list(types = list(), value = ""),
           transformEffectSize = "none",
+          treatmentEffects = TRUE,
+          treatmentEffectsComparisons = "versusReference",
           useSparseMatrices = FALSE,
           varianceCovarianceMatrixCheckPositiveDefiniteness = TRUE,
           varianceCovarianceMatrixCluster = list(types = list(), value = ""),
@@ -606,7 +633,7 @@ ClassicalMetaAnalysisMultilevelMultivariate <- function(
       jaspBase::storeDataSet(data)
    }
 
-   optionsWithFormula <- c("advancedExtendMetaforCallCode", "bubblePlotBubblesSize", "bubblePlotLegendPosition", "bubblePlotSelectedVariable", "bubblePlotSeparateLines", "bubblePlotSeparatePlots", "bubblePlotTheme", "clustering", "colorPalette", "contrastsEffectSizePValueAdjustment", "contrastsHeterogeneityPValueAdjustment", "effectSize", "effectSizeModelTerms", "effectSizeStandardError", "estimatedMarginalMeansEffectSizeSelectedVariables", "estimatedMarginalMeansHeterogeneitySelectedVariables", "estimatedMarginalMeansHeterogeneityTransformation", "fixParametersWeightsVariable", "fixedEffectTest", "forestPlotAlignLeftPanel", "forestPlotAuxiliaryPlotColor", "forestPlotAuxiliaryTestsInformation", "forestPlotEstimatedMarginalMeansSelectedVariables", "forestPlotMappingColor", "forestPlotMappingShape", "forestPlotStudyInformationAggregateBy", "forestPlotStudyInformationOrderBy", "forestPlotStudyInformationSelectedVariables", "forestPlotStudyInformationSelectedVariablesSettings", "heterogeneityModelLink", "heterogeneityModelTerms", "method", "optimizerMethod", "predictors", "randomEffects", "randomEffectsSpecification", "studyLabels", "subgroup", "transformEffectSize", "varianceCovarianceMatrixCluster", "varianceCovarianceMatrixConstruct", "varianceCovarianceMatrixConstructType", "varianceCovarianceMatrixCorrelationMatrix", "varianceCovarianceMatrixGroup1", "varianceCovarianceMatrixGroup2", "varianceCovarianceMatrixGroupSize1", "varianceCovarianceMatrixGroupSize2", "varianceCovarianceMatrixSimpleAutoregressiveTime", "varianceCovarianceMatrixSimpleCompoundSymmetryConstruct", "varianceCovarianceMatrixSimpleStructure", "varianceCovarianceMatrixSubcluster", "varianceCovarianceMatrixTime1", "varianceCovarianceMatrixTime2")
+   optionsWithFormula <- c("advancedExtendMetaforCallCode", "bubblePlotBubblesSize", "bubblePlotLegendPosition", "bubblePlotSelectedVariable", "bubblePlotSeparateLines", "bubblePlotSeparatePlots", "bubblePlotTheme", "clustering", "colorPalette", "contrastsEffectSizePValueAdjustment", "contrastsHeterogeneityPValueAdjustment", "effectSize", "effectSizeModelTerms", "effectSizeStandardError", "estimatedMarginalMeansEffectSizeSelectedVariables", "estimatedMarginalMeansHeterogeneitySelectedVariables", "estimatedMarginalMeansHeterogeneityTransformation", "fixParametersWeightsVariable", "fixedEffectTest", "forestPlotAlignLeftPanel", "forestPlotAuxiliaryPlotColor", "forestPlotAuxiliaryTestsInformation", "forestPlotEstimatedMarginalMeansSelectedVariables", "forestPlotMappingColor", "forestPlotMappingShape", "forestPlotStudyInformationAggregateBy", "forestPlotStudyInformationOrderBy", "forestPlotStudyInformationSelectedVariables", "forestPlotStudyInformationSelectedVariablesSettings", "heterogeneityModelLink", "heterogeneityModelTerms", "leagueTableOrder", "method", "optimizerMethod", "predictors", "randomEffects", "randomEffectsSpecification", "studyLabels", "subgroup", "transformEffectSize", "varianceCovarianceMatrixCluster", "varianceCovarianceMatrixConstruct", "varianceCovarianceMatrixConstructType", "varianceCovarianceMatrixCorrelationMatrix", "varianceCovarianceMatrixGroup1", "varianceCovarianceMatrixGroup2", "varianceCovarianceMatrixGroupSize1", "varianceCovarianceMatrixGroupSize2", "varianceCovarianceMatrixSimpleAutoregressiveTime", "varianceCovarianceMatrixSimpleCompoundSymmetryConstruct", "varianceCovarianceMatrixSimpleStructure", "varianceCovarianceMatrixSubcluster", "varianceCovarianceMatrixTime1", "varianceCovarianceMatrixTime2")
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 

@@ -35,6 +35,7 @@ ClassicalMetaAnalysisMultilevelMultivariate(
   clusteringSmallSampleCorrection = TRUE,
   clusteringUseClubSandwich = TRUE,
   colorPalette = "colorblind",
+  componentEffects = TRUE,
   computeCovarianceMatrix = TRUE,
   confidenceIntervals = TRUE,
   confidenceIntervalsLevel = 0.95,
@@ -175,6 +176,10 @@ ClassicalMetaAnalysisMultilevelMultivariate(
   heterogeneityTau = TRUE,
   heterogeneityTau2 = TRUE,
   includeFullDatasetInSubgroupAnalysis = FALSE,
+  leagueTable = FALSE,
+  leagueTableConfidenceIntervals = TRUE,
+  leagueTableDirectEstimates = TRUE,
+  leagueTableOrder = "treatmentOrder",
   metaregressionCoefficientCorrelationMatrix = FALSE,
   metaregressionCoefficientEstimates = TRUE,
   metaregressionTermTests = TRUE,
@@ -223,6 +228,8 @@ ClassicalMetaAnalysisMultilevelMultivariate(
   studyLabels = list(types = list(), value = ""),
   subgroup = list(types = list(), value = ""),
   transformEffectSize = "none",
+  treatmentEffects = TRUE,
+  treatmentEffectsComparisons = "versusReference",
   useSparseMatrices = FALSE,
   varianceCovarianceMatrixCheckPositiveDefiniteness = TRUE,
   varianceCovarianceMatrixCluster = list(types = list(), value = ""),
@@ -313,6 +320,9 @@ Defaults to \code{TRUE}.}
 Defaults to \code{TRUE}.}
 
 \item{clusteringUseClubSandwich, }{Use the clubSandwich package for robust variance estimation in clustered data. Enabled when a clustering variable is specified.
+Defaults to \code{TRUE}.}
+
+\item{componentEffects, }{Include a table with the estimated effects of the components (relative to the inactive treatment if one is specified). Available for the component model.
 Defaults to \code{TRUE}.}
 
 \item{computeCovarianceMatrix, }{Compute the covariance matrix of the parameter estimates. Available in multilevel/multivariate meta-analysis.
@@ -621,6 +631,21 @@ Defaults to \code{TRUE}.}
 \item{includeFullDatasetInSubgroupAnalysis, }{Include the full dataset output in the subgroup analysis. This option is only available when the subgroup analysis is selected.
 Defaults to \code{FALSE}.}
 
+\item{leagueTable, }{Include a league table with the network estimates (lower triangle, column versus row treatment) and the direct estimates (upper triangle, row versus column treatment).
+Defaults to \code{FALSE}.}
+
+\item{leagueTableConfidenceIntervals, }{Show confidence intervals next to the estimates in the league table.
+Defaults to \code{TRUE}.}
+
+\item{leagueTableDirectEstimates, }{Show the direct (pairwise) estimates in the upper triangle. Otherwise, the upper triangle shows the network estimates. Not available for the component model, which shows its estimates in both triangles.
+Defaults to \code{TRUE}.}
+
+\item{leagueTableOrder, }{Order of the treatments in the league table.
+\itemize{
+  \item \code{"treatmentOrder"} (default) : Order of the treatments in the network.
+  \item \code{"ranking"}: Order by the P-score ranking of the treatments (the best treatment first, according to the 'Beneficial effect' setting below the data format).
+}}
+
 \item{metaregressionCoefficientCorrelationMatrix, }{Include the correlation matrix of the regression coefficients.
 Defaults to \code{FALSE}.}
 
@@ -708,6 +733,15 @@ Defaults to \code{TRUE}.}
 \item{subgroup, }{Variable indicating subgroup stratification. For each subgroup, an independent model is fitted to the corresponding data set subset.}
 
 \item{transformEffectSize, }{Select a transformation to apply to the effect size estimates in the output. This transformation applies to the 'Meta-Analytic Estimates Table', 'Estimated Marginal Means Table', 'Forest Plot', and  the 'Bubble Plot'. The 'Meta-Regression Coeffient Estimates' are not transformed.}
+
+\item{treatmentEffects, }{Include a table with the estimated relative treatment effects.
+Defaults to \code{TRUE}.}
+
+\item{treatmentEffectsComparisons, }{Select the comparisons shown in the treatment effects table.
+\itemize{
+  \item \code{"versusReference"}: Show the effect of each treatment versus the reference treatment.
+  \item \code{"allPairwise"}: Show the effects of all pairs of treatments.
+}}
 
 \item{useSparseMatrices, }{Use sparse matrix representations to speed up computations in models with large datasets or complex random effects structures. Available in multilevel/multivariate meta-analysis.
 Defaults to \code{FALSE}.}
