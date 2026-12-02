@@ -268,7 +268,8 @@ WaapWls(
   weightFunctionPValueFrequencyTable = FALSE,
   weightFunctionPlot = FALSE,
   weightFunctionPlotRescaleXAxis = TRUE,
-  weightedEstimation = TRUE
+  weightedEstimation = TRUE,
+  ...
 )
 }
 \arguments{
@@ -824,6 +825,9 @@ Defaults to \code{TRUE}.}
 
 \item{weightedEstimation, }{Perform weighted estimation using inverse-variance weights. Uncheck for unweighted estimation. Unavailable for multilevel/multivariate models, which are always weighted by the inverse of the variance-covariance matrix.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Adjust for publication bias with WAAP-WLS meta-analyses fitted with metafor. WLS is the meta-analysis of all estimates; WAAP (weighted average of the adequately powered) is the meta-analysis of the estimates whose power to detect the WLS effect reaches the power criterion. WAAP is reported if enough estimates are adequately powered, WLS otherwise (Stanley, Doucouliagos, & Ioannidis, 2017). Moderators, subgroups, clustering, and the optional multilevel/multivariate model use the same specification as the classical meta-analyses. When WAAP is reported, the study-level output (e.g., forest plot, diagnostics, and exported values) includes only the retained estimates.

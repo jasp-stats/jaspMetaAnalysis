@@ -23,7 +23,8 @@ SemBasedMetaAnalysis(
   pathDiagramShowParameterNames = FALSE,
   pathDiagramUnitVectorNodeWidth = 8,
   plotHeight = 320,
-  plotWidth = 480
+  plotWidth = 480,
+  ...
 )
 }
 \arguments{
@@ -57,6 +58,9 @@ Defaults to \code{FALSE}.}
 Defaults to \code{FALSE}.}
 
 \item{pathDiagramUnitVectorNodeWidth, }{Width of unit vector nodes.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 SEM-Based Meta-Analysis

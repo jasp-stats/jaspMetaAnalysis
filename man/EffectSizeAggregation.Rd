@@ -48,7 +48,8 @@ EffectSizeAggregation(
   varianceCovarianceMatrixTime2 = list(types = list(), value = ""),
   varianceCovarianceMatrixTimeLag1Correlation = 0,
   varianceCovarianceMatrixType = "simple",
-  weighted = TRUE
+  weighted = TRUE,
+  ...
 )
 }
 \arguments{
@@ -114,6 +115,9 @@ Defaults to \code{FALSE}.}
 
 \item{weighted, }{Use inverse-variance weighting when aggregating effect sizes.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Effect Size Aggregation allows you to combine multiple effect sizes or outcomes from the same study into a single aggregate effect size.This is useful when a study reports multiple outcomes that should be treated as a single unit. Note that multilevel and multivariate models available in the Classical Meta-Analysis (Multilevel/Multivariate) option are preferable for analyzing such structures.

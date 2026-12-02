@@ -267,7 +267,8 @@ PetPeese(
   weightFunctionPValueFrequencyTable = FALSE,
   weightFunctionPlot = FALSE,
   weightFunctionPlotRescaleXAxis = TRUE,
-  weightedEstimation = TRUE
+  weightedEstimation = TRUE,
+  ...
 )
 }
 \arguments{
@@ -820,6 +821,9 @@ Defaults to \code{TRUE}.}
 
 \item{weightedEstimation, }{Perform weighted estimation using inverse-variance weights. Uncheck for unweighted estimation. Unavailable for multilevel/multivariate models, which are always weighted by the inverse of the variance-covariance matrix.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Adjust for publication bias with PET-PEESE meta-regressions fitted with metafor. PET includes the standard errors and PEESE the sampling variances as an additional moderator; the adjusted estimates correspond to a study with a standard error of zero. Moderators, subgroups, clustering, and the optional multilevel/multivariate model use the same specification as the classical meta-analyses.

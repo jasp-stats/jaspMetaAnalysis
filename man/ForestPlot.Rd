@@ -66,7 +66,8 @@ ForestPlot(
   visualizationType = list(types = list(), value = ""),
   visualizationTypeEstimate = "",
   visualizationTypeStudy = "",
-  weight = list(types = list(), value = "")
+  weight = list(types = list(), value = ""),
+  ...
 )
 }
 \arguments{
@@ -172,6 +173,9 @@ Defaults to \code{FALSE}.}
 \item{visualizationTypeStudy, }{Specify the value in the Visualization Type variable that indicates the study visualization type.}
 
 \item{weight, }{Variable containing study weight. When specified, study points are scaled by these weights and the study weights can be shown in the study information panel.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Create a forest plot from pre-computed effect sizes and confidence intervals without fitting a meta-analytic model. This allows visualizing results from any source — external software, individual studies, or custom computations.

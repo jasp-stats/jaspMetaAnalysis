@@ -297,6 +297,8 @@
 #'    Defaults to \code{FALSE}.
 #' @param weightFunctionPlotRescaleXAxis, Space p-value thresholds equally along the x-axis.
 #'    Defaults to \code{TRUE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 ClassicalGeneralizedMetaAnalysis <- function(
           data = NULL,
           version = "1",
@@ -489,9 +491,15 @@ ClassicalGeneralizedMetaAnalysis <- function(
           weightFunctionCoefficientEstimates = TRUE,
           weightFunctionPValueFrequencyTable = FALSE,
           weightFunctionPlot = FALSE,
-          weightFunctionPlotRescaleXAxis = TRUE) {
+          weightFunctionPlotRescaleXAxis = TRUE,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to ClassicalGeneralizedMetaAnalysis must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("ClassicalGeneralizedMetaAnalysis has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

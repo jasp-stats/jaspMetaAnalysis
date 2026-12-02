@@ -33,6 +33,8 @@
 #' @param trafficLightPlot, Display a matrix of colored circles showing per-study, per-domain risk-of-bias judgments.
 #'    Defaults to \code{TRUE}.
 #' @param trafficLightPlotPointSize, Size of the traffic light circles.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 RiskOfBiasPlot <- function(
           data = NULL,
           version = "1",
@@ -62,9 +64,15 @@ RiskOfBiasPlot <- function(
           summaryPlot = TRUE,
           summaryPlotWeighted = FALSE,
           trafficLightPlot = TRUE,
-          trafficLightPlotPointSize = 10) {
+          trafficLightPlotPointSize = 10,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to RiskOfBiasPlot must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("RiskOfBiasPlot has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

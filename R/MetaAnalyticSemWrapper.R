@@ -63,6 +63,8 @@
 #' @param semFitMeasures, Show a summary of the SEM goodness-of-fit statistics.
 #'    Defaults to \code{FALSE}.
 #' @param variableNameSeparator, Separator used in the variable names in the correlation/covariance matrix input. The variable name must be in a form `x_y` where `x` and `y` corresponds to the variables between which the correlation/covariance is reported.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 MetaAnalyticSem <- function(
           data = NULL,
           version = "1",
@@ -97,9 +99,15 @@ MetaAnalyticSem <- function(
           pooledCorrelationCovarianceMatrixRandomEffects = "diagonal",
           sampleSize = list(types = list(), value = ""),
           semFitMeasures = FALSE,
-          variableNameSeparator = "_") {
+          variableNameSeparator = "_",
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to MetaAnalyticSem must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("MetaAnalyticSem has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

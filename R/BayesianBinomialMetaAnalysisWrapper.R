@@ -199,6 +199,8 @@
 #' @param studyLevelMultilevel, Variable indicating the study level nesting. This variable is used to specify the nesting of the studies in the meta-analysis. The nesting is used to specify the model structure and to account for the correlation between the effect sizes within each study.
 #' @param subgroup, Variable indicating subgroup stratification. For each subgroup, an independent model is fitted to the corresponding data set subset.
 #' @param transformEffectSize, Select a transformation to apply to the effect size estimates in the output. This transformation applies to the 'Meta-Analytic Estimates Table', 'Estimated Marginal Means Table', 'Forest Plot', and  the 'Bubble Plot'. The 'Meta-Regression Coeffient Estimates' are not transformed.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 BayesianBinomialMetaAnalysis <- function(
           data = NULL,
           version = "1",
@@ -378,9 +380,15 @@ BayesianBinomialMetaAnalysis <- function(
           subgroup = list(types = list(), value = ""),
           successesGroup1 = list(types = list(), value = ""),
           successesGroup2 = list(types = list(), value = ""),
-          transformEffectSize = "none") {
+          transformEffectSize = "none",
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to BayesianBinomialMetaAnalysis must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("BayesianBinomialMetaAnalysis has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

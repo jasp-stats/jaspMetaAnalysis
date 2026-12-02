@@ -153,7 +153,8 @@ ClassicalNetworkMetaAnalysis(
   weightFunctionCoefficientEstimates = TRUE,
   weightFunctionPValueFrequencyTable = FALSE,
   weightFunctionPlot = FALSE,
-  weightFunctionPlotRescaleXAxis = TRUE
+  weightFunctionPlotRescaleXAxis = TRUE,
+  ...
 )
 }
 \arguments{
@@ -589,6 +590,9 @@ Defaults to \code{FALSE}.}
 
 \item{weightFunctionPlotRescaleXAxis, }{Space p-value thresholds equally along the x-axis.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Classical network meta-analysis compares multiple treatments simultaneously by combining direct and indirect evidence from studies comparing different sets of treatments. It uses the frequentist graph-theoretical approach implemented in the netmeta package and supports contrast-based data (one row per treatment comparison) and arm-based data (one row per study arm) for binary, continuous, and incidence rate outcomes and for arm-level effect sizes with standard errors. The analysis provides common-effect and random-effects network estimates, heterogeneity and inconsistency assessments, treatment rankings, league tables, network and forest plots, small-study effects assessment, network meta-regression, subgroup analysis, rare-event pooling methods, component network meta-analysis, and the netmeta R code.

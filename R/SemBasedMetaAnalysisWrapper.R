@@ -37,6 +37,8 @@
 #' @param pathDiagramShowParameterNames, Show parameter names instead of the estimates in the path diagram.
 #'    Defaults to \code{FALSE}.
 #' @param pathDiagramUnitVectorNodeWidth, Width of unit vector nodes.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 SemBasedMetaAnalysis <- function(
           data = NULL,
           version = "1",
@@ -55,9 +57,15 @@ SemBasedMetaAnalysis <- function(
           pathDiagramShowParameterNames = FALSE,
           pathDiagramUnitVectorNodeWidth = 8,
           plotHeight = 320,
-          plotWidth = 480) {
+          plotWidth = 480,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to SemBasedMetaAnalysis must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("SemBasedMetaAnalysis has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

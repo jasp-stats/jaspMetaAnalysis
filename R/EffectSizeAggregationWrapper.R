@@ -58,6 +58,8 @@
 #' }
 #' @param weighted, Use inverse-variance weighting when aggregating effect sizes.
 #'    Defaults to \code{TRUE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 EffectSizeAggregation <- function(
           data = NULL,
           version = "1",
@@ -101,9 +103,15 @@ EffectSizeAggregation <- function(
           varianceCovarianceMatrixTime2 = list(types = list(), value = ""),
           varianceCovarianceMatrixTimeLag1Correlation = 0,
           varianceCovarianceMatrixType = "simple",
-          weighted = TRUE) {
+          weighted = TRUE,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to EffectSizeAggregation must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("EffectSizeAggregation has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

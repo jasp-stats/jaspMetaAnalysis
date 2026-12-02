@@ -58,8 +58,13 @@ BayesianMetaAnalysisDeprecated(
   truncationLowerBound = FALSE,
   truncationLowerBoundValue = 0,
   truncationUpperBound = FALSE,
-  truncationUpperBoundValue = 0
+  truncationUpperBoundValue = 0,
+  ...
 )
+}
+\arguments{
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Bayesian Meta-Analysis (Deprecated)

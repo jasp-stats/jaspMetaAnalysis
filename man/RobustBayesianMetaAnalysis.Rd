@@ -204,7 +204,8 @@ RobustBayesianMetaAnalysis(
   showRoBMARCode = FALSE,
   studyLevelMultilevel = list(types = list(), value = ""),
   subgroup = list(types = list(), value = ""),
-  transformEffectSize = "none"
+  transformEffectSize = "none",
+  ...
 )
 }
 \arguments{
@@ -512,6 +513,9 @@ Defaults to \code{FALSE}.}
 \item{subgroup, }{Variable indicating subgroup stratification. For each subgroup, an independent model is fitted to the corresponding data set subset.}
 
 \item{transformEffectSize, }{Select a transformation to apply to the effect size estimates in the output. This transformation applies to the 'Meta-Analytic Estimates Table', 'Estimated Marginal Means Table', 'Forest Plot', and  the 'Bubble Plot'. The 'Meta-Regression Coeffient Estimates' are not transformed.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Robust Bayesian meta-analysis allows you to conduct a publication-bias adjusted meta-analysis using the Bayesian approach. By default, Bayesian meta-analysis model-averages across models assuming the presence vs. absence of the effect, heterogeneity, publication bias, and moderation (if specified). The analysis provides pre-specified prior distributions for different effect size measures and fields. Additional care is required when using a different type of effect sizes as the default prior distributions might not match the proper scaling of the effect size and heterogeneity. The analysis allows you to specify meta-regression, 3-level meta-analysis, and subgroup analysis. The results include estimates of effect sizes, heterogeneity, moderation, and various plots to visualize the results.

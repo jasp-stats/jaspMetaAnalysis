@@ -264,7 +264,8 @@ ClassicalMetaAnalysisMultilevelMultivariate(
   weightFunctionPValueFrequencyTable = FALSE,
   weightFunctionPlot = FALSE,
   weightFunctionPlotRescaleXAxis = TRUE,
-  weightedEstimation = TRUE
+  weightedEstimation = TRUE,
+  ...
 )
 }
 \arguments{
@@ -808,6 +809,9 @@ Defaults to \code{TRUE}.}
 
 \item{weightedEstimation, }{Perform weighted estimation using inverse-variance weights. Uncheck for unweighted estimation. Unavailable for multilevel/multivariate models, which are always weighted by the inverse of the variance-covariance matrix.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Classical multilevel/multivariate meta-analysis allows you to conduct a meta-analysis adjusting for the dependency between effect sizes using the classical approach. The effect size dependency can be adjusted for by specifying the 'Effect Size Variance-Covariance Matrix' (interfacing the 'vcalc' function) and specifying the 'Random Effects/Model Components' (interfacing the 'random' argument in 'rma.mv' function). It provides options for fixed and random effects models, as well as meta-regression, and subgroup analysis. Additional options include the ability to specify clustering for robust variance estimation, permutation tests, and generating the metafor package R code. The results include estimates of effect sizes, heterogeneity, moderation, and various plots to visualize the results.

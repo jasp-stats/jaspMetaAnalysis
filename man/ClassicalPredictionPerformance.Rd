@@ -37,8 +37,13 @@ ClassicalPredictionPerformance(
   plotWidth = 480,
   priorAndPosteriorPlot = FALSE,
   studyLabel = list(types = list(), value = ""),
-  withinStudyVariation = "normal/log"
+  withinStudyVariation = "normal/log",
+  ...
 )
+}
+\arguments{
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Classical Prediction Model Performance

@@ -39,8 +39,13 @@ PenalizedMetaAnalysis(
   scatterVariableX = list(optionKey = "variable", types = list(), value = list()),
   scatterVariableY = list(optionKey = "variable", types = list(), value = list()),
   seed = 1,
-  setSeed = FALSE
+  setSeed = FALSE,
+  ...
 )
+}
+\arguments{
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Penalized Meta-Analysis

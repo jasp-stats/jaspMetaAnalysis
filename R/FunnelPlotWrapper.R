@@ -94,6 +94,8 @@
 #' @param trimAndFillIncludeHeterogeneity, Include heterogeneity (𝜏) in the trim and fill funnel plot. If unselected, the heterogeneity estimate is not used to adjust the prediction intervals.
 #'    Defaults to \code{FALSE}.
 #' @param trimAndFillLineType, Set the type of line of the funnel plot's prediction intervals under trim and fill.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 FunnelPlot <- function(
           data = NULL,
           version = "1",
@@ -144,9 +146,15 @@ FunnelPlot <- function(
           trimAndFillEstimator = "L0",
           trimAndFillFillColors = TRUE,
           trimAndFillIncludeHeterogeneity = FALSE,
-          trimAndFillLineType = "none") {
+          trimAndFillLineType = "none",
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to FunnelPlot must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("FunnelPlot has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

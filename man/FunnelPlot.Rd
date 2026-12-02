@@ -54,7 +54,8 @@ FunnelPlot(
   trimAndFillEstimator = "L0",
   trimAndFillFillColors = TRUE,
   trimAndFillIncludeHeterogeneity = FALSE,
-  trimAndFillLineType = "none"
+  trimAndFillLineType = "none",
+  ...
 )
 }
 \arguments{
@@ -173,6 +174,9 @@ Defaults to \code{TRUE}.}
 Defaults to \code{FALSE}.}
 
 \item{trimAndFillLineType, }{Set the type of line of the funnel plot's prediction intervals under trim and fill.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Funnel plots allow you to visualize the observed effect sizes and standard errors with the funnel outlaying the sampling distribution under a given meta-analytic model. Funnel plots are often used to assess publication bias and small-study effects. However, many studies have shown that funnel plots are not very reliable for this purpose. See e.g. Lau et al., (2006) and Terrin et al., (2005).

@@ -241,7 +241,8 @@ SelectionModels(
   weightFunctionPValueFrequencyTable = FALSE,
   weightFunctionPlot = FALSE,
   weightFunctionPlotRescaleXAxis = TRUE,
-  weightedEstimation = TRUE
+  weightedEstimation = TRUE,
+  ...
 )
 }
 \arguments{
@@ -751,6 +752,9 @@ Defaults to \code{TRUE}.}
 
 \item{weightedEstimation, }{Perform weighted estimation using inverse-variance weights. Uncheck for unweighted estimation. Unavailable for multilevel/multivariate models, which are always weighted by the inverse of the variance-covariance matrix.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Fit publication-bias selection models with metafor, including moderators and comparisons between weight functions. All candidate models use the same observations within each subgroup.

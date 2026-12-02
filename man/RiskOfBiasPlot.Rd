@@ -33,7 +33,8 @@ RiskOfBiasPlot(
   summaryPlot = TRUE,
   summaryPlotWeighted = FALSE,
   trafficLightPlot = TRUE,
-  trafficLightPlotPointSize = 10
+  trafficLightPlotPointSize = 10,
+  ...
 )
 }
 \arguments{
@@ -57,6 +58,9 @@ Defaults to \code{FALSE}.}
 Defaults to \code{TRUE}.}
 
 \item{trafficLightPlotPointSize, }{Size of the traffic light circles.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Create risk-of-bias visualizations from systematic review quality assessments. Supports RoB 2, ROBINS-I, and QUADAS-2.

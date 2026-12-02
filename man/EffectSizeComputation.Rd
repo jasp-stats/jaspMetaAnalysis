@@ -16,12 +16,16 @@ EffectSizeComputation(
   plotHeight = 320,
   plotWidth = 480,
   showMetaforRCode = FALSE,
-  variables = list(list(value = "#"))
+  variables = list(list(value = "#")),
+  ...
 )
 }
 \arguments{
 \item{showMetaforRCode, }{Display the underlying R code used by the metafor package to compute the effect sizes.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Effect Size Computation

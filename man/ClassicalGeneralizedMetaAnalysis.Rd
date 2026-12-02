@@ -201,7 +201,8 @@ ClassicalGeneralizedMetaAnalysis(
   weightFunctionCoefficientEstimates = TRUE,
   weightFunctionPValueFrequencyTable = FALSE,
   weightFunctionPlot = FALSE,
-  weightFunctionPlotRescaleXAxis = TRUE
+  weightFunctionPlotRescaleXAxis = TRUE,
+  ...
 )
 }
 \arguments{
@@ -633,6 +634,9 @@ Defaults to \code{FALSE}.}
 
 \item{weightFunctionPlotRescaleXAxis, }{Space p-value thresholds equally along the x-axis.
 Defaults to \code{TRUE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Generalized (GLMM) meta-analysis fits meta-analytic models via generalized linear (mixed-effects) models using metafor's rma.glmm function. It directly models event counts and proportions without requiring pre-computed effect sizes, making it suitable for sparse binary and count data where the normal approximation breaks down.
