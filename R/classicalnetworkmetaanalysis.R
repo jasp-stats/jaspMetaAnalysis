@@ -5,7 +5,7 @@
 
 # Analysis ----
 
-ClassicalNetworkMetaAnalysis <- function(jaspResults, dataset = NULL, options, ...) {
+ClassicalNetworkMetaAnalysisInternal <- function(jaspResults, dataset = NULL, options, ...) {
 
   options[["analysis"]] <- "networkMetaAnalysis"
 
