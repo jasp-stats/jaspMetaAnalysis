@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspMetaAnalysis 0.13.0\n"
 "POT-Creation-Date: 2026-11-28 02:32\n"
-"PO-Revision-Date: 2026-11-16 06:38+0000\n"
+"PO-Revision-Date: 2026-11-28 18:17+0000\n"
 "Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/"
 "jaspmetaanalysis-r/ja/>\n"
@@ -1460,70 +1460,80 @@ msgstr "分散共分散行列のファイルの書き出しでエラーが発生
 msgid ""
 "The selected method is only available for the penalized logistic regression "
 "pooling method."
-msgstr ""
+msgstr "選択した方法は、罰則付きロジスティック回帰の統合の方法でのみ利用できます。"
 
 msgid ""
 "The variable '%1$s' must contain positive values, but it contains %2$s in "
 "the study '%3$s'."
 msgstr ""
+"変数 '%1$s' は正の値でなければなりませんが、研究 '%3$s' に %2$s が含まれてい"
+"ます。"
 
-#, fuzzy
 msgid ""
 "The variable '%1$s' must contain non-negative values, but it contains %2$s "
 "in the study '%3$s'."
 msgstr ""
-"重みの変数は、有限で非負の値を含み、少なくとも1つは正の値である必要がありま"
-"す。"
+"変数 '%1$s' は非負の値でなければなりませんが、研究 '%3$s' に %2$s が含まれて"
+"います。"
 
 msgid ""
 "The number of events exceeds the sample size in the study '%1$s' (treatment "
 "'%2$s')."
-msgstr ""
+msgstr "研究 '%1$s' の処置 '%2$s' で、イベント数がサンプルサイズを超えています。"
 
 msgid "The network meta-analysis requires at least two different treatments."
-msgstr ""
+msgstr "ネットワークメタ分析には、少なくとも2つの異なる処置が必要です。"
 
 msgid ""
 "The study '%1$s' contains the treatment '%2$s' in more than one arm. Each "
 "treatment can appear in a study only once."
 msgstr ""
+"研究 '%1$s' では、処置 '%2$s' が複数の群に含まれています。1つの研究に同じ処置"
+"は1回しか含められません。"
 
 msgid ""
 "The study '%1$s' contains a comparison of the treatment '%2$s' with itself. "
 "The two treatments of a comparison must differ."
 msgstr ""
+"研究 '%1$s' に、処置 '%2$s' とそれ自身との比較が含まれています。比較する2つの"
+"処置は異なっていなければなりません。"
 
 msgid ""
 "The study '%1$s' contains the comparison '%2$s' vs. '%3$s' more than once. "
 "Each comparison can appear in a study only once."
 msgstr ""
+"研究 '%1$s' に、'%2$s' 対 '%3$s' の比較が複数回含まれています。1つの研究に同"
+"じ比較は1回しか含められません。"
 
 msgid ""
 "The variable '%1$s' is not constant within the study '%2$s'. The predictor "
 "and the subgroup must be study-level variables."
 msgstr ""
+"変数 '%1$s' が研究 '%2$s' の中で一定ではありません。予測変数とサブグループは"
+"研究単位の変数でなければなりません。"
 
-#, fuzzy
 msgid "Evidence Structure"
-msgstr "構造化"
+msgstr "エビデンスの構造"
 
 msgid "Direct Evidence"
-msgstr ""
+msgstr "直接エビデンス"
 
 msgid "Direct evidence proportion"
-msgstr ""
+msgstr "直接エビデンスの割合"
 
 msgid "Mean path length"
-msgstr ""
+msgstr "平均経路長"
 
 msgid "Minimal parallelism"
-msgstr ""
+msgstr "最小並列性"
 
 msgid ""
 "The mean path length and the minimal parallelism are not available for the "
 "Mantel-Haenszel, non-central hypergeometric, and penalized logistic "
 "regression pooling methods."
 msgstr ""
+"Mantel-Haenszel法、非心超幾何分布法、罰則付きロジスティック回帰の統合の方法で"
+"は、平均経路長と最小並列性は利用できません。"
 
 msgid ""
 "For the non-central hypergeometric method, the direct evidence proportion "
@@ -1531,50 +1541,55 @@ msgid ""
 "Mantel-Haenszel direct estimate, so comparisons with only direct evidence "
 "can have proportions below 1."
 msgstr ""
+"非心超幾何分布法では、直接エビデンスの割合はネットワーク推定値の分散をMantel-"
+"Haenszel法による直接推定値の分散と比べるため、直接エビデンスしかない比較でも"
+"割合が1を下回ることがあります。"
 
 msgid "The minimal parallelism is not defined for a network of two treatments."
-msgstr ""
+msgstr "2つの処置からなるネットワークでは、最小並列性は定義されません。"
 
 msgid "Computing Contribution Matrix"
-msgstr ""
+msgstr "寄与行列を計算しています"
 
-#, fuzzy
 msgid "Contribution Matrix"
-msgstr "相関行列"
+msgstr "寄与行列"
 
-#, fuzzy
 msgid "Network comparison"
-msgstr "モデル比較"
+msgstr "ネットワークの比較"
 
 msgid ""
 "Percentage contribution of each direct comparison (columns) to each network "
 "estimate (rows)."
-msgstr ""
+msgstr "各ネットワーク推定値(行)に対する各直接比較(列)の寄与率(パーセント)です。"
 
 msgid ""
 "The study impact cannot be computed because removing a single study "
 "disconnects the network."
-msgstr ""
+msgstr "研究を1つ除くとネットワークが分断されるため、研究の影響を計算できません。"
 
 msgid "Computing Study Impact"
-msgstr ""
+msgstr "研究の影響を計算しています"
 
 msgid "Study Impact"
-msgstr ""
+msgstr "研究の影響"
 
 msgid ""
 "Percentage loss of precision of each network estimate (columns) when the "
 "study (rows) is removed."
 msgstr ""
+"研究(行)を除いたときの、各ネットワーク推定値(列)の精度の損失率(パーセント)で"
+"す。"
 
 msgid "Pairwise Meta-Analyses"
-msgstr ""
+msgstr "対比較のメタ分析"
 
 msgid ""
 "The confidence intervals and tests of the pairwise meta-analyses use the "
 "normal distribution, also if the t-distribution is used for the treatment "
 "effects of the network."
 msgstr ""
+"対比較のメタ分析の信頼区間と検定には、ネットワークの処置効果にt分布を使う場合"
+"でも正規分布を使います。"
 
 msgid ""
 "The fixed between-study variance of the network meta-analysis is not "
@@ -1582,61 +1597,70 @@ msgid ""
 "variance by the %1$s estimator (a comparison with a single study has no "
 "between-study variance)."
 msgstr ""
+"ネットワークメタ分析で固定した研究間分散は適用していません。各対比較のメタ分"
+"析は、%1$s 推定量でそれぞれの研究間分散を推定します(研究が1つしかない比較には"
+"研究間分散がありません)。"
 
 msgid ""
 "Penalized logistic regression provides no between-study variance: 𝜏² is not "
 "available for the pairwise meta-analyses."
 msgstr ""
+"罰則付きロジスティック回帰では研究間分散が得られないため、対比較のメタ分析の "
+"𝜏² は利用できません。"
 
-#, fuzzy
 msgid "%1$s vs. %2$s"
-msgstr "%1$s を %2$s として"
+msgstr "%1$s 対 %2$s"
 
-#, fuzzy
 msgid "Network Meta-Regression"
-msgstr "メタ回帰の要約"
+msgstr "ネットワークメタ回帰"
 
-#, fuzzy
 msgid "Not available for the selected pooling method."
-msgstr "表示するモデルとして指定したものに、あてはめたモデルがありません。"
+msgstr "選んだ統合の方法では利用できません。"
 
 msgid ""
 "Network meta-regression supports a continuous predictor or a predictor with "
 "two levels."
-msgstr ""
+msgstr "ネットワークメタ回帰で使える予測変数は、連続変数か2水準の変数です。"
 
 msgid "The predictor has no variation among the studies."
-msgstr ""
+msgstr "予測変数が研究の間で変動していません。"
 
 msgid ""
 "For this input, netmeta treats the comparisons of a multi-arm study as "
 "independent in the meta-regression, so the standard errors may be "
 "understated."
 msgstr ""
+"この入力では、netmeta はメタ回帰で多群の研究の比較を独立として扱うため、標準"
+"誤差が過小になっている可能性があります。"
 
 msgid ""
 "The predictor does not vary among the studies that include the reference "
 "treatment '%1$s'. Please, select another reference treatment."
 msgstr ""
+"基準の処置 '%1$s' を含む研究の間で、予測変数が変動していません。別の基準の処"
+"置を選んでください。"
 
 msgid ""
 "The network meta-regression does not support the DerSimonian-Laird "
 "estimator: the restricted maximum likelihood estimator is used."
 msgstr ""
+"ネットワークメタ回帰はDerSimonian-Laird推定量に対応していないため、制限付き最"
+"尤推定量を使います。"
 
 msgid ""
 "The network meta-regression uses z-tests (the t-distribution is not "
 "available)."
-msgstr ""
+msgstr "ネットワークメタ回帰ではz検定を使います(t分布は利用できません)。"
 
 msgid ""
 "The fixed value of the between-study variance is not applied in the network "
 "meta-regression: the between-study variance is estimated."
 msgstr ""
+"ネットワークメタ回帰では、研究間分散の固定値は適用せず、研究間分散を推定しま"
+"す。"
 
-#, fuzzy
 msgid "Network Meta-Regression Tests"
-msgstr "異質性のメタ回帰の項の検定"
+msgstr "ネットワークメタ回帰の検定"
 
 msgid "Moderation"
 msgstr "調整"
@@ -1646,127 +1670,136 @@ msgid ""
 "the predictor); the slopes are the differences in the treatment effects "
 "between %1$s = %3$s and %1$s = %2$s."
 msgstr ""
+"処置効果は %1$s = %2$s(予測変数の参照水準)で推定しています。傾きは、%1$s = "
+"%3$s と %1$s = %2$s の間の処置効果の差です。"
 
 msgid "The treatment effects are estimated at %1$s = 0."
-msgstr ""
+msgstr "処置効果は %1$s = 0 で推定しています。"
 
-#, fuzzy
 msgid "Network Meta-Regression Coefficients"
-msgstr "メタ回帰の係数"
+msgstr "ネットワークメタ回帰の係数"
 
 msgid ""
 "The slopes and their standard errors are not transformed (they are shown on "
 "the scale of the analysis). No standard errors are shown for the transformed "
 "treatment effects."
 msgstr ""
+"傾きとその標準誤差は変換していません(分析スケールで示しています)。変換した処"
+"置効果には標準誤差を示していません。"
 
 msgid ""
 "The slopes are not transformed (they are shown on the scale of the analysis)."
-msgstr ""
+msgstr "傾きは変換していません(分析スケールで示しています)。"
 
-#, fuzzy
 msgid "%1$s vs. %2$s × %3$s"
-msgstr "%1$s を %2$s %3$s として"
+msgstr "%1$s 対 %2$s × %3$s"
 
-#, fuzzy
 msgid "Test for Subgroup Differences"
-msgstr "サブグループ間の差"
+msgstr "サブグループ間の差の検定"
 
 msgid ""
 "The test for subgroup differences requires network estimates from at least "
 "two subgroups."
 msgstr ""
+"サブグループ間の差の検定には、少なくとも2つのサブグループのネットワーク推定値"
+"が必要です。"
 
 msgid "No treatment comparison is estimated in at least two subgroups."
-msgstr ""
+msgstr "少なくとも2つのサブグループで推定されている処置の比較がありません。"
 
 msgid ""
 "The test is based on the estimates on the scale of the analysis (not "
 "transformed)."
-msgstr ""
+msgstr "この検定は、分析スケールの推定値(変換前)に基づいています。"
 
 msgid "The component separator must be a single character."
-msgstr ""
+msgstr "成分の区切り文字は1文字でなければなりません。"
 
 msgid "The inactive treatment '%1$s' must consist of a single component."
-msgstr ""
+msgstr "不活性の処置 '%1$s' は1つの成分だけからなる必要があります。"
 
-#, fuzzy
 msgid "Please, assign the component indicator variables."
-msgstr "相関行列の変数を指定してください。"
+msgstr "成分の指標変数を割り当ててください。"
 
 msgid "The component indicator '%1$s' must contain only the values 0 and 1."
-msgstr ""
+msgstr "成分の指示変数 '%1$s' には0と1の値だけが含まれていなければなりません。"
 
 msgid ""
 "The component indicator '%1$s' is not constant within the treatment '%2$s'."
-msgstr ""
+msgstr "成分の指示変数 '%1$s' が処置 '%2$s' の中で一定ではありません。"
 
 msgid "The component indicators are 0 for all treatments."
-msgstr ""
+msgstr "成分の指示変数がすべての処置で0です。"
 
 msgid ""
 "The interaction combination '%1$s' must consist of at least two active "
 "components."
 msgstr ""
+"交互作用の組み合わせ '%1$s' は、少なくとも2つの活性の成分からなる必要がありま"
+"す。"
 
-#, fuzzy
 msgid "The component model is not available for the selected pooling method."
-msgstr "表示するモデルとして指定したものに、あてはめたモデルがありません。"
+msgstr "選んだ統合の方法では、成分モデルは利用できません。"
 
 msgid ""
 "The network is disconnected: the component model is fitted to the "
 "subnetworks jointly (the standard model is not available)."
 msgstr ""
+"ネットワークが分断されているため、成分モデルを部分ネットワークに同時にあては"
+"めています(標準モデルは利用できません)。"
 
 msgid "The following components are not uniquely identifiable: %1$s."
-msgstr ""
+msgstr "次の成分は一意に識別できません: %1$s。"
 
-#, fuzzy
 msgid "Component Effects"
-msgstr "成分:"
+msgstr "成分の効果"
 
-#, fuzzy
 msgid "Component"
-msgstr "成分:"
+msgstr "コンポーネント"
 
 msgid ""
 "The effects of the components are relative to the inactive treatment %1$s."
-msgstr ""
+msgstr "成分の効果は、不活性の処置 %1$s に対する相対的な効果です。"
 
 msgid ""
 "No inactive treatment was selected. Each treatment name contributes its "
 "components to the model, including the reference treatment."
 msgstr ""
+"不活性の処置が選ばれていません。基準の処置を含め、各処置の名前がその成分を"
+"モデルに加えます。"
 
-#, fuzzy
 msgid "Components"
-msgstr "成分:"
+msgstr "成分"
 
-#, fuzzy
 msgid "Component Forest Plot"
-msgstr "フォレストプロット"
+msgstr "成分のフォレストプロット"
 
 msgid ""
 "The network is disconnected: it consists of %1$s separate subnetworks, %2$s."
 msgstr ""
+"ネットワークが分断されています。%1$s 個の別々の部分ネットワーク(%2$s)からなり"
+"ます。"
 
 msgid "A component network meta-analysis can analyse disconnected networks."
-msgstr ""
+msgstr "成分ネットワークメタ分析では、連結していないネットワークも分析できます。"
 
 msgid ""
 "Study '%1$s' has a wrong number of comparisons: a study with %2$s arms needs "
 "all %3$s pairwise comparisons."
 msgstr ""
+"研究 '%1$s' の比較の数が正しくありません。%2$s 群の研究には、%3$s 通りの対比"
+"較がすべて必要です。"
 
 msgid ""
 "Please check the data of the multi-arm studies. The tolerance of the "
 "consistency check can be changed by the 'Multi-arm consistency tolerance' "
 "option in the 'Advanced' section."
 msgstr ""
+"多群の研究のデータを確認してください。一貫性のチェックの許容誤差は、「詳細」"
+"のセクションの「多群の研究の一貫性の許容誤差」のオプションで変更できます。"
 
 msgid "Please check the data of the multi-arm studies."
-msgstr ""
+msgstr "多群の研究のデータを確認してください。"
 
 msgid ""
 "The analysis failed after the studies and designs that the selected pooling "
@@ -1775,188 +1808,190 @@ msgid ""
 "the exclusions can disconnect the network. Penalized logistic regression "
 "keeps all studies and designs."
 msgstr ""
+"選択した統合の方法で分析できない研究とデザイン(イベントがない、またはすべてが"
+"イベントの研究と、デザインの中でイベントがない、またはすべてがイベントの処置"
+"群)を除いたあと、分析に失敗しました。除外によってネットワークが分断されること"
+"があります。罰則付きロジスティック回帰では、すべての研究とデザインを残します"
+"。"
 
 msgid "The error of the analysis: %1$s"
-msgstr ""
+msgstr "分析のエラー: %1$s"
 
 msgid "Penalized logistic regression requires at least three treatments."
-msgstr ""
+msgstr "罰則付きロジスティック回帰には、少なくとも3つの処置が必要です。"
 
-#, fuzzy
 msgid "Estimating Network Meta-Analysis"
-msgstr "メタ分析モデルを推定しています"
+msgstr "ネットワークメタ分析を推定しています"
 
 msgid "Inconsistency"
-msgstr ""
+msgstr "非一貫性"
 
-#, fuzzy
 msgid "Within-Design Heterogeneity"
-msgstr "異質性の検定"
+msgstr "デザイン内の異質性"
 
 msgid "Design"
-msgstr ""
+msgstr "デザイン"
 
 msgid "Between-Designs Inconsistency After Detaching Single Designs"
-msgstr ""
+msgstr "デザインを1つずつ外したときのデザイン間の非一貫性"
 
 msgid "Detached design"
-msgstr ""
+msgstr "外したデザイン"
 
 msgid "Not available for a network of two treatments."
-msgstr ""
+msgstr "2つの処置からなるネットワークでは利用できません。"
 
 msgid ""
 "Designs whose removal disconnects the network cannot be detached and are not "
 "shown."
-msgstr ""
+msgstr "外すとネットワークが分断されるデザインは外せないため、表示していません。"
 
 msgid "Separating Direct and Indirect Evidence"
-msgstr ""
+msgstr "直接エビデンスと間接エビデンスの分離"
 
 msgid "Direct and Indirect Evidence"
-msgstr ""
+msgstr "直接エビデンスと間接エビデンス"
 
-#, fuzzy
 msgid "Direct proportion"
-msgstr "対数オッズから割合へ"
+msgstr "直接エビデンスの割合"
 
 msgid "Network"
-msgstr ""
+msgstr "ネットワーク"
 
 msgid "Direct"
-msgstr ""
+msgstr "直接推定値"
 
 msgid "Indirect"
-msgstr ""
+msgstr "間接推定値"
 
 msgid "Ratio"
-msgstr ""
+msgstr "比"
 
-#, fuzzy
 msgid "Difference"
-msgstr "サブグループ間の差"
+msgstr "差"
 
-#, fuzzy
 msgid "Lower %s%% CI"
-msgstr "95%%信頼区間の下限"
+msgstr "下側 %s%% CI"
 
-#, fuzzy
 msgid "Upper %s%% CI"
-msgstr "95%%信頼区間の上限"
+msgstr "上側 %s%% CI"
 
-#, fuzzy
 msgid "The direct and indirect evidence were separated using the %1$s method."
-msgstr "モデルは %1$s 法で推定されました."
+msgstr "直接エビデンスと間接エビデンスは %1$s 法で分離しました。"
 
 msgid ""
 "The SIDDE method of the Mantel-Haenszel and non-central hypergeometric fits "
 "provides no direct evidence proportion."
 msgstr ""
+"Mantel-Haenszel法と非心超幾何分布法のあてはめに用いるSIDDE法では、直接"
+"エビデンスの割合は得られません。"
 
 msgid "Node splitting uses normal-theory (z) inference."
-msgstr ""
+msgstr "ノード分割では、正規分布に基づく(z)推測を使います。"
 
 msgid ""
 "The node-splitting forest plot shows normal-theory (z) intervals, also for "
 "the network estimates."
 msgstr ""
+"ノード分割のフォレストプロットは、ネットワーク推定値についても正規分布に基づ"
+"く(z)区間を示します。"
 
 msgid "The test of disagreement (z, p) is on the analysis scale."
-msgstr ""
+msgstr "不一致の検定(z、p)は分析スケールで行っています。"
 
 msgid "There are no comparisons with both direct and indirect evidence."
-msgstr ""
+msgstr "直接エビデンスと間接エビデンスの両方がある比較がありません。"
 
 msgid "Direct vs. indirect"
-msgstr ""
+msgstr "直接 対 間接"
 
 msgid "Net Heat Plot"
-msgstr ""
+msgstr "ネットヒートプロット"
 
-#, fuzzy
 msgid ""
 "The net heat plot is not available for a network with only %1$s designs."
-msgstr "観測が1つだけの場合、この方法は利用できません。"
+msgstr ""
+"デザインが %1$s 個だけのネットワークでは、ネットヒートプロットは利用できませ"
+"ん。"
 
 msgid ""
 "The net heat plot is not available because the network does not contain a "
 "loop of more than one design."
 msgstr ""
+"ネットワークに2つ以上のデザインからなるループがないため、ネットヒートプロット"
+"は利用できません。"
 
-#, fuzzy
 msgid ""
 "The net heat plot is not available because the network contains no between-"
 "design heterogeneity."
 msgstr ""
-"異質性についてのメタ回帰を含むモデルでは、Baujatプロットは利用できません。"
+"ネットワークにデザイン間の異質性がないため、ネットヒートプロットは利用できま"
+"せん。"
 
 msgid ""
 "The net heat plot is not available because the network contains too few "
 "informative designs."
 msgstr ""
+"ネットワークに情報をもつデザインが少なすぎるため、ネットヒートプロットは利用"
+"できません。"
 
 msgid "Reduction in Q"
-msgstr ""
+msgstr "Q の減少量"
 
-#, fuzzy
 msgid "Network Plot"
-msgstr "フォレストプロット"
+msgstr "ネットワーク図"
 
 msgid ""
 "The edge widths by precision are not available for the component model of a "
 "disconnected network: the edge widths show the number of studies."
 msgstr ""
+"連結していないネットワークの成分モデルでは、精度によるエッジの太さは利用でき"
+"ません。エッジの太さは研究の数を示します。"
 
 msgid "Multi-arm study"
-msgstr ""
+msgstr "多群の研究"
 
 msgid "vs. %1$s"
-msgstr ""
+msgstr "対 %1$s"
 
-#, fuzzy
 msgid "Small-Study Effects"
-msgstr "推定された研究の効果"
+msgstr "小規模研究効果"
 
 msgid "Comparison-Adjusted Funnel Plot"
-msgstr ""
+msgstr "比較で調整したファンネルプロット"
 
 msgid "There are no comparisons with an effect size and a standard error."
-msgstr ""
+msgstr "効果量と標準誤差がある比較がありません。"
 
-#, fuzzy
 msgid "Comparison-Adjusted Effect Size"
-msgstr "調整後の効果"
+msgstr "比較で調整した効果量"
 
 msgid "Funnel Plot Asymmetry Tests"
 msgstr "ファンネルプロットの非対称性検定"
 
-#, fuzzy
 msgid "Statistic"
-msgstr "t統計量"
+msgstr "統計量"
 
 msgid "Asymmetry tests require at least 10 comparisons."
-msgstr ""
+msgstr "非対称性の検定には、少なくとも10個の比較が必要です。"
 
-#, fuzzy
 msgid "Egger (t)"
-msgstr "Egger (重みなし)"
+msgstr "Egger (t)"
 
 msgid "Begg and Mazumdar (z)"
-msgstr ""
+msgstr "Begg と Mazumdar (z)"
 
 msgid "Thompson and Sharp (t)"
-msgstr ""
+msgstr "Thompson と Sharp (t)"
 
-#, fuzzy
 msgid "netmeta R Code"
-msgstr "metaforのRコード"
+msgstr "netmetaのRコード"
 
 msgid "Complete cases of the variables used by the analysis"
-msgstr ""
+msgstr "分析で使う変数の完全なケース"
 
-#, fuzzy
 msgid "The contrasts could not be computed:"
-msgstr "推定値の検出力を計算できませんでした: %1$s"
+msgstr "対比を計算できませんでした:"
 
 msgid "The module reported: %1$s"
 msgstr "モジュールからの報告: %1$s"
@@ -1964,300 +1999,308 @@ msgstr "モジュールからの報告: %1$s"
 msgid ""
 "The standard network meta-analysis is not available for a disconnected "
 "network:"
-msgstr ""
+msgstr "連結していないネットワークでは、標準のネットワークメタ分析は利用できません:"
 
-#, fuzzy
 msgid "The network meta-analysis could not be fitted:"
-msgstr "モデルをあてはめられませんでした: %1$s"
+msgstr "ネットワークメタ分析をあてはめられませんでした:"
 
 msgid "Network meta-regression"
-msgstr ""
+msgstr "ネットワークメタ回帰"
 
 msgid ""
 "The levels of the predictor are renamed (see the factor() call): "
 "netmetareg() fails if a level has the name of a treatment."
 msgstr ""
+"予測変数の水準の名前を変えています(factor() の呼び出しを参照)。水準に処置の名"
+"前があると netmetareg() が失敗するためです。"
 
 msgid ""
 "Labels of the levels in metareg$results (columns cov_lvl and cov_ref; the "
 "first level is the reference level):"
 msgstr ""
+"metareg$results の水準のラベル(列 cov_lvl と cov_ref。最初の水準が参照水準で"
+"す):"
 
 msgid "Component model (additive component network meta-analysis)"
-msgstr ""
+msgstr "成分モデル(加法的な成分ネットワークメタ分析)"
 
 msgid "Not estimable (reported as NA by the module): %1$s."
-msgstr ""
+msgstr "推定できません(モジュールでは NA と報告): %1$s。"
 
 msgid "Treatment Ranking"
-msgstr ""
+msgstr "処置の順位づけ"
 
-#, fuzzy
 msgid "Simulating Rank Probabilities"
-msgstr "出版確率"
+msgstr "順位の確率をシミュレーションしています"
 
 msgid "Ranking of Treatments"
-msgstr ""
+msgstr "処置の順位"
 
 msgid "Treatment"
-msgstr ""
+msgstr "処置"
 
 msgid "P-score"
-msgstr ""
+msgstr "P スコア"
 
 msgid "SUCRA"
-msgstr ""
+msgstr "SUCRA"
 
 msgid "P(best)"
-msgstr ""
+msgstr "P(最良)"
 
-#, fuzzy
 msgid "Mean rank"
-msgstr "平均値"
+msgstr "平均順位"
 
-#, fuzzy
 msgid "Median rank"
-msgstr "中央値"
+msgstr "順位の中央値"
 
 msgid "Negative treatment effects are considered beneficial."
-msgstr ""
+msgstr "負の処置効果を有益とみなします。"
 
 msgid "Positive treatment effects are considered beneficial."
-msgstr ""
+msgstr "正の処置効果を有益とみなします。"
 
 msgid ""
 "The ranking metrics other than the P-score are based on %1$s simulations of "
 "the treatment effects."
 msgstr ""
+"P スコア以外の順位づけの指標は、処置効果の %1$s 回のシミュレーションに基づい"
+"ています。"
 
 msgid ""
 "The P-scores are based on the p-values of the normal distribution because "
 "the network has no degrees of freedom for heterogeneity (the t-distribution "
 "is not available)."
 msgstr ""
+"ネットワークに異質性の自由度がない(t分布を利用できない)ため、P スコアは正規分"
+"布の p 値に基づいています。"
 
 msgid "Rankogram"
-msgstr ""
+msgstr "ランコグラム"
 
-#, fuzzy
 msgid "Rank"
-msgstr "順位検定"
+msgstr "順位"
 
-#, fuzzy
 msgid "Cumulative probability"
-msgstr "出版確率"
+msgstr "累積確率"
 
-#, fuzzy
 msgid "Probability"
-msgstr "モデルの確率"
+msgstr "確率"
 
-#, fuzzy
 msgid ""
 "NAs in the treatment effects were introduced due to the %1$s transformation. "
 "Please verify that you are using the correct effect size transformation."
 msgstr ""
-"%1$s 変換のため、周辺平均の推定値に欠測値が生じました。正しい効果量の変換を"
-"使っているか確認してください。"
+"%1$s 変換のため、処置効果に欠測値が生じました。正しい効果量の変換を使っている"
+"か確認してください。"
 
-#, fuzzy
 msgid ""
 "The treatment effects are transformed using %1$s transformation. For "
 "nonlinear transformations, the transformed estimates are interpreted as "
 "medians on the transformed scale."
 msgstr ""
-"%1$s は %2$s 変換で変換されています。非線形の変換では、変換後の推定値は変換後"
-"のスケールにおける中央値として解釈されます。"
+"処置効果は %1$s 変換で変換されています。非線形の変換では、変換後の推定値は変"
+"換後のスケールにおける中央値として解釈されます。"
 
 msgid ""
 "Estimates above one indicate higher values for the treatment than for %1$s."
-msgstr ""
+msgstr "1を上回る推定値は、処置の値が %1$s よりも高いことを示します。"
 
-#, fuzzy
 msgid ""
 "Positive estimates indicate higher values for the treatment than for %1$s."
-msgstr "推定値と区間は %1$s に対応します。"
+msgstr "正の推定値は、処置の値が %1$s よりも高いことを示します。"
 
 msgid ""
 "Estimates above one indicate higher values for the first treatment of the "
 "comparison than for the second."
-msgstr ""
+msgstr "1を上回る推定値は、比較の1つ目の処置の値が2つ目よりも高いことを示します。"
 
 msgid ""
 "Positive estimates indicate higher values for the first treatment of the "
 "comparison than for the second."
-msgstr ""
+msgstr "正の推定値は、比較の1つ目の処置の値が2つ目よりも高いことを示します。"
 
-#, fuzzy
 msgid "Subgroup '%1$s'"
-msgstr "サブグループ %1$s"
+msgstr "サブグループ '%1$s'"
 
-#, fuzzy
 msgid "%1$s: the results could not be computed: %2$s"
-msgstr "推定値の検出力を計算できませんでした: %1$s"
+msgstr "%1$s: 結果を計算できませんでした: %2$s"
 
 msgid ""
 "The ranking is not available because some treatment comparisons are not "
 "estimable (the treatments are in different subnetworks and their components "
 "do not identify the contrasts)."
 msgstr ""
+"一部の処置の比較が推定できないため(処置が異なる部分ネットワークにあり、その成"
+"分から対比が識別されません)、順位づけは利用できません。"
 
 msgid "Network Meta-Analysis Summary"
-msgstr ""
+msgstr "ネットワークメタ分析の要約"
 
-#, fuzzy
 msgid "Input Summary"
-msgstr "要約"
+msgstr "入力の要約"
 
-#, fuzzy
 msgid "Studies (k)"
-msgstr "研究"
+msgstr "研究の数(k)"
 
-#, fuzzy
 msgid "Comparisons (m)"
-msgstr "比較"
+msgstr "比較の数(m)"
 
 msgid "Treatments (n)"
-msgstr ""
+msgstr "処置の数(n)"
 
 msgid "Designs (d)"
-msgstr ""
+msgstr "デザインの数(d)"
 
 msgid "Multi-arm studies"
-msgstr ""
+msgstr "多群の研究"
 
 msgid "Person-time"
-msgstr ""
+msgstr "人時"
 
 msgid "and %1$i more"
-msgstr ""
+msgstr "ほか %1$i 件"
 
 msgid ""
 "Penalized logistic regression models random effects by a dispersion factor. "
 "The between-study variance, the Q statistics, I², and the prediction "
 "intervals are not available."
 msgstr ""
+"罰則付きロジスティック回帰は、変量効果を過分散の係数でモデル化します。研究間"
+"分散、Q 統計量、I²、予測区間は利用できません。"
 
-#, fuzzy
 msgid "Network Meta-Analytic Tests"
-msgstr "メタ分析の検定"
+msgstr "ネットワークメタ分析の検定"
 
 msgid "Select a reference treatment to see results that depend on this choice."
-msgstr ""
+msgstr "この選択に依存する結果を見るには、基準の処置を選んでください。"
 
-#, fuzzy
 msgid ""
 "Heterogeneity and inconsistency tests are not available for the selected "
 "pooling method."
-msgstr "このGLMMのモデルの種類では、異質性の信頼区間は利用できません。"
+msgstr "選んだ統合の方法では、異質性と非一貫性の検定は利用できません。"
 
 msgid ""
 "No heterogeneity or inconsistency tests are available because the network "
 "has no degrees of freedom."
-msgstr ""
+msgstr "ネットワークに自由度がないため、異質性と非一貫性の検定は利用できません。"
 
 msgid "Additive model"
-msgstr ""
+msgstr "加法モデル"
 
-#, fuzzy
 msgid "Standard model"
-msgstr "標準誤差"
+msgstr "標準モデル"
 
 msgid "Total"
-msgstr ""
+msgstr "合計"
 
 msgid "Within designs"
-msgstr ""
+msgstr "デザイン内"
 
 msgid "Between designs"
-msgstr ""
+msgstr "デザイン間"
 
 msgid "Between designs (design-by-treatment interaction)"
-msgstr ""
+msgstr "デザイン間(デザインと処置の交互作用)"
 
 msgid "The between-study variance 𝜏² was fixed to %1$s."
-msgstr ""
+msgstr "研究間分散 𝜏² を %1$s に固定しました。"
 
 msgid "Network Treatment Effects"
-msgstr ""
+msgstr "ネットワークの処置効果"
 
-#, fuzzy
 msgid "Treatment Effects vs. %1$s"
-msgstr "集約された効果量と %1$s"
+msgstr "%1$s に対する処置効果"
 
-#, fuzzy
 msgid "Treatment Effects"
-msgstr "効果量の検定"
+msgstr "処置効果"
 
 msgid ""
 "%1$s: the t-distribution is not available because the network has no degrees "
 "of freedom for heterogeneity; z-tests are reported (the statistic is z, df "
 "is empty)."
 msgstr ""
+"%1$s: ネットワークに異質性の自由度がないため、t分布は利用できません。z検定を"
+"報告しています(統計量は z で、df は空欄です)。"
 
 msgid ""
 "The t-distribution is not available because the network has no degrees of "
 "freedom for heterogeneity; z-tests are reported."
 msgstr ""
+"ネットワークに異質性の自由度がないため、t分布は利用できません。z検定を報告し"
+"ています。"
 
 msgid ""
 "Prediction intervals are based on very few degrees of freedom and may be "
 "very wide."
-msgstr ""
+msgstr "予測区間はごく少ない自由度に基づいているため、非常に広くなることがあります。"
 
 msgid ""
 "Prediction intervals are not available because the network has fewer than "
 "two degrees of freedom for heterogeneity (the degrees of freedom of the "
 "overall Q statistic)."
 msgstr ""
+"ネットワークの異質性の自由度(全体の Q 統計量の自由度)が2未満のため、予測区間"
+"は利用できません。"
 
 msgid ""
 "Reference treatment '%1$s' is not part of the analysed network (%2$s); "
 "'%3$s' is used as reference."
 msgstr ""
+"基準の処置 '%1$s' は分析したネットワーク(%2$s)に含まれていないため、'%3$s' を"
+"基準にしています。"
 
 msgid ""
 "Reference treatment '%1$s' is not part of the analysed network; '%2$s' is "
 "used as reference."
 msgstr ""
+"基準の処置 '%1$s' は分析したネットワークに含まれていないため、'%2$s' を基準に"
+"しています。"
 
 msgid ""
 "The effect of a comparison is not estimable (NA) if the treatments are in "
 "different subnetworks and their components do not identify the contrast."
 msgstr ""
+"処置が異なる部分ネットワークにあり、その成分から対比が識別されない場合、その"
+"比較の効果は推定できません(NA)。"
 
 msgid "League Table"
-msgstr ""
+msgstr "リーグ表"
 
-#, fuzzy
 msgid "The treatments could not be ordered by the ranking: %1$s"
-msgstr "モデルをあてはめられませんでした: %1$s"
+msgstr "処置を順位づけに従って並べられませんでした: %1$s"
 
 msgid ""
 "Lower triangle: network estimates of the column treatment versus the row "
 "treatment. Upper triangle: direct estimates of the row treatment versus the "
 "column treatment."
 msgstr ""
+"下三角: 列の処置 対 行の処置のネットワーク推定値。上三角: 行の処置 対 列の処"
+"置の直接推定値。"
 
 msgid ""
 "Lower triangle: network estimates of the column treatment versus the row "
 "treatment. Upper triangle: network estimates of the row treatment versus the "
 "column treatment."
 msgstr ""
+"下三角: 列の処置 対 行の処置のネットワーク推定値。上三角: 行の処置 対 列の処"
+"置のネットワーク推定値。"
 
 msgid ""
 "The confidence intervals of the direct estimates (upper triangle) are based "
 "on the normal distribution; the confidence intervals of the network "
 "estimates (lower triangle) are based on the t-distribution."
 msgstr ""
+"直接推定値(上三角)の信頼区間は正規分布に、ネットワーク推定値(下三角)の信頼区"
+"間はt分布に基づいています。"
 
 msgid ""
 "The component model with indicators requires the component indicator "
 "variables."
-msgstr ""
+msgstr "指示変数による成分モデルには、成分の指示変数が必要です。"
 
-#, fuzzy
 msgid "The fixed value for tau2 must be a finite, non-negative number."
-msgstr "tau2の固定値は正の数である必要があります。"
+msgstr "tau2の固定値は有限の非負の数である必要があります。"
 
 msgid ""
 "The within-cluster correlation is set to 0. This corresponds to no "
@@ -3576,6 +3619,8 @@ msgid_plural ""
 "The component indicators %1$s are 0 for all treatments of the scope and are "
 "not used as components."
 msgstr[0] ""
+"成分の指示変数 %1$s は、対象範囲のすべての処置で0のため、成分として使いません"
+"。"
 
 msgid ""
 "The component indicator %1$s is 0 for all treatments of the network and is "
@@ -3584,6 +3629,8 @@ msgid_plural ""
 "The component indicators %1$s are 0 for all treatments of the network and "
 "are not used as components."
 msgstr[0] ""
+"成分の指示変数 %1$s は、ネットワークのすべての処置で0のため、成分として使いま"
+"せん。"
 
 msgid ""
 "The multi-arm study %1$s has comparisons without an effect size (e.g., "
@@ -3598,10 +3645,15 @@ msgid_plural ""
 "cases/events' in the 'Advanced' section to 'No' to keep these comparisons "
 "(with the continuity correction), or remove the studies."
 msgstr[0] ""
+"多群の研究 %1$s には効果量のない比較があります(2つの群の参加者全員にイベント"
+"がある、または誰にもイベントがない場合など)が、多群の研究にはすべての比較が必"
+"要です。これらの比較を(連続性の補正を加えて)残すには、「詳細」のセクションの"
+"「ケース・イベントがない研究を除く」を「いいえ」にするか、その研究を除いてく"
+"ださい。"
 
 msgid "%1$i more study has a wrong number of comparisons."
 msgid_plural "%1$i more studies have a wrong number of comparisons."
-msgstr[0] ""
+msgstr[0] "ほかに %1$i 件の研究で比較の数が正しくありません。"
 
 msgid ""
 "%1$i study with a single arm was excluded (a study needs at least two arms): "
@@ -3610,6 +3662,8 @@ msgid_plural ""
 "%1$i studies with a single arm were excluded (a study needs at least two "
 "arms): %2$s."
 msgstr[0] ""
+"群が1つしかない %1$i 件の研究を除きました(研究には少なくとも2つの群が必要で"
+"す): %2$s。"
 
 msgid ""
 "%1$i study was excluded because none of its effect sizes could be computed "
@@ -3620,6 +3674,8 @@ msgid_plural ""
 "computed (e.g., events in all or in none of the participants of the compared "
 "arms): %2$s."
 msgstr[0] ""
+"効果量を1つも計算できなかったため、%1$i 件の研究を除きました(比較した群の参加"
+"者全員にイベントがある、または誰にもイベントがない場合など): %2$s。"
 
 msgid ""
 "%1$i study had arms omitted due to missing values and is analysed with its "
@@ -3627,7 +3683,7 @@ msgid ""
 msgid_plural ""
 "%1$i studies had arms omitted due to missing values and are analysed with "
 "their remaining arms: %2$s."
-msgstr[0] ""
+msgstr[0] "%1$i 件の研究で欠測値のため一部の群を除き、残りの群で分析しています: %2$s。"
 
 msgid ""
 "%1$i multi-arm study had comparisons omitted due to missing values and is "
@@ -3636,6 +3692,8 @@ msgid_plural ""
 "%1$i multi-arm studies had comparisons omitted due to missing values and are "
 "analysed with their remaining comparisons: %2$s."
 msgstr[0] ""
+"%1$i 件の多群の研究で欠測値のため一部の比較を除き、残りの比較で分析していま"
+"す: %2$s。"
 
 msgid "%i observation was removed due to missing values."
 msgid_plural "%i observations were removed due to missing values."
