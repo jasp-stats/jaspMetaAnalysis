@@ -6,7 +6,7 @@ context("Library: Effectiveness of the BCG Vaccine Against Tuberculosis")
 test_that("EffectSizeComputation (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Effectiveness of the BCG Vaccine Against Tuberculosis.jasp")
+  jaspFile <- exampleJaspFile("Effectiveness of the BCG Vaccine Against Tuberculosis.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -22,7 +22,7 @@ test_that("EffectSizeComputation (analysis 1) results match", {
 test_that("FunnelPlot (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Effectiveness of the BCG Vaccine Against Tuberculosis.jasp")
+  jaspFile <- exampleJaspFile("Effectiveness of the BCG Vaccine Against Tuberculosis.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -43,7 +43,7 @@ test_that("FunnelPlot (analysis 2) results match", {
 test_that("ClassicalMetaAnalysis (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Effectiveness of the BCG Vaccine Against Tuberculosis.jasp")
+  jaspFile <- exampleJaspFile("Effectiveness of the BCG Vaccine Against Tuberculosis.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

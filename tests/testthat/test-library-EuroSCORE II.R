@@ -6,7 +6,7 @@ context("Library: EuroSCORE II")
 test_that("ClassicalPredictionPerformance results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "EuroSCORE II.jasp")
+  jaspFile <- exampleJaspFile("EuroSCORE II.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

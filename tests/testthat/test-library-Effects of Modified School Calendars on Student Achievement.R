@@ -6,7 +6,7 @@ context("Library: Effects of Modified School Calendars on Student Achievement")
 test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Effects of Modified School Calendars on Student Achievement.jasp")
+  jaspFile <- exampleJaspFile("Effects of Modified School Calendars on Student Achievement.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -56,7 +56,7 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 1) results matc
 test_that("EffectSizeAggregation (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Effects of Modified School Calendars on Student Achievement.jasp")
+  jaspFile <- exampleJaspFile("Effects of Modified School Calendars on Student Achievement.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -72,7 +72,7 @@ test_that("EffectSizeAggregation (analysis 2) results match", {
 test_that("ClassicalMetaAnalysis (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Effects of Modified School Calendars on Student Achievement.jasp")
+  jaspFile <- exampleJaspFile("Effects of Modified School Calendars on Student Achievement.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

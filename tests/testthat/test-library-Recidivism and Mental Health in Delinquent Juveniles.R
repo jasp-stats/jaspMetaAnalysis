@@ -6,7 +6,7 @@ context("Library: Recidivism and Mental Health in Delinquent Juveniles")
 test_that("ClassicalMetaAnalysisMultilevelMultivariate results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Recidivism and Mental Health in Delinquent Juveniles.jasp")
+  jaspFile <- exampleJaspFile("Recidivism and Mental Health in Delinquent Juveniles.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
