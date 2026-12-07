@@ -1,12 +1,12 @@
 context("Library: EuroSCORE II")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in inst/examples/.
 
 test_that("ClassicalPredictionPerformance results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "EuroSCORE II.jasp")
+  jaspFile <- exampleJaspFile("EuroSCORE II.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
