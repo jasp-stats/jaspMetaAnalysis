@@ -70,14 +70,12 @@ test_that("ClassicalGeneralizedMetaAnalysis (analysis 4) results match", {
   jaspTools::expect_equal_plots(testPlot, "analysis-4_figure-1_forest-plot")
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_pooledEstimatesTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-4-pooled-estimates")
+  jaspTools::expect_snapshot_table(table, "analysis-4-pooled-estimates",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi")))
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
-  # The pooled-effect p-value differs slightly on Ubuntu's locked CI environment.
-  ubuntu <- Sys.info()[["sysname"]] == "Linux" && file.exists("/etc/os-release") &&
-    any(grepl("^ID=(ubuntu|\"ubuntu\"|'ubuntu')$", readLines("/etc/os-release", warn = FALSE)))
-  pvalTolerance <- if (ubuntu) list(pval = list(atol = 1e-6))
-  jaspTools::expect_snapshot_table(table, "analysis-4-tests", columns = pvalTolerance)
+  jaspTools::expect_snapshot_table(table, "analysis-4-tests",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
 })
 

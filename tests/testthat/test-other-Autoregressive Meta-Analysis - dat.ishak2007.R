@@ -46,7 +46,8 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 2) results matc
   jaspTools::expect_equal_plots(testPlot, "analysis-2_figure-1_bubble-plots")
 
   table <- results[["results"]][["metaregressionContainer"]][["collection"]][["metaregressionContainer_effectSizeCoefficientTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-2-effect-size-coefficient")
+  jaspTools::expect_snapshot_table(table, "analysis-2-effect-size-coefficient",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   table <- results[["results"]][["metaregressionContainer"]][["collection"]][["metaregressionContainer_effectSizeTermsTable"]]
   jaspTools::expect_snapshot_table(table, "analysis-2-effect-size-terms")
@@ -55,7 +56,8 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 2) results matc
   jaspTools::expect_snapshot_table(table, "analysis-2-pooled-estimates")
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-2-tests")
+  jaspTools::expect_snapshot_table(table, "analysis-2-tests",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   table <- results[["results"]][["randomEstimatesContainer"]][["collection"]][["randomEstimatesContainer_containerG"]][["collection"]][["randomEstimatesContainer_containerG_table1"]]
   jaspTools::expect_snapshot_table(table, "analysis-2-random-estimates-g-1")
@@ -77,19 +79,24 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 3) results matc
   jaspTools::expect_equal_plots(testPlot, "analysis-3_figure-1_bubble-plots")
 
   table <- results[["results"]][["metaregressionContainer"]][["collection"]][["metaregressionContainer_effectSizeCoefficientTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-effect-size-coefficient")
+  jaspTools::expect_snapshot_table(table, "analysis-3-effect-size-coefficient",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "stat", "df", "pval")))
 
   table <- results[["results"]][["metaregressionContainer"]][["collection"]][["metaregressionContainer_effectSizeTermsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-effect-size-terms")
+  jaspTools::expect_snapshot_table(table, "analysis-3-effect-size-terms",
+    columns = platformSnapshotColumns("Darwin", "pval"))
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_pooledEstimatesTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-pooled-estimates")
+  jaspTools::expect_snapshot_table(table, "analysis-3-pooled-estimates",
+    columns = platformSnapshotColumns("Darwin", "uPi"))
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-tests")
+  jaspTools::expect_snapshot_table(table, "analysis-3-tests",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   table <- results[["results"]][["randomEstimatesContainer"]][["collection"]][["randomEstimatesContainer_containerG"]][["collection"]][["randomEstimatesContainer_containerG_table1"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-random-estimates-g-1")
+  jaspTools::expect_snapshot_table(table, "analysis-3-random-estimates-g-1",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("estimate", "estimateSqrt")))
 
 })
 

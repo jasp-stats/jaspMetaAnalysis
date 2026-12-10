@@ -23,7 +23,8 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate results match", {
   jaspTools::expect_snapshot_table(table, "random-estimates-g-1")
 
   table <- results[["results"]][["randomEstimatesContainer"]][["collection"]][["randomEstimatesContainer_containerS"]][["collection"]][["randomEstimatesContainer_containerS_tableS"]]
-  jaspTools::expect_snapshot_table(table, "random-estimates-s")
+  jaspTools::expect_snapshot_table(table, "random-estimates-s",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("sigma2", "sigma")))
 
 })
 

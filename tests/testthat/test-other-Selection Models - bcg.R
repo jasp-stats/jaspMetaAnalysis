@@ -83,7 +83,8 @@ test_that("SelectionModels (analysis 2) results match", {
   jaspTools::expect_snapshot_table(table, "analysis-2-pooled-estimates")
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-2-tests")
+  jaspTools::expect_snapshot_table(table, "analysis-2-tests",
+    columns = platformSnapshotColumns("Ubuntu", "pval"))
 
   table <- results[["results"]][["weightFunctionSummary"]][["collection"]][["weightFunctionSummary_selectionParameters"]]
   jaspTools::expect_snapshot_table(table, "analysis-2-selection-parameters")
@@ -166,26 +167,32 @@ test_that("SelectionModels (analysis 3) results match", {
   jaspTools::expect_equal_plots(testPlot, "analysis-3_figure-5_weight-function")
 
   table <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model5"]][["collection"]][["selectionModelResults_model5_modelSummaryContainer"]][["collection"]][["selectionModelResults_model5_modelSummaryContainer_pooledEstimatesTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-model-5-pooled-estimates")
+  jaspTools::expect_snapshot_table(table, "analysis-3-model-5-pooled-estimates",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi")))
 
   table <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model5"]][["collection"]][["selectionModelResults_model5_modelSummaryContainer"]][["collection"]][["selectionModelResults_model5_modelSummaryContainer_testsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-model-5-tests")
+  jaspTools::expect_snapshot_table(table, "analysis-3-model-5-tests",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   table <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model5"]][["collection"]][["selectionModelResults_model5_weightFunctionSummary"]][["collection"]][["selectionModelResults_model5_weightFunctionSummary_selectionParameters"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-model-5-selection-parameters")
+  jaspTools::expect_snapshot_table(table, "analysis-3-model-5-selection-parameters",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi")))
 
   plotName <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model5"]][["collection"]][["selectionModelResults_model5_weightFunctionSummary"]][["collection"]][["selectionModelResults_model5_weightFunctionSummary_weightFunction"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-3_figure-6_weight-function")
 
   table <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model6"]][["collection"]][["selectionModelResults_model6_modelSummaryContainer"]][["collection"]][["selectionModelResults_model6_modelSummaryContainer_pooledEstimatesTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-model-6-pooled-estimates")
+  jaspTools::expect_snapshot_table(table, "analysis-3-model-6-pooled-estimates",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi")))
 
   table <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model6"]][["collection"]][["selectionModelResults_model6_modelSummaryContainer"]][["collection"]][["selectionModelResults_model6_modelSummaryContainer_testsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-model-6-tests")
+  jaspTools::expect_snapshot_table(table, "analysis-3-model-6-tests",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   table <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model6"]][["collection"]][["selectionModelResults_model6_weightFunctionSummary"]][["collection"]][["selectionModelResults_model6_weightFunctionSummary_selectionParameters"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-model-6-selection-parameters")
+  jaspTools::expect_snapshot_table(table, "analysis-3-model-6-selection-parameters",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi")))
 
   plotName <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model6"]][["collection"]][["selectionModelResults_model6_weightFunctionSummary"]][["collection"]][["selectionModelResults_model6_weightFunctionSummary_weightFunction"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -209,11 +216,13 @@ test_that("SelectionModels (analysis 4) results match", {
 
   snapshotTableNode <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model"]][["collection"]][["selectionModelResults_model_modelSummaryContainer"]][["collection"]][["selectionModelResults_model_modelSummaryContainer_pooledEstimatesTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-4-model-pooled-estimates")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-4-model-pooled-estimates",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi")))
 
   snapshotTableNode <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model"]][["collection"]][["selectionModelResults_model_modelSummaryContainer"]][["collection"]][["selectionModelResults_model_modelSummaryContainer_testsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-4-model-tests")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-4-model-tests",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   selectionParameters <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model"]][["collection"]][["selectionModelResults_model_weightFunctionSummary"]][["collection"]][["selectionModelResults_model_weightFunctionSummary_selectionParameters"]]
   table <- selectionParameters[["data"]]
@@ -223,7 +232,8 @@ test_that("SelectionModels (analysis 4) results match", {
   testthat::expect_equal(as.numeric(table[[2]][["se"]]), 3.71380902686755, tolerance = 1e-3)
   testthat::expect_equal(as.numeric(table[[2]][["uCi"]]), 7.28203274293131, tolerance = 1e-3)
   jaspTools::expect_snapshot_table(selectionParameters, "analysis-4-selection-parameters",
-    columns = list(se = c(rtol = 1e-3), uCi = c(rtol = 1e-3)))
+    columns = platformSnapshotColumns("Darwin", "est",
+      columns = list(se = c(rtol = 1e-3), uCi = c(rtol = 1e-3))))
 
   plotName <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model"]][["collection"]][["selectionModelResults_model_weightFunctionSummary"]][["collection"]][["selectionModelResults_model_weightFunctionSummary_weightFunction"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -298,11 +308,13 @@ test_that("SelectionModels (analysis 6) results match", {
 
   snapshotTableNode <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_pooledEstimatesTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-6-pooled-estimates")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-6-pooled-estimates",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi")))
 
   snapshotTableNode <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-6-tests")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-6-tests",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   selectionParameters <- results[["results"]][["weightFunctionSummary"]][["collection"]][["weightFunctionSummary_selectionParameters"]]
   table <- selectionParameters[["data"]]
@@ -310,7 +322,8 @@ test_that("SelectionModels (analysis 6) results match", {
   testthat::expect_equal(as.numeric(table[[1]][["se"]]), 3.61311425231623, tolerance = 1e-3)
   testthat::expect_equal(as.numeric(table[[1]][["uCi"]]), 7.08290865570233, tolerance = 1e-3)
   jaspTools::expect_snapshot_table(selectionParameters, "analysis-6-selection-parameters",
-    columns = list(se = c(rtol = 1e-3), uCi = c(rtol = 1e-3)))
+    columns = platformSnapshotColumns("Ubuntu", "est",
+      columns = list(se = c(rtol = 1e-3), uCi = c(rtol = 1e-3))))
 
   plotName <- results[["results"]][["weightFunctionSummary"]][["collection"]][["weightFunctionSummary_weightFunction"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]

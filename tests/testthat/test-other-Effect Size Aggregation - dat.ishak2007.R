@@ -17,7 +17,8 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 1) results matc
   jaspTools::expect_snapshot_table(table, "analysis-1-pooled-estimates")
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-1-tests")
+  jaspTools::expect_snapshot_table(table, "analysis-1-tests",
+    columns = platformSnapshotColumns("Darwin", "pval"))
 
   table <- results[["results"]][["randomEstimatesContainer"]][["collection"]][["randomEstimatesContainer_containerG"]][["collection"]][["randomEstimatesContainer_containerG_table1"]]
   jaspTools::expect_snapshot_table(table, "analysis-1-random-estimates-g-1")

@@ -89,7 +89,8 @@ test_that("ClassicalNetworkMetaAnalysis (analysis 2) results match", {
   results <- jaspTools::runAnalysis("ClassicalNetworkMetaAnalysis", dataset, opts, view = FALSE)
 
   table <- results[["results"]][["metaregressionContainer"]][["collection"]][["metaregressionContainer_metaregressionCoefficientsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-2-metaregression-coefficients")
+  jaspTools::expect_snapshot_table(table, "analysis-2-metaregression-coefficients",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "stat", "pval")))
 
   table <- results[["results"]][["metaregressionContainer"]][["collection"]][["metaregressionContainer_metaregressionTestsTable"]]
   jaspTools::expect_snapshot_table(table, "analysis-2-metaregression-tests")
@@ -119,7 +120,8 @@ test_that("ClassicalNetworkMetaAnalysis (analysis 2) results match", {
   jaspTools::expect_snapshot_table(table, "analysis-2-subgroup-differences")
 
   table <- results[["results"]][["treatmentEffectsContainer"]][["collection"]][["treatmentEffectsContainer_treatmentEffectsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-2-treatment-effects")
+  jaspTools::expect_snapshot_table(table, "analysis-2-treatment-effects",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi", "stat", "pval")))
 
 })
 

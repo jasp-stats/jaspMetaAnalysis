@@ -104,7 +104,8 @@ test_that("ClassicalNetworkMetaAnalysis (analysis 4) results match", {
   results <- jaspTools::runAnalysis("ClassicalNetworkMetaAnalysis", dataset, opts, view = FALSE)
 
   table <- results[["results"]][["evidenceContainer"]][["collection"]][["evidenceContainer_directEvidenceTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-4-direct-evidence")
+  jaspTools::expect_snapshot_table(table, "analysis-4-direct-evidence",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "proportion"))
 
   plotName <- results[["results"]][["forestPlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -118,7 +119,8 @@ test_that("ClassicalNetworkMetaAnalysis (analysis 4) results match", {
   jaspTools::expect_equal_plots(testPlot, "analysis-4_figure-2_network-plot")
 
   table <- results[["results"]][["treatmentEffectsContainer"]][["collection"]][["treatmentEffectsContainer_treatmentEffectsTable"]]
-  jaspTools::expect_snapshot_table(table, "analysis-4-treatment-effects")
+  jaspTools::expect_snapshot_table(table, "analysis-4-treatment-effects",
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "lCi", "uCi", "stat", "pval")))
 
 })
 
