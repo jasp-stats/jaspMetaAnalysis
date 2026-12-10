@@ -29,7 +29,7 @@ Form
 	"The results include estimates of effect sizes, heterogeneity, moderation, and various plots to visualize the results.\n\n" + 
 	"See [this tutorial](https://doi.org/10.48550/arXiv.2509.09845) for a detailed introduction to the module.")
 	infoBottom: "## " + qsTr("References") + "\n" +
-	"- Bartoš F, Wagenmakers EJ, & Viechtbauer W (2025). “Meta-analysis with JASP, Part I: Classical approaches.” _ArXiv Preprint_. https://doi.org/10.48550/arXiv.2509.09845\n" + 
+	"- Bartoš F, Wagenmakers EJ, & Viechtbauer W (2025). “Meta-analysis with JASP, Part I: Classical approaches.” _Research Synthesis Methods_. https://doi.org/10.1017/rsm.2026.10127\n" + 
 	"- Viechtbauer W (2010). “Conducting meta-analyses in R with the metafor package.” _Journal of Statistical Software, 36_(3), 1–48. https://doi.org/10.18637/jss.v036.i03\n" +
 	"- Viechtbauer W, López-López JA, Sánchez-Meca J, Marín-Martínez F (2015). “A comparison of procedures to test for moderators in mixed-effects meta-regression models.” _Psychological Methods, 20_(3), 360–374. https://doi.org/10.1037/met0000023\n" +
 	"- Viechtbauer W, López-López JA (2022). “Location-scale models for meta-analysis.” _Research Synthesis Methods, 13_(6), 697–715. https://doi.org/10.1002/jrsm.1562\n" +

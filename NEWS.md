@@ -18,6 +18,12 @@
 ## Fixed
 * Preserved numeric estimates and intervals in the classical meta-analysis pooled estimates table.
 
+# jaspMetaAnalysis 0.99.1
+## Fixes
+* Test heterogeneity contrasts one row at a time to work around metafor #110.
+* Pooled-effect prediction intervals of location-scale models without effect size moderators use τ², the confidence level, and the t/Knapp-Hartung critical value.
+* Update readme and references
+
 # jaspMetaAnalysis 0.99.0
 ## Added
 * Added Classical Network Meta-Analysis (netmeta): contrast- and arm-based input, network plot, league table, treatment ranking, inconsistency assessment, comparison-adjusted funnel plot, network meta-regression, subgroup analysis, rare-event methods, and component network meta-analysis.

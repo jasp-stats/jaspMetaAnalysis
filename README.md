@@ -19,11 +19,10 @@
 
 The main functions of the Meta-Analysis module are comprehensively documented in two key manuscripts that serve as the primary references for understanding its functionality and statistical methodology:
 
-**Part I: Classical Approaches** - This article provides detailed coverage of the classical meta-analytic methods implemented in the module, including effect size computation, random-effects models, meta-regression, multilevel and multivariate models.
-[![arXiv](https://img.shields.io/badge/arXiv-2509.09845-b31b1b.svg)](https://doi.org/10.48550/arXiv.2509.09845)
+[![Article](https://icons.getbootstrap.com/assets/icons/file-earmark-text.svg)](https://doi.org/10.1017/rsm.2026.10127) **Part I: Classical Approaches** - This article provides detailed coverage of the classical meta-analytic methods implemented in the module, including effect size computation, random-effects models, meta-regression, multilevel and multivariate models.
 
-**Part II: Bayesian Approaches** - This article focuses on the advanced Bayesian meta-analytic functionality, covering Bayesian parameter estimation, hypothesis testing through Bayes factors, Bayesian model averaging, and robust Bayesian meta-analysis.
-[![arXiv](https://img.shields.io/badge/arXiv-2509.09850-b31b1b.svg)](https://doi.org/10.48550/arXiv.2509.09850)
+
+[![arXiv](https://img.shields.io/badge/arXiv-2509.09850-b31b1b.svg)](https://doi.org/10.48550/arXiv.2509.09850) **Part II: Bayesian Approaches** - This article focuses on the advanced Bayesian meta-analytic functionality, covering Bayesian parameter estimation, hypothesis testing through Bayes factors, Bayesian model averaging, and robust Bayesian meta-analysis.
 
 
 ## R Packages
@@ -63,6 +62,7 @@ The organization of the analyses within the Meta-Analysis module in JASP is as f
        - Selection Models
        - Meta-Analytic SEM
        - SEM-Based Meta-Analysis
+       - Network Meta-Analysis (beta)
     -- Bayesian
        - Meta-Analysis
        - Meta-Analysis (Deprecated)
@@ -85,3 +85,10 @@ The organization of the analyses within the Meta-Analysis module in JASP is as f
 **Visualization**: Publication ready forest plots, funnel plots, bubble plots for meta-regression, and comprehensive diagnostic plots including Baujat plots and profile likelihood plots.
 
 **Publication Bias**: Multiple approaches including trim-and-fill, PET-PEESE, selection models, and robust Bayesian meta-analysis.
+
+### References
+
+Bartoš, F., Wagenmakers, E. J., & Viechtbauer, W. (2025). Meta-analysis with JASP, Part I: Classical approaches. _Research Synthesis Methods_, 1-14. https://doi.org/10.1017/rsm.2026.10127
+
+Bartoš, F., & Wagenmakers, E. J. (2025). Meta-analysis with JASP, Part II: Bayesian approaches. _arXiv Preprint_. https://doi.org/10.48550/arXiv.2509.09850
+

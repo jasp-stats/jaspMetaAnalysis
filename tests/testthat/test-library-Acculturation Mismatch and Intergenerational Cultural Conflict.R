@@ -1,12 +1,12 @@
 context("Library: Acculturation Mismatch and Intergenerational Cultural Conflict")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in inst/examples/.
 
 test_that("EffectSizeComputation (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Acculturation Mismatch and Intergenerational Cultural Conflict.jasp")
+  jaspFile <- exampleJaspFile("Acculturation Mismatch and Intergenerational Cultural Conflict.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -21,7 +21,7 @@ test_that("EffectSizeComputation (analysis 1) results match", {
 test_that("PetPeese (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Acculturation Mismatch and Intergenerational Cultural Conflict.jasp")
+  jaspFile <- exampleJaspFile("Acculturation Mismatch and Intergenerational Cultural Conflict.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -42,7 +42,7 @@ test_that("PetPeese (analysis 2) results match", {
 test_that("SelectionModels (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Acculturation Mismatch and Intergenerational Cultural Conflict.jasp")
+  jaspFile <- exampleJaspFile("Acculturation Mismatch and Intergenerational Cultural Conflict.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -63,7 +63,7 @@ test_that("SelectionModels (analysis 3) results match", {
 test_that("RobustBayesianMetaAnalysis (analysis 4) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Acculturation Mismatch and Intergenerational Cultural Conflict.jasp")
+  jaspFile <- exampleJaspFile("Acculturation Mismatch and Intergenerational Cultural Conflict.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[4]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
