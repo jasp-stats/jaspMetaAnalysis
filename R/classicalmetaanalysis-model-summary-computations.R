@@ -94,7 +94,7 @@
   if (.mammHasMultipleHeterogeneities(options, canAddOutput = TRUE) && options[["predictionIntervals"]])
     predictedEffect <- cbind(predictedEffect, tauLevels)
 
-  return(apply(predictedEffect, 1, as.list))
+  return(predictedEffect)
 }
 
 .maComputeFixedEffect              <- function(fit, options) {
@@ -649,12 +649,6 @@
       par     = gettext("Pooled effect"),
       subgroup = attr(fit, "subgroup")
     ))
-  }
-
-  if (options[["predictionIntervals"]] && .mammHasMultipleHeterogeneities(options, canAddOutput = TRUE)) {
-    row <- do.call(rbind.data.frame, row)
-  } else {
-    row <- do.call(cbind.data.frame, row)
   }
 
   row$subgroup <- attr(fit, "subgroup")
