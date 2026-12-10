@@ -4286,17 +4286,16 @@
         "ggplot2",
         "jaspBase"
       ],
-      "Remotes": "jasp-stats/jaspBase",
-      "Additional_repositories": "https://jasp-stats.r-universe.dev",
+      "Remotes": "jasp-stats/jaspBase, jasp-stats/jaspSyntax@development",
       "Roxygen": "list(markdown = TRUE)",
-      "Config/roxygen2/version": "8.0.0",
+      "Config/roxygen2/version": "8.1.0",
       "Author": "Tim de Jong [aut], Don van den Bergh [ctb, cre], František Bartoš [ctb]",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspTools",
-      "RemoteRef": "7cbb5c86415a375dd85afdf93d527fc040f697ef",
-      "RemoteSha": "7cbb5c86415a375dd85afdf93d527fc040f697ef"
+      "RemoteRef": "54ad87495e11c5de824c4f911401ab53df2f9ef2",
+      "RemoteSha": "54ad87495e11c5de824c4f911401ab53df2f9ef2"
     },
     "jpeg": {
       "Package": "jpeg",
