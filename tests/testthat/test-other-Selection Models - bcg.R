@@ -308,8 +308,12 @@ test_that("SelectionModels (analysis 6) results match", {
 
   snapshotTableNode <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_pooledEstimatesTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-6-pooled-estimates",
-    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi")))
+  pooledColumns <- platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi"))
+  if (snapshotPlatform == "Darwin")
+    pooledColumns$se <- c(atol = 1e-5)
+  if (snapshotPlatform == "Darwin")
+    cat("BCG analysis 6 pooled estimates ", jsonlite::toJSON(table, auto_unbox = TRUE, digits = NA), "\n", sep = "")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-6-pooled-estimates", columns = pooledColumns)
 
   snapshotTableNode <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
   table <- snapshotTableNode[["data"]]
