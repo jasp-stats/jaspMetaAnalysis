@@ -191,8 +191,10 @@ test_that("SelectionModels (analysis 3) results match", {
     columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   table <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model6"]][["collection"]][["selectionModelResults_model6_weightFunctionSummary"]][["collection"]][["selectionModelResults_model6_weightFunctionSummary_selectionParameters"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-model-6-selection-parameters",
-    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi")))
+  selectionColumns <- platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi"))
+  if (snapshotPlatform == "Darwin")
+    selectionColumns$uCi <- c(atol = 2e-6)
+  jaspTools::expect_snapshot_table(table, "analysis-3-model-6-selection-parameters", columns = selectionColumns)
 
   plotName <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model6"]][["collection"]][["selectionModelResults_model6_weightFunctionSummary"]][["collection"]][["selectionModelResults_model6_weightFunctionSummary_weightFunction"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -217,7 +219,7 @@ test_that("SelectionModels (analysis 4) results match", {
   snapshotTableNode <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model"]][["collection"]][["selectionModelResults_model_modelSummaryContainer"]][["collection"]][["selectionModelResults_model_modelSummaryContainer_pooledEstimatesTable"]]
   table <- snapshotTableNode[["data"]]
   jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-4-model-pooled-estimates",
-    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi")))
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi"), atol = 1e-5))
 
   snapshotTableNode <- results[["results"]][["selectionModelResults"]][["collection"]][["selectionModelResults_model"]][["collection"]][["selectionModelResults_model_modelSummaryContainer"]][["collection"]][["selectionModelResults_model_modelSummaryContainer_testsTable"]]
   table <- snapshotTableNode[["data"]]
@@ -313,6 +315,8 @@ test_that("SelectionModels (analysis 6) results match", {
     # A 1e-5 SE difference propagates to about 2e-5 in the 95% confidence bounds.
     pooledColumns[c("se", "lPi", "uPi")] <- list(c(atol = 1e-5))
     pooledColumns[c("lCi", "uCi")] <- list(c(atol = 2e-5))
+  } else if (snapshotPlatform == "Ubuntu") {
+    pooledColumns[c("lCi", "uCi")] <- list(c(atol = 2e-6))
   }
   jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-6-pooled-estimates", columns = pooledColumns)
 

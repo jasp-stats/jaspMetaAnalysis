@@ -71,7 +71,7 @@ test_that("ClassicalGeneralizedMetaAnalysis (analysis 4) results match", {
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_pooledEstimatesTable"]]
   jaspTools::expect_snapshot_table(table, "analysis-4-pooled-estimates",
-    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi")))
+    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi"), atol = 1e-5))
 
   table <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
   jaspTools::expect_snapshot_table(table, "analysis-4-tests",

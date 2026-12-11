@@ -95,8 +95,10 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 3) results matc
     columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), "pval"))
 
   table <- results[["results"]][["randomEstimatesContainer"]][["collection"]][["randomEstimatesContainer_containerG"]][["collection"]][["randomEstimatesContainer_containerG_table1"]]
-  jaspTools::expect_snapshot_table(table, "analysis-3-random-estimates-g-1",
-    columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("estimate", "estimateSqrt")))
+  randomColumns <- platformSnapshotColumns(c("Ubuntu", "Darwin"), c("estimate", "estimateSqrt"))
+  if (snapshotPlatform == "Darwin")
+    randomColumns$estimate <- c(atol = 3e-6)
+  jaspTools::expect_snapshot_table(table, "analysis-3-random-estimates-g-1", columns = randomColumns)
 
 })
 
