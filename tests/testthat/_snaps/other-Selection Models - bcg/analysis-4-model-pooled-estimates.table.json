@@ -1,0 +1,86 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": -0.7350765455396281,
+      "lCi": -1.2515555113933556,
+      "lPi": -1.8619289436258857,
+      "par": "Pooled effect",
+      "se": 0.2635145185971007,
+      "uCi": -0.21859757968590054,
+      "uPi": 0.3917758525466294
+    },
+    {
+      "est": 0.5109898714967577,
+      "lCi": 0.3111538063263492,
+      "lPi": "",
+      "par": "𝜏",
+      "se": 0.14890643796208855,
+      "uCi": 0.9374279812744328,
+      "uPi": ""
+    },
+    {
+      "est": 0.26111064877227297,
+      "lCi": 0.09681669119137522,
+      "lPi": "",
+      "par": "𝜏²",
+      "se": 0.15217936319857508,
+      "uCi": 0.8787712200762584,
+      "uPi": ""
+    }
+  ],
+  "footnotes": [],
+  "name": "selectionModelResults_model_modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

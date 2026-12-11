@@ -1,0 +1,114 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": -27.090332507045694,
+      "lCi": -28.944018364480538,
+      "lPi": -36.25524311591626,
+      "par": "Pooled effect",
+      "se": 0.9311040945708016,
+      "time": "1",
+      "uCi": -25.23664664961085,
+      "uPi": -17.92542189817513
+    },
+    {
+      "est": -27.090332507045694,
+      "lCi": -28.944018364480538,
+      "lPi": -39.17889776732158,
+      "par": "Pooled effect",
+      "se": 0.9311040945708016,
+      "time": "2",
+      "uCi": -25.23664664961085,
+      "uPi": -15.00176724676981
+    },
+    {
+      "est": -27.090332507045694,
+      "lCi": -28.944018364480538,
+      "lPi": -37.487387230896005,
+      "par": "Pooled effect",
+      "se": 0.9311040945708016,
+      "time": "3",
+      "uCi": -25.23664664961085,
+      "uPi": -16.693277783195384
+    },
+    {
+      "est": -27.090332507045694,
+      "lCi": -28.944018364480538,
+      "lPi": -38.17475529724547,
+      "par": "Pooled effect",
+      "se": 0.9311040945708016,
+      "time": "4",
+      "uCi": -25.23664664961085,
+      "uPi": -16.005909716845917
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The pooled effect size corresponds to the weighted average effect across studies."
+    }
+  ],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "time",
+        "overTitle": "Heterogeneity Level",
+        "title": "time",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

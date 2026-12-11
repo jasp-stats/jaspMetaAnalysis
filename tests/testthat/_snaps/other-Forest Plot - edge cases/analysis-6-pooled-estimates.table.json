@@ -1,0 +1,85 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": 0.30669139320224437,
+      "lCi": 0.2165822366992752,
+      "lPi": 0.07906377398986726,
+      "par": "Pooled effect",
+      "uCi": 0.4103233559713448,
+      "uPi": 0.6557515769827624
+    },
+    {
+      "est": 0.5596814504006753,
+      "lCi": 0.34597010389659255,
+      "lPi": "",
+      "par": "𝜏",
+      "uCi": 1.0542704881054714,
+      "uPi": ""
+    },
+    {
+      "est": 0.31324332592260357,
+      "lCi": 0.11969531279021904,
+      "lPi": "",
+      "par": "𝜏²",
+      "uCi": 1.111486262090149,
+      "uPi": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The pooled effect is transformed using SMD to CLES, Pr(superiority) transformation. For nonlinear transformations, the transformed estimate is interpreted as a median on the transformed scale."
+    }
+  ],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

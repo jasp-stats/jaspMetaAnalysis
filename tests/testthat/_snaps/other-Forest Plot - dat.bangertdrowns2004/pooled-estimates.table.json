@@ -1,0 +1,101 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": 0.2020403656234168,
+      "lCi": 0.11019350305386487,
+      "lPi": -0.1997385078891308,
+      "par": "Pooled effect",
+      "se": 0.045573256082033275,
+      "uCi": 0.2938872281929687,
+      "uPi": 0.6038192391359644
+    },
+    {
+      "est": 0.19407868788730817,
+      "lCi": 0.1256428288138935,
+      "lPi": "",
+      "par": "𝜏",
+      "se": 0.04399248567363846,
+      "uCi": 0.3428992806178276,
+      "uPi": ""
+    },
+    {
+      "est": 0.03766653709205918,
+      "lCi": 0.01578612043235734,
+      "lPi": "",
+      "par": "𝜏²",
+      "se": 0.01707600779288191,
+      "uCi": 0.11757991664822369,
+      "uPi": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "2 observations were omitted due to missing values."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The pooled effect size corresponds to the weighted average effect across studies."
+    }
+  ],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

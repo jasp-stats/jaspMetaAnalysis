@@ -1,0 +1,132 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": 0.2840235747948932,
+      "lCi": 0.134232011112519,
+      "lPi": -0.037512165617559545,
+      "par": "Pooled effect",
+      "se": 0.06722721232065161,
+      "subgroup": "yes",
+      "uCi": 0.4338151384772674,
+      "uPi": 0.605559315207346
+    },
+    {
+      "est": 0.1349624556121511,
+      "lCi": 0.033205787686796065,
+      "lPi": 0.033205787686796065,
+      "par": "",
+      "se": 0.04566890785762478,
+      "subgroup": "no",
+      "uCi": 0.23671912353750613,
+      "uPi": 0.23671912353750613
+    },
+    {
+      "est": 0.12769093246080773,
+      "lCi": 0,
+      "lPi": "",
+      "par": "𝜏",
+      "se": 0.09458801895103151,
+      "subgroup": "yes",
+      "uCi": 0.3673721559276304,
+      "uPi": ""
+    },
+    {
+      "est": 0,
+      "lCi": 0,
+      "lPi": "",
+      "par": "",
+      "se": "∞",
+      "subgroup": "no",
+      "uCi": 0.1963019297991559,
+      "uPi": ""
+    },
+    {
+      "est": 0.016304974232710562,
+      "lCi": 0,
+      "lPi": "",
+      "par": "𝜏²",
+      "se": 0.024156064678955532,
+      "subgroup": "yes",
+      "uCi": 0.1349623009509152,
+      "uPi": ""
+    },
+    {
+      "est": 0,
+      "lCi": 0,
+      "lPi": "",
+      "par": "",
+      "se": 0.013316352366854493,
+      "subgroup": "no",
+      "uCi": 0.038534447642872734,
+      "uPi": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The pooled effect size corresponds to the weighted average effect across studies."
+    }
+  ],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "subgroup",
+        "title": "Subgroup",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

@@ -1,0 +1,85 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": 0.23744903036890835,
+      "lCi": 0.1338351154965835,
+      "lPi": 0.02296603800772123,
+      "par": "Pooled effect",
+      "uCi": 0.3742488206918672,
+      "uPi": 0.7146266950228086
+    },
+    {
+      "est": 0.5596814504006753,
+      "lCi": 0.34597010389659255,
+      "lPi": "",
+      "par": "𝜏",
+      "uCi": 1.0542704881054714,
+      "uPi": ""
+    },
+    {
+      "est": 0.31324332592260357,
+      "lCi": 0.11969531279021904,
+      "lPi": "",
+      "par": "𝜏²",
+      "uCi": 1.111486262090149,
+      "uPi": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The pooled effect is transformed using SMD to Cohen's U₃ transformation. For nonlinear transformations, the transformed estimate is interpreted as a median on the transformed scale."
+    }
+  ],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

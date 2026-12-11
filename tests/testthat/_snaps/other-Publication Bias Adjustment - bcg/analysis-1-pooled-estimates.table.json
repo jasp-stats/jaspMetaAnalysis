@@ -1,0 +1,122 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": -0.2945366636333738,
+      "lCi": -0.8673244902857853,
+      "par": "Pooled effect",
+      "se": 0.23408600779157213,
+      "subgroup": "random",
+      "uCi": 0.2782511630190378
+    },
+    {
+      "est": -0.7185553676162425,
+      "lCi": -3.0562281513453184,
+      "par": "",
+      "se": 0.18397883807693538,
+      "subgroup": "alternate",
+      "uCi": 1.6191174161128332
+    },
+    {
+      "est": -0.41332837948040113,
+      "lCi": -1.1264618213143902,
+      "par": "",
+      "se": 0.2240834167885244,
+      "subgroup": "systematic",
+      "uCi": 0.29980506235358784
+    },
+    {
+      "est": 18.368876865752743,
+      "lCi": "",
+      "par": "γ",
+      "se": "",
+      "subgroup": "random",
+      "uCi": ""
+    },
+    {
+      "est": 5.562513507586367,
+      "lCi": "",
+      "par": "",
+      "se": "",
+      "subgroup": "alternate",
+      "uCi": ""
+    },
+    {
+      "est": 5.530621188167758,
+      "lCi": "",
+      "par": "",
+      "se": "",
+      "subgroup": "systematic",
+      "uCi": ""
+    },
+    {
+      "est": 4.28589277347821,
+      "lCi": "",
+      "par": "√γ",
+      "se": "",
+      "subgroup": "random",
+      "uCi": ""
+    },
+    {
+      "est": 2.3584981466149952,
+      "lCi": "",
+      "par": "",
+      "se": "",
+      "subgroup": "alternate",
+      "uCi": ""
+    },
+    {
+      "est": 2.351727277591464,
+      "lCi": "",
+      "par": "",
+      "se": "",
+      "subgroup": "systematic",
+      "uCi": ""
+    }
+  ],
+  "footnotes": [],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "subgroup",
+        "title": "Subgroup",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

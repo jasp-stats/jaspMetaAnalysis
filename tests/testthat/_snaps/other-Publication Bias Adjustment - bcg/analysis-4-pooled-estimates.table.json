@@ -1,0 +1,92 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": 0.4832641799316197,
+      "lCi": 0.31567794077654704,
+      "lPi": 0.1929536695453727,
+      "par": "Pooled effect",
+      "uCi": 0.7398181419660723,
+      "uPi": 1.2103644784535357
+    },
+    {
+      "est": 0.35956070654409356,
+      "lCi": 0.16855485287330124,
+      "lPi": "",
+      "par": "𝜏",
+      "uCi": 1.0823723446932763,
+      "uPi": ""
+    },
+    {
+      "est": 0.12928390169048776,
+      "lCi": 0.028410738427140224,
+      "lPi": "",
+      "par": "𝜏²",
+      "uCi": 1.1715298925568205,
+      "uPi": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The pooled effect is transformed using exponential transformation. For nonlinear transformations, the transformed estimate is interpreted as a median on the transformed scale."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The pooled effect size corresponds to the weighted average effect across studies."
+    }
+  ],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

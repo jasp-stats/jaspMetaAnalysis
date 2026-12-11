@@ -1,0 +1,94 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": 0.19602991919418863,
+      "lCi": -0.0032664785090968373,
+      "lPi": -0.4755445786512895,
+      "par": "Pooled effect",
+      "se": 0.08944523252023666,
+      "uCi": 0.3953263168974741,
+      "uPi": 0.8676044170396668
+    },
+    {
+      "est": 0.2878283318140798,
+      "lCi": 0.19363319477623667,
+      "lPi": "",
+      "par": "𝜏",
+      "se": 0.06899641996996102,
+      "uCi": 0.5133899324433806,
+      "uPi": ""
+    },
+    {
+      "est": 0.08284514859487603,
+      "lCi": 0.037493814119252004,
+      "lPi": "",
+      "par": "𝜏²",
+      "se": 0.03971824892219508,
+      "uCi": 0.26356922273421896,
+      "uPi": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "45 observations were omitted due to missing values."
+    }
+  ],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

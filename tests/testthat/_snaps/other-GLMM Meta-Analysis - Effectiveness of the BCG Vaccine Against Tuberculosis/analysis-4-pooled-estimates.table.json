@@ -1,0 +1,112 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "est": -0.7639531052288548,
+      "lCi": -1.140872063147635,
+      "lPi": -1.9789103177684468,
+      "par": "Pooled effect",
+      "se": 0.17299281185908344,
+      "uCi": -0.3870341473100747,
+      "uPi": 0.45100410731073715
+    },
+    {
+      "est": 0.530110783542294,
+      "lCi": "",
+      "lPi": "",
+      "par": "𝜏",
+      "se": "",
+      "uCi": "",
+      "uPi": ""
+    },
+    {
+      "est": 0.2810174428278249,
+      "lCi": "",
+      "lPi": "",
+      "par": "𝜏²",
+      "se": "",
+      "uCi": "",
+      "uPi": ""
+    },
+    {
+      "est": 90.70301572468536,
+      "lCi": "",
+      "lPi": "",
+      "par": "I²",
+      "se": "",
+      "uCi": "",
+      "uPi": ""
+    },
+    {
+      "est": 10.756176093092911,
+      "lCi": "",
+      "lPi": "",
+      "par": "H²",
+      "se": "",
+      "uCi": "",
+      "uPi": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Heterogeneity confidence intervals are not available for this GLMM model type."
+    }
+  ],
+  "name": "modelSummaryContainer_pooledEstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "par",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Standard Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lCi",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uCi",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lPi",
+        "overTitle": "95% PI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "uPi",
+        "overTitle": "95% PI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Meta-Analytic Estimates"
+}

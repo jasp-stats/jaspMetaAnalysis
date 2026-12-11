@@ -976,8 +976,8 @@
     lCi        = matrixOf("lower")[index],
     uCi        = matrixOf("upper")[index],
     stat       = matrixOf("statistic")[index],
-    # (the degrees of freedom belong to the t-tests only)
-    df         = if (.nmaIsTestFit(fit)) fit[["df.Q"]] else NA_real_,
+    # netmeta sums fractional contributions from multi-arm studies to obtain this integer count.
+    df         = if (.nmaIsTestFit(fit)) round(fit[["df.Q"]]) else NA_real_,
     pval       = matrixOf("pval")[index]
   )
 
