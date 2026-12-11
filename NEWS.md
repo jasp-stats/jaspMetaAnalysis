@@ -17,6 +17,7 @@
 
 ## Fixed
 * Preserved numeric estimates and intervals in the classical meta-analysis pooled estimates table.
+* Reported integer degrees of freedom in network meta-analysis treatment-effect tables for multi-arm studies.
 
 # jaspMetaAnalysis 0.99.1
 ## Fixes

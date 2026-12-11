@@ -120,8 +120,6 @@ test_that("ClassicalNetworkMetaAnalysis (analysis 2) results match", {
   jaspTools::expect_snapshot_table(table, "analysis-2-subgroup-differences")
 
   table <- results[["results"]][["treatmentEffectsContainer"]][["collection"]][["treatmentEffectsContainer_treatmentEffectsTable"]]
-  if (identical(Sys.info()[["sysname"]], "Darwin"))
-    cat("\nSENN_JSON_START\n", jaspTools:::snapshotTableJSON(table), "\nSENN_JSON_END\n", sep = "")
   jaspTools::expect_snapshot_table(table, "analysis-2-treatment-effects",
     columns = platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi", "stat", "pval")))
 
