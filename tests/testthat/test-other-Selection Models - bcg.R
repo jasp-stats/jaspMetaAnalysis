@@ -309,10 +309,11 @@ test_that("SelectionModels (analysis 6) results match", {
   snapshotTableNode <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_pooledEstimatesTable"]]
   table <- snapshotTableNode[["data"]]
   pooledColumns <- platformSnapshotColumns(c("Ubuntu", "Darwin"), c("est", "se", "lCi", "uCi", "lPi", "uPi"))
-  if (snapshotPlatform == "Darwin")
-    pooledColumns$se <- c(atol = 1e-5)
-  if (snapshotPlatform == "Darwin")
-    cat("BCG analysis 6 pooled estimates ", jsonlite::toJSON(table, auto_unbox = TRUE, digits = NA), "\n", sep = "")
+  if (snapshotPlatform == "Darwin") {
+    # A 1e-5 SE difference propagates to about 2e-5 in the 95% confidence bounds.
+    pooledColumns[c("se", "lPi", "uPi")] <- list(c(atol = 1e-5))
+    pooledColumns[c("lCi", "uCi")] <- list(c(atol = 2e-5))
+  }
   jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-6-pooled-estimates", columns = pooledColumns)
 
   snapshotTableNode <- results[["results"]][["modelSummaryContainer"]][["collection"]][["modelSummaryContainer_testsTable"]]
