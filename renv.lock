@@ -4294,8 +4294,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspTools",
-      "RemoteRef": "063426b2e546b88e48ac9def42d79071688d02c0",
-      "RemoteSha": "063426b2e546b88e48ac9def42d79071688d02c0"
+      "RemoteRef": "af83d9856732bbeb621b9623b4604d704d5d85d1",
+      "RemoteSha": "af83d9856732bbeb621b9623b4604d704d5d85d1"
     },
     "jpeg": {
       "Package": "jpeg",
