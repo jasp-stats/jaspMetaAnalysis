@@ -8,7 +8,7 @@ test_that("MetaAnalyticSem results match", {
   skip(message = "Encoding is not working for non-preload dataset")
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Meta-Analytic Sem - with cov and means.jasp")
+  jaspFile <- jaspTools::examplePath("Meta-Analytic Sem - with cov and means.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

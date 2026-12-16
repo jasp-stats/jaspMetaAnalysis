@@ -6,7 +6,7 @@ context("Other: Risk of Bias - rob2")
 test_that("RiskOfBiasPlot (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Risk of Bias - rob2.jasp")
+  jaspFile <- jaspTools::examplePath("Risk of Bias - rob2.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -26,7 +26,7 @@ test_that("RiskOfBiasPlot (analysis 1) results match", {
 test_that("RiskOfBiasPlot (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Risk of Bias - rob2.jasp")
+  jaspFile <- jaspTools::examplePath("Risk of Bias - rob2.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -46,7 +46,7 @@ test_that("RiskOfBiasPlot (analysis 2) results match", {
 test_that("RiskOfBiasPlot (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Risk of Bias - rob2.jasp")
+  jaspFile <- jaspTools::examplePath("Risk of Bias - rob2.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -66,7 +66,7 @@ test_that("RiskOfBiasPlot (analysis 3) results match", {
 test_that("RiskOfBiasPlot (analysis 4) shows waiting state with no domains", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Risk of Bias - rob2.jasp")
+  jaspFile <- jaspTools::examplePath("Risk of Bias - rob2.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[4]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -83,7 +83,7 @@ test_that("RiskOfBiasPlot (analysis 4) shows waiting state with no domains", {
 test_that("RiskOfBiasPlot (analysis 5) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Risk of Bias - rob2.jasp")
+  jaspFile <- jaspTools::examplePath("Risk of Bias - rob2.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[5]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -103,7 +103,7 @@ test_that("RiskOfBiasPlot (analysis 5) results match", {
 test_that("RiskOfBiasPlot (analysis 6) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Risk of Bias - rob2.jasp")
+  jaspFile <- jaspTools::examplePath("Risk of Bias - rob2.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[6]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

@@ -6,7 +6,7 @@ context("Library: Temporal Trends in Fish Community Structures in French Rivers"
 test_that("ClassicalMetaAnalysisMultilevelMultivariate results match", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("Temporal Trends in Fish Community Structures in French Rivers.jasp")
+  jaspFile <- jaspTools::examplePath("Temporal Trends in Fish Community Structures in French Rivers.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

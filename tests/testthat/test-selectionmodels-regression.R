@@ -1,7 +1,7 @@
 context("Selection Models - focused regressions")
 
 selectionFunction <- function(name) get(name, asNamespace("jaspMetaAnalysis"))
-selectionFile <- testthat::test_path("jaspfiles", "other", "Selection Models - bcg.jasp")
+selectionFile <- jaspTools::examplePath("Selection Models - bcg.jasp", source = "other")
 selectionOptions <- jaspSyntax::readAnalysisOptionsFromJaspFile(selectionFile, flattenTypes = TRUE)[[1]][["options"]]
 selectionData <- jaspSyntax::readDatasetFromJaspFile(selectionFile)
 selectionOptions[["analysis"]] <- "selectionModels"

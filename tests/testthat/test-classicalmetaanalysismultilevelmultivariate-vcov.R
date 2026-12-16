@@ -2,7 +2,7 @@ context("Multilevel/Multivariate Meta-Analysis - variance-covariance matrix file
 
 # The multilevel example data (moderator deltype) with estimates nested in studies and sampling errors
 # correlated .6 within studies. The references are direct metafor fits with the same matrix.
-jaspFile <- testthat::test_path("jaspfiles", "other", "Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp")
+jaspFile <- jaspTools::examplePath("Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp", source = "other")
 dataset  <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 V        <- metafor::vcalc(vi = sei^2, cluster = study, obs = esid, rho = 0.6, data = dataset)
 

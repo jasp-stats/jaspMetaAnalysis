@@ -6,7 +6,7 @@ context("Other: Multivariate and Multilevel Meta-Analysis - dat.assink2016")
 test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp")
+  jaspFile <- jaspTools::examplePath("Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -30,7 +30,7 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 1) results matc
 test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp")
+  jaspFile <- jaspTools::examplePath("Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -58,7 +58,7 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 2) results matc
 test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp")
+  jaspFile <- jaspTools::examplePath("Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -91,7 +91,7 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 3) results matc
 test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 4) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp")
+  jaspFile <- jaspTools::examplePath("Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[4]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -118,7 +118,7 @@ test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 4) results matc
 test_that("ClassicalMetaAnalysisMultilevelMultivariate (analysis 5) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp")
+  jaspFile <- jaspTools::examplePath("Multivariate and Multilevel Meta-Analysis - dat.assink2016.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[5]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

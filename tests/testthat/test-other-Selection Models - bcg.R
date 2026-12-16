@@ -6,7 +6,7 @@ context("Other: Selection Models - bcg")
 test_that("SelectionModels (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Selection Models - bcg.jasp")
+  jaspFile <- jaspTools::examplePath("Selection Models - bcg.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -49,7 +49,7 @@ test_that("SelectionModels (analysis 1) results match", {
 test_that("SelectionModels (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Selection Models - bcg.jasp")
+  jaspFile <- jaspTools::examplePath("Selection Models - bcg.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -94,7 +94,7 @@ test_that("SelectionModels (analysis 2) results match", {
 test_that("SelectionModels (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Selection Models - bcg.jasp")
+  jaspFile <- jaspTools::examplePath("Selection Models - bcg.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -205,7 +205,7 @@ test_that("SelectionModels (analysis 3) results match", {
 test_that("SelectionModels (analysis 4) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Selection Models - bcg.jasp")
+  jaspFile <- jaspTools::examplePath("Selection Models - bcg.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[4]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -280,7 +280,7 @@ test_that("SelectionModels (analysis 4) results match", {
 test_that("SelectionModels (analysis 5) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Selection Models - bcg.jasp")
+  jaspFile <- jaspTools::examplePath("Selection Models - bcg.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[5]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -301,7 +301,7 @@ test_that("SelectionModels (analysis 5) results match", {
 test_that("SelectionModels (analysis 6) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Selection Models - bcg.jasp")
+  jaspFile <- jaspTools::examplePath("Selection Models - bcg.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[6]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

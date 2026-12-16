@@ -6,7 +6,7 @@ context("Other: Forest Plot - edge cases")
 test_that("ClassicalMetaAnalysis (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - edge cases.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - edge cases.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -28,7 +28,7 @@ test_that("ClassicalMetaAnalysis (analysis 1) results match", {
 test_that("ClassicalMetaAnalysis (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - edge cases.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - edge cases.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -50,7 +50,7 @@ test_that("ClassicalMetaAnalysis (analysis 2) results match", {
 test_that("ClassicalMetaAnalysis (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - edge cases.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - edge cases.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -72,7 +72,7 @@ test_that("ClassicalMetaAnalysis (analysis 3) results match", {
 test_that("ClassicalMetaAnalysis (analysis 4) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - edge cases.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - edge cases.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[4]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -94,7 +94,7 @@ test_that("ClassicalMetaAnalysis (analysis 4) results match", {
 test_that("ClassicalMetaAnalysis (analysis 5) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - edge cases.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - edge cases.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[5]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -116,7 +116,7 @@ test_that("ClassicalMetaAnalysis (analysis 5) results match", {
 test_that("ClassicalMetaAnalysis (analysis 6) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - edge cases.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - edge cases.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[6]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -138,7 +138,7 @@ test_that("ClassicalMetaAnalysis (analysis 6) results match", {
 test_that("ClassicalMetaAnalysis (analysis 7) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - edge cases.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - edge cases.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[7]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -160,7 +160,7 @@ test_that("ClassicalMetaAnalysis (analysis 7) results match", {
 test_that("ClassicalMetaAnalysis (analysis 8) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - edge cases.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - edge cases.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[8]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
