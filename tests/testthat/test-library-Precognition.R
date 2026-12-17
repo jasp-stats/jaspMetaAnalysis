@@ -6,7 +6,7 @@ context("Library: Precognition")
 test_that("PetPeese results match", {
 
   # Load from JASP example file
-  jaspFile <- exampleJaspFile("Precognition.jasp")
+  jaspFile <- jaspTools::examplePath("Precognition.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

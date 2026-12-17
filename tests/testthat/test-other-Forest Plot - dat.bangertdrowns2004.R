@@ -6,7 +6,7 @@ context("Other: Forest Plot - dat.bangertdrowns2004")
 test_that("ClassicalMetaAnalysis results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Forest Plot - dat.bangertdrowns2004.jasp")
+  jaspFile <- jaspTools::examplePath("Forest Plot - dat.bangertdrowns2004.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

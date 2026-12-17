@@ -7,6 +7,13 @@ context("Bayesian Penalized Meta Analysis")
 ##############################################################
 testthat::skip_on_os(c("mac", "linux", "solaris"))
 
+# Recreate the log odds ratios and SEs from the original BCG Vaccine.csv.
+# https://github.com/jasp-stats/jasp-desktop/blob/588831e6817f9ccd4271b01a5baf9c0450d88876/Resources/Data%20Sets/Data%20Library/11.%20Meta-Analysis/BCG%20Vaccine.csv
+bcg <- utils::read.csv(jaspTools::examplePath(
+  "Effectiveness of the BCG Vaccine Against Tuberculosis.csv", source = "library"))
+bcg$ES <- with(bcg, round(log(tpos * cneg / (tneg * cpos)), 4))
+bcg$SE <- with(bcg, round(sqrt(1 / tpos + 1 / tneg + 1 / cpos + 1 / cneg), 4))
+
 # covariates, all output, no clustering
 options <- analysisOptions("PenalizedMetaAnalysis")
 options$.meta <- list(clustering = list(shouldEncode = TRUE), covariates = list(
@@ -30,7 +37,7 @@ options$scatterVariableX <- list(list(variable = "JaspColumn_4_Encoded"))
 options$scatterVariableY <- list()
 options$setSeed <- TRUE
 set.seed(1)
-results <- runAnalysis("PenalizedMetaAnalysis", "Effectiveness of the BCG Vaccine Against Tuberculosis", options)
+results <- runAnalysis("PenalizedMetaAnalysis", bcg, options)
 
 
 test_that("posterior-plot-1 matches", {
@@ -116,7 +123,7 @@ options$scatterVariableX <- list(list(variable = "Heterogeneity"))
 options$scatterVariableY <- list()
 options$setSeed <- TRUE
 set.seed(1)
-results <- runAnalysis("PenalizedMetaAnalysis", "Effectiveness of the BCG Vaccine Against Tuberculosis", options)
+results <- runAnalysis("PenalizedMetaAnalysis", bcg, options)
 
 
 test_that("diagnostic-plot-2 matches", {

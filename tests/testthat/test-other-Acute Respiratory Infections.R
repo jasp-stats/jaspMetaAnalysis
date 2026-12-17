@@ -6,7 +6,7 @@ context("Other: Acute Respiratory Infections")
 test_that("ClassicalMantelHaenszelPeto (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Acute Respiratory Infections.jasp")
+  jaspFile <- jaspTools::examplePath("Acute Respiratory Infections.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -35,7 +35,7 @@ test_that("ClassicalMantelHaenszelPeto (analysis 1) results match", {
 test_that("BayesianBinomialMetaAnalysis (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Acute Respiratory Infections.jasp")
+  jaspFile <- jaspTools::examplePath("Acute Respiratory Infections.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 

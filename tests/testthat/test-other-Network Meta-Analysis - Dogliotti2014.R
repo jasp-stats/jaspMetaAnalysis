@@ -6,7 +6,7 @@ context("Other: Network Meta-Analysis - Dogliotti2014")
 test_that("ClassicalNetworkMetaAnalysis (analysis 1) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Network Meta-Analysis - Dogliotti2014.jasp")
+  jaspFile <- jaspTools::examplePath("Network Meta-Analysis - Dogliotti2014.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[1]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -42,7 +42,7 @@ test_that("ClassicalNetworkMetaAnalysis (analysis 1) results match", {
 test_that("ClassicalNetworkMetaAnalysis (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Network Meta-Analysis - Dogliotti2014.jasp")
+  jaspFile <- jaspTools::examplePath("Network Meta-Analysis - Dogliotti2014.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -74,7 +74,7 @@ test_that("ClassicalNetworkMetaAnalysis (analysis 2) results match", {
 test_that("ClassicalNetworkMetaAnalysis (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Network Meta-Analysis - Dogliotti2014.jasp")
+  jaspFile <- jaspTools::examplePath("Network Meta-Analysis - Dogliotti2014.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
@@ -96,7 +96,7 @@ test_that("ClassicalNetworkMetaAnalysis (analysis 3) results match", {
 test_that("ClassicalNetworkMetaAnalysis (analysis 4) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "other", "Network Meta-Analysis - Dogliotti2014.jasp")
+  jaspFile <- jaspTools::examplePath("Network Meta-Analysis - Dogliotti2014.jasp", source = "other")
   opts <- jaspTools::analysisOptions(jaspFile)[[4]]
   dataset <- jaspSyntax::readDatasetFromJaspFile(jaspFile)
 
