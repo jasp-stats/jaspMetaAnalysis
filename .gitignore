@@ -60,3 +60,29 @@ knowledge-base/*
 # StatsVault local workspace and generated agent bridges
 .StatsVault/
 CLAUDE.md
+
+# JASP agent files: deployed from jasp-stats/jasp-agent-instructions, do not commit.
+# AGENTS.md is not one of them: it holds the notes on this module.
+!/AGENTS.md
+/.agents/
+/.claude/
+# Personal agent files and those of other tools, do not commit either
+/AGENTS.override.md
+/.codex/
+/CLAUDE.md
+/CLAUDE.local.md
+/codex.toml
+/.mcp.json
+/.vscode/mcp.json
+/.github/copilot-instructions.md
+/.github/instructions/
+/.github/skills/
+/.github/agents/
+/.github/prompts/
+/.github/workflows/copilot-setup-steps.yml
+/GEMINI.md
+/.gemini/
+/.cursor/
+/.cursorrules
+/.windsurf/
+/.windsurfrules
