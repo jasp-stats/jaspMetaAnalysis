@@ -1,0 +1,5 @@
+/.github/workflows/ @jasp-stats/privileged-contributors
+/.github/actions/ @jasp-stats/privileged-contributors
+/.github/CODEOWNERS @jasp-stats/privileged-contributors
+/CODEOWNERS @jasp-stats/privileged-contributors
+/docs/CODEOWNERS @jasp-stats/privileged-contributors
