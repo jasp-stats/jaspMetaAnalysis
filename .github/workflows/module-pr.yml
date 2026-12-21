@@ -1,0 +1,9 @@
+name: Module PR checks
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: jasp-stats/jasp-actions/.github/workflows/module-pr.yml@v1
