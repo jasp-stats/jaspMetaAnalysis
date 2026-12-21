@@ -2,8 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspMetaAnalysis 0.95.0\n"
 "POT-Creation-Date: 2026-11-28 02:32\n"
-"PO-Revision-Date: 2025-12-23 10:38+0000\n"
-"Last-Translator: Jose Ramon Rueda <joseramon.rueda@ehu.eus>\n"
+"PO-Revision-Date: 2026-12-22 12:51+0000\n"
+"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/jasp/"
 "jaspmetaanalysis-r/eu/>\n"
 "Language: eu\n"
@@ -11,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "There must be at least one observation in each group."
 msgstr "Talde bakoitzean gutxienez behaketa bat egon behar da."
@@ -700,7 +701,7 @@ msgid "All observations were removed as influential."
 msgstr "Behaketa guztiak eragingarriak zirela esanez kendu ziren."
 
 msgid "Intercept"
-msgstr "Atzeman"
+msgstr "Ebakidura"
 
 #, fuzzy
 msgid "Heterogeneity test: not available"
@@ -2069,9 +2070,8 @@ msgstr ""
 msgid "Cumulative probability"
 msgstr "Argitalpen Probabilitatea"
 
-#, fuzzy
 msgid "Probability"
-msgstr "Ereduaren probabilitateak"
+msgstr "Probabilitatea"
 
 #, fuzzy
 msgid ""
