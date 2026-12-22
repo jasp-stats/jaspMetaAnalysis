@@ -375,13 +375,14 @@
     },
     "StanHeaders": {
       "Package": "StanHeaders",
-      "Version": "2.39.1.1",
+      "Version": "2.39.2",
       "Source": "Repository",
       "Requirements": [
         "R",
         "RcppEigen",
         "RcppParallel"
-      ]
+      ],
+      "Repository": "https://packagemanager.posit.co/cran/2026-12-15"
     },
     "TruncatedNormal": {
       "Package": "TruncatedNormal",
