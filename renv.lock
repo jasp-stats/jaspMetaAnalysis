@@ -382,7 +382,7 @@
         "RcppEigen",
         "RcppParallel"
       ],
-      "Repository": "https://packagemanager.posit.co/cran/2026-12-15"
+      "Repository": "https://packagemanager.posit.co/cran/2026-12-18"
     },
     "TruncatedNormal": {
       "Package": "TruncatedNormal",
@@ -1629,7 +1629,8 @@
         "rstan",
         "rstantools",
         "StanHeaders"
-      ]
+      ],
+      "Repository": "https://packagemanager.posit.co/cran/2026-12-18"
     },
     "metaSEM": {
       "Package": "metaSEM",
@@ -2393,7 +2394,7 @@
     },
     "rstan": {
       "Package": "rstan",
-      "Version": "2.32.7",
+      "Version": "2.39.1",
       "Source": "Repository",
       "Requirements": [
         "BH",
@@ -2410,7 +2411,8 @@
         "RcppParallel",
         "StanHeaders",
         "stats4"
-      ]
+      ],
+      "Repository": "https://packagemanager.posit.co/cran/2026-12-18"
     },
     "rstantools": {
       "Package": "rstantools",
