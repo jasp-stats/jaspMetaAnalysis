@@ -14,7 +14,7 @@ jobs:
     # Run if it is a push (merge) OR if the PR is NOT a draft
     if: github.event_name == 'push' || github.event.pull_request.draft == false
 
-    uses: jasp-stats/jasp-actions/.github/workflows/coverage.yml@v1
+    uses: jasp-stats/jasp-actions/.github/workflows/coverage.yml@v2
     with:
       needs_JAGS: true
     secrets:
