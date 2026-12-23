@@ -5,7 +5,7 @@
   ) {
 
     jagsHome <- Sys.getenv("JAGS_HOME")
-    options(jags.moddir = file.path(jagsHome, "modules-4"))
+    options(jags.moddir = file.path(jagsHome, "modules-5"))
     runjags::runjags.options(jagspath = jagsHome)
 
   }
