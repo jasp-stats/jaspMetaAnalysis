@@ -748,8 +748,8 @@ Upgrades
 	Upgrade
 	{
 		functionName:	"BayesianBinomialMetaAnalysis"
-		fromVersion:	"0.99.1"
-		toVersion:		"0.99.2"
+		fromVersion:	"0.99.1.2"
+		toVersion:		"0.99.1.3"
 
 		// RoBMA 4 places a single base-rate prior distribution on the midpoint of the two group probabilities instead of the null and alternative baseline
 		// prior distributions of RoBMA 3, the baseline prior distributions are replaced by the RoBMA default Beta(1, 1) base-rate prior distribution
@@ -853,8 +853,8 @@ Upgrades
 	Upgrade
 	{
 		functionName:	"RobustBayesianMetaAnalysis"
-		fromVersion:	"0.99.1"
-		toVersion:		"0.99.2"
+		fromVersion:	"0.99.1.2"
+		toVersion:		"0.99.1.3"
 
 		// risk differences and general effect sizes are no longer available in the robust Bayesian meta-analysis
 		ChangeIncompatible
@@ -925,8 +925,8 @@ Upgrades
 	Upgrade
 	{
 		functionName:	"BayesianMetaAnalysis"
-		fromVersion:	"0.99.1"
-		toVersion:		"0.99.2"
+		fromVersion:	"0.99.1.2"
+		toVersion:		"0.99.1.3"
 
 		// the continuous and factor moderator prior distributions are specified in one list (which also contains interaction terms)
 		ChangeJS
