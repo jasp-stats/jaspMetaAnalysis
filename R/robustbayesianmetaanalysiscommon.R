@@ -22,31 +22,20 @@
 
 RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, state = NULL) {
 
-  # this is needed to register the contrasts till BayesTools is updated
-  contr.meandif     <<- BayesTools::contr.meandif
-  contr.orthonormal <<- BayesTools::contr.orthonormal
-  contr.independent <<- BayesTools::contr.independent
+  # RoBMA requires the lower-order terms of every interaction
+  .robmaCheckModelTerms(options)
 
-  # check for interactions
-  .robmaCheckOptions(options)
-
-  # devel settings
-  # options[["advancedMcmcChains"]]     <- 2
-  # options[["advancedMcmcAdaptation"]] <- 500
-  # options[["advancedMcmcBurnin"]]     <- 1000
-  # options[["advancedMcmcSamples"]]    <- 2000
-
-  # attach priors to options
+  # attach the prior distribution arguments of the RoBMA call to options
   options <- .robmaAttachPriors(options)
 
-  # get priors and show model specification table
+  # show model specification table
   if (options[["showModelSpecification"]])
-    .robmaModelSpecificationTables(jaspResults, options)
+    .robmaModelSpecificationTables(jaspResults, dataset, options)
 
   # fit the model
   .maFitModel(jaspResults, dataset, options)
   .maUpdateFitModelDataset(jaspResults, dataset, options)
-  .robmaAddMarginalSummary(jaspResults, options)
+  .robmaAddMarginalMeans(jaspResults, options)
 
   # model summary
   .robmaOverallTestsTable(jaspResults, options)
@@ -69,14 +58,7 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
   }
 
   # publication bias adjustment tables
-  if (options[["publicationBiasAdjustmentWeightfunctionEstimates"]] && .robmaHasWeightfunction(options))
-    .robmaPublicationBiasWeightfunctionEstimatesTable(jaspResults, options)
-  if (options[["publicationBiasAdjustmentWeightfunctionEstimates"]] && options[["conditionalEstimates"]] && .robmaHasWeightfunction(options))
-    .robmaPublicationBiasWeightfunctionEstimatesTable(jaspResults, options, conditional = TRUE)
-  if (options[["publicationBiasAdjustmentPetPeeseEstimates"]] && .robmaHasPetPeese(options))
-    .robmaPublicationBiasPetPeeseEstimatesTable(jaspResults, options)
-  if (options[["publicationBiasAdjustmentPetPeeseEstimates"]] && options[["conditionalEstimates"]] && .robmaHasPetPeese(options))
-    .robmaPublicationBiasPetPeeseEstimatesTable(jaspResults, options, conditional = TRUE)
+  .robmaPublicationBiasTables(jaspResults, options)
 
   # estimated marginal means and contrasts (the whole section is created within the dispatch)
   .robmaEstimatedMarginalMeans(jaspResults, options)
@@ -90,7 +72,7 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
     .robmaPriorAndPosteriorPlot(jaspResults, options, "moderation")
   if (options[["priorAndPosteriorPlotWeightFunction"]] && .robmaHasWeightfunction(options))
     .robmaPriorAndPosteriorPlot(jaspResults, options, "weightFunction")
-  if (options[["priorAndPosteriorPlotPetPeese"]] && .robmaHasPetPeese(options))
+  if (options[["priorAndPosteriorPlotPetPeese"]] && .robmaHasPetPeese(options) && !.maIsMetaregression(options))
     .robmaPriorAndPosteriorPlot(jaspResults, options, "petPeese")
 
   # plots
@@ -130,9 +112,9 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
   "priorDistributionsEffectSizeAndHeterogeneity", "priorDistributionsEffectSizeAndHeterogeneityMedicineSubfield", "priorDistributionsScale", "publicationBiasAdjustment", "modelExpectedDirectionOfTheEffect",
   # prior distributions
   "priorsEffect", "priorsEffectNull", "priorsHeterogeneity", "priorsHeterogeneityNull",
-  "priorsModeratorsFactor", "priorsModeratorsFactorNull", "priorsModeratorsContinuous", "priorsModeratorsContinuousNull",
+  "priorsModerators", "priorsModeratorsNull",
   "priorsBiasSelectionModels", "priorsBiasSelectionModelsNull", "priorsBiasPet", "priorsBiasPetNull", "priorsBiasPeese", "priorsBiasPeeseNull",
-  "priorsBaseline", "priorsBaselineNull",
+  "priorsBaseline",
 
   # MCMC settings
   "advancedMcmcAdaptation", "advancedMcmcBurnin", "advancedMcmcSamples", "advancedMcmcChains", "advancedMcmcThin",
@@ -142,15 +124,22 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
   "seed", "setSeed"
 )
 
-.robmaCheckOptions <- function(options) {
+.robmaCheckModelTerms <- function(options) {
 
-  if (length(options[["effectSizeModelTerms"]]) == 0)
-    return()
-
-  sapply(options[["effectSizeModelTerms"]], function(x) {
-    if (length(x[["components"]]) > 1)
-      .quitAnalysis(gettext("Interaction terms are currently not possible in Bayesian meta-analyses."))
-  })
+  # with standardized continuous predictors and factor contrasts, RoBMA fits only hierarchical meta-regressions
+  # (terms are compared as sets of variables; messages keep the order of the model terms)
+  terms        <- lapply(options[["effectSizeModelTerms"]], function(term) term[["components"]])
+  isModelTerm  <- function(variables) any(vapply(terms, function(term) length(term) == length(variables) && setequal(term, variables), logical(1)))
+  for (term in terms[lengths(terms) > 1]) {
+    lowerTerms   <- unlist(lapply(seq_len(length(term) - 1), function(k) utils::combn(term, k, simplify = FALSE)), recursive = FALSE)
+    missingTerms <- lowerTerms[!vapply(lowerTerms, isModelTerm, logical(1))]
+    if (length(missingTerms) > 0)
+      .quitAnalysis(gettextf(
+        "The Bayesian meta-regression requires the lower-order terms of each interaction. Add %1$s to the model terms of the interaction %2$s.",
+        paste(vapply(missingTerms, paste, character(1), collapse = jaspBase::interactionSymbol), collapse = ", "),
+        paste(term, collapse = jaspBase::interactionSymbol)
+      ))
+  }
 
   return()
 }

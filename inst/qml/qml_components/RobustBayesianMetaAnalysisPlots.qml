@@ -23,6 +23,7 @@ Section
 {
 	title: 		qsTr("Prior and Posterior Plots")
 	property string analysisType: "RoBMA"
+	property string publicationBiasAdjustmentValue: "none"	// set by the RoBMA form only
 	// RoBMA: Robust Bayesian Meta-Analsis
 	// BiBMA: Binomial Bayesian Meta-Analysis
 	// NoBMA: Normal Bayesian Meta-Analysis
@@ -61,7 +62,7 @@ Section
 			label:		qsTr("Weight function")
 			name:		"priorAndPosteriorPlotWeightFunction"
 			visible:	analysisType === "RoBMA"
-			enabled:	publicationBiasAdjustment.value != "none" && publicationBiasAdjustment.value != "PP"
+			enabled:	publicationBiasAdjustmentValue != "none" && publicationBiasAdjustmentValue != "PP"
 
 			CheckBox
 			{
@@ -76,7 +77,8 @@ Section
 			label:		qsTr("PET-PEESE")
 			name:		"priorAndPosteriorPlotPetPeese"
 			visible:	analysisType === "RoBMA"
-			enabled:	publicationBiasAdjustment.value != "none" && publicationBiasAdjustment.value != "original"
+			enabled:	publicationBiasAdjustmentValue != "none" && publicationBiasAdjustmentValue != "original" && sectionModel.effectSizeModelTermsCount == 0
+			info:		qsTr("Plot the PET-PEESE regression lines. Unavailable for meta-regression.")
 		}
 	}
 
@@ -89,6 +91,7 @@ Section
 			name:		"priorAndPosteriorPlotType"
 			title:		qsTr("Type")
 			columns:	1
+			info:		qsTr("Plot the model-averaged posterior distributions or the conditional posterior distributions assuming the presence of the corresponding component. The weight function and PET-PEESE plots always show the model-averaged posterior distribution.")
 
 			RadioButton
 			{

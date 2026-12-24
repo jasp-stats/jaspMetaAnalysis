@@ -41,7 +41,7 @@ Form
 	"- Bartoš F, Maier M, Wagenmakers EJ (2026). “Robust Bayesian multilevel meta-analysis: Adjusting for publication bias in the presence of dependent effect sizes”  _Behavior Research Methods 58_(165) https://doi.org/10.3758/s13428-026-03023-y\n" +
 	"- Maier M, Bartoš F, Wagenmakers EJ (2023). “Robust Bayesian meta-analysis: Addressing publication bias with model-averaging.” _Psychological Methods, 28_(1), 107–122. https://doi.org/10.1037/met0000405\n" +
 	"- van Erp S, Verhagen J, Grasman RP, Wagenmakers EJ (2017). “Estimates of between-study heterogeneity for 705 meta-analyses reported in Psychological Bulletin from 1990–2013.” _Journal of Open Psychology Data, 5_(1), 1–5. https://doi.org/10.5334/jopd.33\n" +
-	"- Bartoš F, Maier M, (2025) _RoBMA: An R package for robust Bayesian meta-analyses_. R package version 3.5.0 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
+	"- Bartoš F, Maier M, (2026) _RoBMA: Robust Bayesian meta-analyses_. R package version 5.0.0 Available at: <https://CRAN.R-project.org/package=RoBMA>.\n" +
 	"## " + qsTr("R Packages") + "\n" +
 	"- RoBMA"
 
@@ -85,9 +85,7 @@ Form
 				{ label: qsTr("Fisher's z"),					value: "fishersZ",		info: qsTr("Fisher's z transformation of correlation coefficients")},
 				{ label: qsTr("Log odds ratio"),				value: "logOR",			info: qsTr("Log odds ratio")},
 				{ label: qsTr("Log risk ratio"),				value: "logRR",			info: qsTr("Log risk ratio")},
-				{ label: qsTr("Log hazard ratio"),				value: "logHR",			info: qsTr("Log hazard ratio")},
-				{ label: qsTr("Risk difference"),				value: "RD",			info: qsTr("Risk difference")},
-				{ label: qsTr("General"),						value: "general",		info: qsTr("General effect size that does not correspond to any of the measures above. Please, be careful when specifying the prior distributions as no sensible defaults are available.")}
+				{ label: qsTr("Log hazard ratio"),				value: "logHR",			info: qsTr("Log hazard ratio")}
 			]
 		}
 
@@ -176,20 +174,16 @@ Form
 			id:			priorDistributionsEffectSizeAndHeterogeneity
 			label:		qsTr("Effect size and heterogeneity")
 			info:		qsTr("Specify the type of prior distributions for the effect size and heterogeneity.")
-			values: 
-				if (effectSizeMeasure.value === "SMD" || effectSizeMeasure.value === "fishersZ" || effectSizeMeasure.value === "logOR")
+			values:
+				if (effectSizeMeasure.value === "SMD" || effectSizeMeasure.value === "logOR" || effectSizeMeasure.value === "logRR" || effectSizeMeasure.value === "logHR")
 					[
-						{ label: qsTr("Default"),		value: "default",		info: qsTr("Use default prior distributions for the effect size and heterogeneity based on Bartoš et al. (2022).")},
-						{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2021)")},
+						{ label: qsTr("Default"),		value: "default",		info: qsTr("Use the default prior distributions of the RoBMA R package for the effect size, heterogeneity, and moderators. The prior distributions are scaled according to the unit information standard deviation of the effect size measure.")},
+						{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2021, 2023).")},
 						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
 					]
-				else if (effectSizeMeasure.value === "logRR" || effectSizeMeasure.value === "logHR" || effectSizeMeasure.value === "RD")
+				else
 					[
-						{ label: qsTr("Medicine"),		value: "medicine",		info: qsTr("Use prior distributions based on the Cochrane Database of Systematic Reviews developed by Bartoš et al. (2023).")},
-						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
-					]
-				else 
-					[
+						{ label: qsTr("Default"),		value: "default",		info: qsTr("Use the default prior distributions of the RoBMA R package for the effect size, heterogeneity, and moderators. The prior distributions are scaled according to the unit information standard deviation of the effect size measure.")},
 						{ label: qsTr("Custom"),		value: "custom",		info: qsTr("Use custom prior distributions. This option allows you to specify a custom model ensemble for the effect size and heterogeneity prior distributions.")}
 					]
 		}
@@ -217,7 +211,8 @@ Form
 			label:		qsTr("Publication bias adjustment")
 			info:		qsTr("Publication bias adjustment method. The default is the RoBMA-PSMA method (combination of 6 weight functions and PET-PEESE).")
 			startValue:	"PSMA"
-			values: [
+			values:
+			[
 				{ label: qsTr("RoBMA-PSMA"),		value: "PSMA",		info: qsTr("RoBMA-PSMA method (combination of 6 weight functions and PET-PEESE) as described in Bartoš et al. (2022). This is the recommended method.")},
 				{ label: qsTr("RoBMA-PP"),			value: "PP",		info: qsTr("RoBMA PET-PEESE method. A simplification of the RoBMA-PSMA method that uses only the PET-PEESE weight function.")},
 				{ label: qsTr("RoBMA-original"),	value: "original",	info: qsTr("Original RoBMA method (combination of 2 weight functions) as described in Maier et al. (2023).")},
@@ -230,7 +225,7 @@ Form
 		{
 			name:		"modelExpectedDirectionOfTheEffect"
 			label:		qsTr("Expected direction of the effect")
-			enabled:	modelEnsembleTestPublicationBias.checked
+			enabled:	publicationBiasAdjustment.value !== "none"
 			info:		qsTr("The expected direction of the effect. This setting is important for the publication bias adjustment (one-sided selection models specify different publication probabilities for estimates in the expected vs. unexpected direction and PET-PEESE is bounded to adjust in the expected direction). The default is 'Positive'.")
 			startValue:	"detect"
 			values: [
@@ -283,20 +278,14 @@ Form
 			analysisType:			"normal"
 		}
 
-		// moderation (continuous) prior
-		MA.RobustBayesianMetaAnalysisPriorsContinuousModerators
+		// moderation prior
+		MA.RobustBayesianMetaAnalysisPriorsModerators
 		{
+			id:						priorsModeratorsAlternative
 			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0
 			Layout.preferredWidth:	parent.width
 			componentType:			"alternative"
-		}
-
-		// moderation (factor) prior
-		MA.RobustBayesianMetaAnalysisPriorsFactorModerators
-		{
-			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0
-			Layout.preferredWidth:	parent.width
-			componentType:			"alternative"
+			predictorsList:			predictors
 		}
 
 		// bias priors
@@ -343,20 +332,14 @@ Form
 			analysisType:			"normal"
 		}
 
-		// moderation (continuous) prior
-		MA.RobustBayesianMetaAnalysisPriorsContinuousModerators
+		// moderation prior
+		MA.RobustBayesianMetaAnalysisPriorsModerators
 		{
 			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0 && bayesianModelAveragingModerations.checked
 			Layout.preferredWidth:	parent.width
 			componentType:			"null"
-		}
-
-		// moderation (factor) prior
-		MA.RobustBayesianMetaAnalysisPriorsFactorModerators
-		{
-			visible:				priorDistributionsEffectSizeAndHeterogeneity.value === "custom" && predictors.count > 0 && bayesianModelAveragingModerations.checked
-			Layout.preferredWidth:	parent.width
-			componentType:			"null"
+			alternativeList:		priorsModeratorsAlternative.priorsList
+			predictorsList:			predictors
 		}
 
 		// bias priors
@@ -389,6 +372,8 @@ Form
 	{
 		id:				sectionInference
 		analysisType:	"RoBMA"
+		effectSizeMeasureValue:	effectSizeMeasure.value
+		publicationBiasAdjustmentValue:	publicationBiasAdjustment.value
 	}
 
 	//// Inference Section ////
@@ -401,6 +386,7 @@ Form
 	MA.RobustBayesianMetaAnalysisPlots
 	{
 		analysisType:	"RoBMA"
+		publicationBiasAdjustmentValue:	publicationBiasAdjustment.value
 	}
 
 	//// Forest Plots Section ////
@@ -429,6 +415,7 @@ Form
 	MA.RobustBayesianMetaAnalysisDiagnostics
 	{
 		analysisType:	"RoBMA"
+		publicationBiasAdjustmentValue:	publicationBiasAdjustment.value
 	}
 
 	//// Advanced section for prior model probabilities sampling settings ////

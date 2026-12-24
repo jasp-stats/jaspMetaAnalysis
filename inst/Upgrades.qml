@@ -744,6 +744,246 @@ Upgrades
 		ChangeRename { condition: function(options) { return options["forestPlotRelativeSizeMiddlePanel"] !== undefined && options["forestPlotSizePlotArea"] === undefined; }; from: "forestPlotRelativeSizeMiddlePanel"; to: "forestPlotSizePlotArea" }
 		ChangeRename { condition: function(options) { return options["forestPlotRelativeSizeRightPanel"] !== undefined && options["forestPlotSizeRightPanel"] === undefined; }; from: "forestPlotRelativeSizeRightPanel"; to: "forestPlotSizeRightPanel" }
 	}
+
+	Upgrade
+	{
+		functionName:	"BayesianBinomialMetaAnalysis"
+		fromVersion:	"0.99.1.2"
+		toVersion:		"0.99.1.3"
+
+		// RoBMA 4 places a single base-rate prior distribution on the midpoint of the two group probabilities instead of the null and alternative baseline
+		// prior distributions of RoBMA 3, the baseline prior distributions are replaced by the RoBMA default Beta(1, 1) base-rate prior distribution
+		// (the non-default case first: each change sees the options modified by the previous ones)
+		ChangeJS
+		{
+			condition:	function(options)
+			{
+				// RoBMA 3 default: a Beta(1, 1) null baseline prior distribution without an alternative
+				if (options["priorsBaselineNull"] === undefined)
+					return false;
+				var rows			= function(list) { return list === undefined ? [] : (Array.isArray(list) ? list : (list["value"] === undefined ? [] : list["value"])); };
+				var alternative		= rows(options["priorsBaseline"]);
+				var nullPriors		= rows(options["priorsBaselineNull"]);
+				var isDefault		= alternative.length === 0 && nullPriors.length === 1 && nullPriors[0]["type"] === "beta" && Number(nullPriors[0]["alpha"]) === 1 && Number(nullPriors[0]["beta"]) === 1 &&
+									  Number(nullPriors[0]["truncationLower"]) === 0 && Number(nullPriors[0]["truncationUpper"]) === 1;
+				return !isDefault;
+			}
+			name:		"priorsBaseline"
+			msg:		qsTr("The baseline prior distributions were replaced by the default Beta(1, 1) prior distribution for the base rate, which is now specified for the midpoint of the two group probabilities.")
+			jsFunction:	function(options) { return [{ "name": "#", "type": "beta", "alpha": "1", "beta": "1", "truncationLower": "0", "truncationUpper": "1" }]; }
+		}
+		ChangeJS
+		{
+			condition:	function(options)
+			{
+				// RoBMA 3 default: a Beta(1, 1) null baseline prior distribution without an alternative
+				if (options["priorsBaselineNull"] === undefined)
+					return false;
+				var rows			= function(list) { return list === undefined ? [] : (Array.isArray(list) ? list : (list["value"] === undefined ? [] : list["value"])); };
+				var alternative		= rows(options["priorsBaseline"]);
+				var nullPriors		= rows(options["priorsBaselineNull"]);
+				var isDefault		= alternative.length === 0 && nullPriors.length === 1 && nullPriors[0]["type"] === "beta" && Number(nullPriors[0]["alpha"]) === 1 && Number(nullPriors[0]["beta"]) === 1 &&
+									  Number(nullPriors[0]["truncationLower"]) === 0 && Number(nullPriors[0]["truncationUpper"]) === 1;
+				return isDefault;
+			}
+			name:		"priorsBaseline"
+			jsFunction:	function(options) { return [{ "name": "#", "type": "beta", "alpha": "1", "beta": "1", "truncationLower": "0", "truncationUpper": "1" }]; }
+		}
+		ChangeRemove { condition: function(options) { return options["priorsBaselineNull"] !== undefined; }; name: "priorsBaselineNull" }
+
+		// the continuous and factor moderator prior distributions are specified in one list (which also contains interaction terms)
+		ChangeJS
+		{
+			condition:		function(options) { return options["priorsModeratorsContinuous"] !== undefined || options["priorsModeratorsFactor"] !== undefined; }
+			name:			"priorsModerators"
+			isNewOption:	true
+			jsFunction:		function(options)
+			{
+				var lists = [options["priorsModeratorsContinuous"], options["priorsModeratorsFactor"]];
+				var value = [], types = [], keyed = false;
+				for (var i = 0; i < lists.length; i++)
+				{
+					var list = lists[i];
+					if (list === undefined)
+						continue;
+					if (Array.isArray(list))
+					{
+						value = value.concat(list);
+						continue;
+					}
+					keyed = true;
+					value = value.concat(list["value"] === undefined ? [] : list["value"]);
+					types = types.concat(list["types"] === undefined ? [] : list["types"]);
+				}
+				return keyed ? { "optionKey": "value", "types": types, "value": value } : value;
+			}
+		}
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsContinuous"] !== undefined; }; name: "priorsModeratorsContinuous" }
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsFactor"] !== undefined; }; name: "priorsModeratorsFactor" }
+		ChangeJS
+		{
+			condition:		function(options) { return options["priorsModeratorsContinuousNull"] !== undefined || options["priorsModeratorsFactorNull"] !== undefined; }
+			name:			"priorsModeratorsNull"
+			isNewOption:	true
+			jsFunction:		function(options)
+			{
+				var lists = [options["priorsModeratorsContinuousNull"], options["priorsModeratorsFactorNull"]];
+				var value = [], types = [], keyed = false;
+				for (var i = 0; i < lists.length; i++)
+				{
+					var list = lists[i];
+					if (list === undefined)
+						continue;
+					if (Array.isArray(list))
+					{
+						value = value.concat(list);
+						continue;
+					}
+					keyed = true;
+					value = value.concat(list["value"] === undefined ? [] : list["value"]);
+					types = types.concat(list["types"] === undefined ? [] : list["types"]);
+				}
+				return keyed ? { "optionKey": "value", "types": types, "value": value } : value;
+			}
+		}
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsContinuousNull"] !== undefined; }; name: "priorsModeratorsContinuousNull" }
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsFactorNull"] !== undefined; }; name: "priorsModeratorsFactorNull" }
+	}
+
+	Upgrade
+	{
+		functionName:	"RobustBayesianMetaAnalysis"
+		fromVersion:	"0.99.1.2"
+		toVersion:		"0.99.1.3"
+
+		// risk differences and general effect sizes are no longer available in the robust Bayesian meta-analysis
+		ChangeIncompatible
+		{
+			condition:	function(options) { return options["effectSizeMeasure"] === "RD" || options["effectSizeMeasure"] === "general"; }
+			msg:		qsTr("Results of this analysis cannot be updated. The robust Bayesian meta-analysis no longer supports risk differences and general effect sizes. Please, redo the analysis with the Bayesian meta-analysis, or use the Meta-Analysis module 0.99.1 to rerun or edit the analysis.")
+		}
+
+		// the continuous and factor moderator prior distributions are specified in one list (which also contains interaction terms)
+		ChangeJS
+		{
+			condition:		function(options) { return options["priorsModeratorsContinuous"] !== undefined || options["priorsModeratorsFactor"] !== undefined; }
+			name:			"priorsModerators"
+			isNewOption:	true
+			jsFunction:		function(options)
+			{
+				var lists = [options["priorsModeratorsContinuous"], options["priorsModeratorsFactor"]];
+				var value = [], types = [], keyed = false;
+				for (var i = 0; i < lists.length; i++)
+				{
+					var list = lists[i];
+					if (list === undefined)
+						continue;
+					if (Array.isArray(list))
+					{
+						value = value.concat(list);
+						continue;
+					}
+					keyed = true;
+					value = value.concat(list["value"] === undefined ? [] : list["value"]);
+					types = types.concat(list["types"] === undefined ? [] : list["types"]);
+				}
+				return keyed ? { "optionKey": "value", "types": types, "value": value } : value;
+			}
+		}
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsContinuous"] !== undefined; }; name: "priorsModeratorsContinuous" }
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsFactor"] !== undefined; }; name: "priorsModeratorsFactor" }
+		ChangeJS
+		{
+			condition:		function(options) { return options["priorsModeratorsContinuousNull"] !== undefined || options["priorsModeratorsFactorNull"] !== undefined; }
+			name:			"priorsModeratorsNull"
+			isNewOption:	true
+			jsFunction:		function(options)
+			{
+				var lists = [options["priorsModeratorsContinuousNull"], options["priorsModeratorsFactorNull"]];
+				var value = [], types = [], keyed = false;
+				for (var i = 0; i < lists.length; i++)
+				{
+					var list = lists[i];
+					if (list === undefined)
+						continue;
+					if (Array.isArray(list))
+					{
+						value = value.concat(list);
+						continue;
+					}
+					keyed = true;
+					value = value.concat(list["value"] === undefined ? [] : list["value"]);
+					types = types.concat(list["types"] === undefined ? [] : list["types"]);
+				}
+				return keyed ? { "optionKey": "value", "types": types, "value": value } : value;
+			}
+		}
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsContinuousNull"] !== undefined; }; name: "priorsModeratorsContinuousNull" }
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsFactorNull"] !== undefined; }; name: "priorsModeratorsFactorNull" }
+	}
+
+	Upgrade
+	{
+		functionName:	"BayesianMetaAnalysis"
+		fromVersion:	"0.99.1.2"
+		toVersion:		"0.99.1.3"
+
+		// the continuous and factor moderator prior distributions are specified in one list (which also contains interaction terms)
+		ChangeJS
+		{
+			condition:		function(options) { return options["priorsModeratorsContinuous"] !== undefined || options["priorsModeratorsFactor"] !== undefined; }
+			name:			"priorsModerators"
+			isNewOption:	true
+			jsFunction:		function(options)
+			{
+				var lists = [options["priorsModeratorsContinuous"], options["priorsModeratorsFactor"]];
+				var value = [], types = [], keyed = false;
+				for (var i = 0; i < lists.length; i++)
+				{
+					var list = lists[i];
+					if (list === undefined)
+						continue;
+					if (Array.isArray(list))
+					{
+						value = value.concat(list);
+						continue;
+					}
+					keyed = true;
+					value = value.concat(list["value"] === undefined ? [] : list["value"]);
+					types = types.concat(list["types"] === undefined ? [] : list["types"]);
+				}
+				return keyed ? { "optionKey": "value", "types": types, "value": value } : value;
+			}
+		}
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsContinuous"] !== undefined; }; name: "priorsModeratorsContinuous" }
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsFactor"] !== undefined; }; name: "priorsModeratorsFactor" }
+		ChangeJS
+		{
+			condition:		function(options) { return options["priorsModeratorsContinuousNull"] !== undefined || options["priorsModeratorsFactorNull"] !== undefined; }
+			name:			"priorsModeratorsNull"
+			isNewOption:	true
+			jsFunction:		function(options)
+			{
+				var lists = [options["priorsModeratorsContinuousNull"], options["priorsModeratorsFactorNull"]];
+				var value = [], types = [], keyed = false;
+				for (var i = 0; i < lists.length; i++)
+				{
+					var list = lists[i];
+					if (list === undefined)
+						continue;
+					if (Array.isArray(list))
+					{
+						value = value.concat(list);
+						continue;
+					}
+					keyed = true;
+					value = value.concat(list["value"] === undefined ? [] : list["value"]);
+					types = types.concat(list["types"] === undefined ? [] : list["types"]);
+				}
+				return keyed ? { "optionKey": "value", "types": types, "value": value } : value;
+			}
+		}
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsContinuousNull"] !== undefined; }; name: "priorsModeratorsContinuousNull" }
+		ChangeRemove { condition: function(options) { return options["priorsModeratorsFactorNull"] !== undefined; }; name: "priorsModeratorsFactorNull" }
+	}
 }
-
-

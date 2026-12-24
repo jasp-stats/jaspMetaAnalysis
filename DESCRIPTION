@@ -1,7 +1,7 @@
 Package: jaspMetaAnalysis
 Type: Package
 Title: Meta-Analysis Module for JASP
-Version: 0.99.1.2
+Version: 0.99.1.4
 Date: 2022-10-05
 Author: JASP Team
 Website: jasp-stats.org
@@ -29,8 +29,9 @@ Imports:
   stringr,
   tibble,
   tidyr,
-  BayesTools,
-  RoBMA (>= 3.5.0),
+  BayesTools (>= 0.5.0),
+  RoBMA (>= 5.0.0),
+  runjags,
   metamisc (>= 0.2.5),
   ggmcmc,
   pema,

@@ -28,7 +28,7 @@ DropDown
 	fieldWidth:				150 * preferencesModel.uiScale
 	property string effectSizeMeasure:	"SMD"
 	values: 
-		if (effectSizeMeasure === "SMD" || effectSizeMeasure === "fishersZ")
+		if (effectSizeMeasure === "SMD")
 		[
 			{ label: qsTr("General"), value: "general" },
 			{ label: qsTr("Acute Respiratory Infections"), value: "acuteRespiratoryInfections" },
@@ -88,10 +88,6 @@ DropDown
 			{ label: qsTr("Bone, Joint and Muscle Trauma"), value: "boneJointAndMuscleTrauma" },
 			{ label: qsTr("Breast Cancer"), value: "breastCancer" },
 		//	{ label: qsTr("Childhood Cancer"), value: "childhoodCancer" }, // (there) is no heterogeneity prior distribution for this subfield
-			{ label: qsTr("Chronic Pain"), value: "chronicPain" },
-			{ label: qsTr("Cirrhosis and Liver Transplantation"), value: "cirrhosisAndLiverTransplantation" },
-			{ label: qsTr("Cognitive Impairment and Dementia"), value: "cognitiveImpairmentAndDementia" },
-			{ label: qsTr("Colorectal Cancer"), value: "colorectalCancer" },
 			{ label: qsTr("Colorectal"), value: "colorectal" },
 			{ label: qsTr("Common Mental Disorders"), value: "commonMentalDisorders" },
 			{ label: qsTr("Consumers and Communication"), value: "consumersAndCommunication" },
@@ -139,7 +135,7 @@ DropDown
 			{ label: qsTr("Work"), value: "work" },
 			{ label: qsTr("Wounds"), value: "wounds" }
 		]
-		else if (effectSizeMeasure === "logHR")
+		else // log hazard ratios (and measures without informed prior distributions, so that the hidden drop-down never falls back to the data columns)
 		[
 			{ label: qsTr("General"), value: "general" }
 		]

@@ -2448,6 +2448,20 @@
         "xml2"
       ]
     },
+    "runjags": {
+      "Package": "runjags",
+      "Version": "2.3.1-1",
+      "Source": "Repository",
+      "Requirements": [
+        "coda",
+        "lattice",
+        "parallel",
+        "R",
+        "rjags",
+        "stats",
+        "utils"
+      ]
+    },
     "sandwich": {
       "Package": "sandwich",
       "Version": "3.1-3",

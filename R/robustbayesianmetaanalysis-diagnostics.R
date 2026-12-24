@@ -1,6 +1,6 @@
 # Robust Bayesian meta-analysis diagnostics.
 #
-# Builds diagnostic tables, plots, waiting states, and plot storage.
+# Builds the MCMC diagnostics table and plots, waiting states, and plot storage.
 
 .robmaDiagnosticsTable                   <- function(jaspResults, options) {
 
@@ -16,7 +16,7 @@
   if (is.null(fit) || (length(fit) == 1 && jaspBase::isTryError(fit[[1]])))
     return()
 
-  # create individual plots for each subgroup
+  # create individual tables for each subgroup
   if (options[["subgroup"]] == "") {
 
     tempTable       <- .robmaDiagnosticsTableFun(fit = fit[[1]], options = options)
@@ -57,15 +57,25 @@
 
   # stop on error
   if (jaspBase::isTryError(fit)) {
+    tempTable$setError(.maTryCleanErrorMessages(fit))
     return(tempTable)
   }
 
-  diagnosticsSummary     <- data.frame(summary(fit, type = "diagnostics")[["estimates"]])
-  diagnosticsSummary$par <- rownames(diagnosticsSummary)
-  diagnosticsSummary     <- diagnosticsSummary[,c("par", "MCMC_error", "MCMC_SD_error", "ESS", "R_hat")]
-  diagnosticsSummary$ESS <- round(diagnosticsSummary$ESS)
+  # the summary tables contain the MCMC diagnostics of the reported parameters
+  fitSummary         <- summary(fit, include_mcmc_diagnostics = TRUE)
+  diagnosticsSummary <- do.call(rbind, lapply(c("estimates", "estimates_mods", "estimates_bias"), function(table) {
+    if (length(fitSummary[[table]]) == 0 || nrow(fitSummary[[table]]) == 0)
+      return(NULL)
+    data.frame(
+      par           = rownames(fitSummary[[table]]),
+      MCMC_error    = fitSummary[[table]][["MCMC_error"]],
+      MCMC_SD_error = fitSummary[[table]][["MCMC_SD_error"]],
+      ESS           = round(fitSummary[[table]][["ESS"]]),
+      R_hat         = fitSummary[[table]][["R_hat"]]
+    )
+  }))
+  diagnosticsSummary[["par"]] <- .robmaVariableNames(diagnosticsSummary[["par"]], options)
 
-  # obtain residual funnel plot
   tempTable$setData(diagnosticsSummary)
 
   return(tempTable)
@@ -84,7 +94,7 @@
 
   # dispatch options
   if (parameter == "pooledEffect") {
-    tempTitle        <- if (.maIsMetaregression(options)) gettext("Adjusted Effect") else gettext("Pooled Effect")
+    tempTitle        <- if (.maIsMetaregression(options)) .robmaComponentNames("effect", options) else gettext("Pooled Effect")
     tempPosition     <- 2
     tempFunction     <- .robmaDiagnosticsPlotFun
     tempDependencies <- "mcmcDiagnosticsPlotEffectSize"
@@ -100,7 +110,7 @@
     tempPosition     <- 4
     tempFunction     <- .robmaDiagnosticsPlotModerationFun
     tempDependencies <- "mcmcDiagnosticsPlotModeration"
-    fit              <- list(fit) # trick to forward the fit to a futher dispatch later
+    fit              <- list(fit) # trick to forward the fit to a further dispatch later
   } else if (parameter == "weights") {
     tempTitle        <- gettext("Weights")
     tempPosition     <- 5
@@ -121,7 +131,6 @@
     parameter        <- "PEESE"
   }
 
-
   # create individual plots for each subgroup
   if (options[["subgroup"]] == "" || parameter == "moderation") {
 
@@ -130,16 +139,12 @@
 
   } else {
 
-    # create the output container
-    tempContainerBlock       <- createJaspContainer()
-    tempContainerBlock$title <- tempTitle
-    tempContainerBlock$dependOn(tempDependencies)
-    tempContainerBlock$position <- tempPosition
-    diagnosticsContainer[[parameter]] <- tempContainerBlock
+    # the existing containers are reused so that only the missing plot types are added
+    tempContainerBlock <- .robmaExtractDiagnosticsSubContainer(diagnosticsContainer, parameter, tempTitle, tempPosition, tempDependencies)
 
     for (i in seq_along(fit)) {
 
-      tempContainer <- .robmaExtractDiagnosticsSubContainer(tempContainerBlock, names(fit)[i], gettextf("Subgroup: %1$s", attr(fit[[i]], "subgroup")), i, "")
+      tempContainer <- .robmaExtractDiagnosticsSubContainer(tempContainerBlock, names(fit)[i], gettextf("Subgroup: %1$s", attr(fit[[i]], "subgroup")), i, NULL)
       do.call(tempFunction, list(container = tempContainer, options = options, fit = fit[[i]], parameter = parameter))
 
     }
@@ -160,39 +165,36 @@
     return()
   }
 
-  .robmaDiagnosticsStorePlot(container, options, fit, parameter, "chains",          gettext("Trace Plot"),           1, "mcmcDiagnosticsPlotTypeTrace")
+  .robmaDiagnosticsStorePlot(container, options, fit, parameter, "trace",           gettext("Trace Plot"),           1, "mcmcDiagnosticsPlotTypeTrace")
   .robmaDiagnosticsStorePlot(container, options, fit, parameter, "autocorrelation", gettext("Autocorrelation Plot"), 2, "mcmcDiagnosticsPlotTypeAutocorrelation")
-  .robmaDiagnosticsStorePlot(container, options, fit, parameter, "densityPlot",     gettext("Density Plot"),         3, "mcmcDiagnosticsPlotTypePosteriorSamplesDensity")
+  .robmaDiagnosticsStorePlot(container, options, fit, parameter, "density",         gettext("Density Plot"),         3, "mcmcDiagnosticsPlotTypePosteriorSamplesDensity")
 
   return()
 }
 
 .robmaDiagnosticsPlotModerationFun       <- function(container, options, fit, parameter) {
 
-  moderators <- unlist(options[["effectSizeModelTerms"]])
+  moderators <- .robmaModeratorTerms(options)
 
   for (j in seq_along(moderators)) {
 
-    parameter <- moderators[j]
+    moderator <- moderators[j]
+    title     <- .maVariableNames(moderator, options[["predictors"]])
 
     # create individual plots for each subgroup
-    if (options[["subgroup"]] == "" || parameter == "moderation") {
+    if (options[["subgroup"]] == "") {
 
-      tempContainer <- .robmaExtractDiagnosticsSubContainer(container, parameter, parameter, 1, "")
-      do.call(.robmaDiagnosticsPlotFun, list(container = tempContainer, options = options, fit = fit[[1]], parameter = parameter))
+      tempContainer <- .robmaExtractDiagnosticsSubContainer(container, moderator, title, j, NULL)
+      .robmaDiagnosticsPlotFun(container = tempContainer, options = options, fit = fit[[1]], parameter = moderator)
 
     } else {
 
-      # create the output container
-      tempContainerBlock       <- createJaspContainer()
-      tempContainerBlock$title <- parameter
-      tempContainerBlock$position <- 3
-      container[[parameter]] <- tempContainerBlock
+      tempContainerBlock <- .robmaExtractDiagnosticsSubContainer(container, moderator, title, j, NULL)
 
       for (i in seq_along(fit)) {
 
-        tempContainer <- .robmaExtractDiagnosticsSubContainer(tempContainerBlock, names(fit)[i], gettextf("Subgroup: %1$s", attr(fit[[i]], "subgroup")), i, "")
-        do.call(.robmaDiagnosticsPlotFun, list(container = tempContainer, options = options, fit = fit[[i]], parameter = parameter))
+        tempContainer <- .robmaExtractDiagnosticsSubContainer(tempContainerBlock, names(fit)[i], gettextf("Subgroup: %1$s", attr(fit[[i]], "subgroup")), i, NULL)
+        .robmaDiagnosticsPlotFun(container = tempContainer, options = options, fit = fit[[i]], parameter = moderator)
 
       }
 
@@ -207,26 +209,33 @@
   if (!(options[[dependency]] && is.null(container[[type]])))
     return()
 
-  tempPlot <- RoBMA::diagnostics(
+  tempPlot <- try(RoBMA::plot_diagnostic(
     fit,
-    parameter     = parameter,
-    type          = type,
-    plot_type     = "ggplot"
-  )
+    parameter = parameter,
+    type      = type,
+    plot_type = "ggplot"
+  ))
 
   # add them to the container
-  if (!ggplot2::is.ggplot(tempPlot)) {
+  if (jaspBase::isTryError(tempPlot)) {
+
+    subplot <- createJaspPlot(title = title, width = 320, height = 250)
+    subplot$position <- position
+    subplot$dependOn(dependency)
+    subplot$setError(.maTryCleanErrorMessages(tempPlot))
+    container[[type]] <- subplot
+
+  } else if (!ggplot2::is.ggplot(tempPlot)) {
 
     subcontainer <- createJaspContainer(title = title)
     subcontainer$position <- position
     subcontainer$dependOn(dependency)
     container[[type]] <- subcontainer
 
-    for (i in 1:length(tempPlot)) {
+    for (i in seq_along(tempPlot)) {
 
       subplot <- createJaspPlot(width = 320, height = 250)
       subplot$position <- i
-      subplot$dependOn(dependency)
       subplot$plotObject <- tempPlot[[i]] + ggplot2::labs(title = "") + jaspGraphs::geom_rangeframe(sides = "bl") + jaspGraphs::themeJaspRaw()
       subcontainer[[paste0(type, i)]] <- subplot
 

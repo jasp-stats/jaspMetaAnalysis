@@ -27,11 +27,7 @@ ColumnLayout
 
 	Label
 	{
-		text:	switch (componentType) 
-		{
-			case "priorsBaseline":				qsTr("Baseline"); break;
-			case "priorsBaselineNull":			qsTr("Baseline (null)"); break;
-		}
+		text:					qsTr("Base rate")
 		Layout.preferredHeight:	20 * preferencesModel.uiScale
 	}
 
@@ -40,18 +36,17 @@ ColumnLayout
 		Label { text: qsTr("Distribution"); Layout.preferredWidth: 140 * preferencesModel.uiScale; Layout.leftMargin: 5 * preferencesModel.uiScale}
 		Label { text: qsTr("Parameters");	Layout.preferredWidth: 155 * preferencesModel.uiScale }
 		Label { text: qsTr("Truncation");	Layout.preferredWidth: 150 * preferencesModel.uiScale }
-		Label { text: qsTr("Prior weights") }
 	}
 
+	// the base rate (midpoint event probability of each estimate) has a single prior distribution shared by all models
 	ComponentsList
 	{
 		name:					componentType
 		optionKey:				"name"
-		defaultValues:			switch (componentType) 		
-		{
-			case "priorsBaseline":				[]; break;
-			case "priorsBaselineNull":			[{"type": "beta", "alpha": "1", "beta": "1"}]; break;
-		}
+		minimumItems:			1
+		maximumItems:			1
+		defaultValues:			[{"type": "beta", "alpha": "1", "beta": "1"}]
+		info:					qsTr("Prior distribution for the base rate, i.e., the midpoint event probability of each estimate, shared by all models.")
 		rowComponent: 			RowLayout
 		{
 			Row
@@ -131,18 +126,6 @@ ColumnLayout
 					useExternalBorder:	false
 					showBorder:			true
 				}
-			}
-
-			FormulaField
-			{
-				label: 				qsTr("Weight")
-				name: 				"priorWeight"
-				value:				"1"
-				min: 				0
-				inclusive: 			JASP.None
-				fieldWidth:			40 * preferencesModel.uiScale
-				useExternalBorder:	false
-				showBorder:			true
 			}
 		}
 	}
