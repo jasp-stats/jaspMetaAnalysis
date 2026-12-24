@@ -26,6 +26,8 @@ Section
 	info: qsTr("Options for summarizing the meta-analytic results.")
 
 	property string analysisType: "RoBMA"
+	property string effectSizeMeasureValue: "general"
+	property string publicationBiasAdjustmentValue: "none"	// set by the RoBMA form only
 	property string transformEffectSizeValue: transformEffectSizeDropdown.value
 	// RoBMA: Robust Bayesian Meta-Analsis
 	// BiBMA: Binomial Bayesian Meta-Analysis
@@ -139,19 +141,11 @@ Section
 			id:				transformEffectSizeDropdown
 			name:			"transformEffectSize"
 			label:			qsTr("Transform effect size")
-			enabled:		effectSizeMeasure.value !== "RD"
+			enabled:		effectSizeMeasureValue !== "RD"
 			setLabelAbove:	true
 			info: qsTr("Select a transformation to apply to the effect size estimates in the output. This transformation applies to the 'Meta-Analytic Estimates Table', 'Estimated Marginal Means Table', 'Forest Plot', and  the 'Bubble Plot'. The 'Meta-Regression Coeffient Estimates' are not transformed.")
 			values:		
-				if (analysisType === "BiBMA") // treat as: effectSizeMeasure.value === "logOR"
-				[
-					{ label: qsTr("None")								, value: "none"							},  // NULL
-					{ label: qsTr("Exponential")						, value: "exponential"					},  // exp
-					{ label: qsTr("Log odds to proportions")			, value: "logOddsToProportions"			},  // transf.logit
-					{ label: qsTr("Log odds to SMD (normal)")			, value: "logOddsToSmdNormal"			},  // transf.lnortod.norm
-					{ label: qsTr("Log odds to SMD (logistic)")			, value: "logOddsToSmdLogistic"			}   // transf.lnortod.logis
-				]	
-				else if (effectSizeMeasure.value === "SMD")
+				if (effectSizeMeasureValue === "SMD")
 				[
 					{ label: qsTr("None")								, value: "none"							},  // NULL				
 					{ label: qsTr("SMD to log odds (normal)")			, value: "smdToLogOddsNormal"			},  // transf.dtolnor.norm
@@ -161,13 +155,13 @@ Section
 					{ label: qsTr("SMD to Cohen's U₃")					, value: "smdToCohensU3"				},  // transf.dtou3
 					{ label: qsTr("SMD to CLES, Pr(superiority)")		, value: "smdToCles"					}  // transf.dtocles
 				]
-				else if (effectSizeMeasure.value === "fishersZ")	
+				else if (effectSizeMeasureValue === "fishersZ")	
 				[
 					{ label: qsTr("Fisher's z to r")					, value: "fishersZToCorrelation"		},  // transf.ztor
 					{ label: qsTr("None")								, value: "none"							},  // NULL				
 					{ label: qsTr("Z to R²")							, value: "zToR2"						} 	// transf.ztor2
 				]
-				else if (effectSizeMeasure.value === "logOR")
+				else if (effectSizeMeasureValue === "logOR")
 				[
 					{ label: qsTr("None")								, value: "none"							},  // NULL
 					{ label: qsTr("Exponential")						, value: "exponential"					},  // exp
@@ -175,12 +169,12 @@ Section
 					{ label: qsTr("Log odds to SMD (normal)")			, value: "logOddsToSmdNormal"			},  // transf.lnortod.norm
 					{ label: qsTr("Log odds to SMD (logistic)")			, value: "logOddsToSmdLogistic"			}   // transf.lnortod.logis
 				]
-				else if (effectSizeMeasure.value === "logRR" || effectSizeMeasure.value === "logHR" )
+				else if (effectSizeMeasureValue === "logRR" || effectSizeMeasureValue === "logHR" )
 				[
 					{ label: qsTr("None")								, value: "none"							},  // NULL
 					{ label: qsTr("Exponential")						, value: "exponential"					}  // exp
 				]
-				else if (effectSizeMeasure.value === "RD")
+				else if (effectSizeMeasureValue === "RD")
 				[
 					{ label: qsTr("None")								, value: "none"							}  // NULL
 				]
@@ -209,13 +203,13 @@ Section
 	Group
 	{
 		title:		qsTr("Publication Bias Adjustment")
-		enabled:	publicationBiasAdjustment.value != "none"
+		enabled:	publicationBiasAdjustmentValue != "none"
 		visible:	analysisType === "RoBMA"
 		info: qsTr("Create summaries of the publication bias adjustment. Available when publication bias adjustment is specified.")
 
 		CheckBox
 		{
-			enabled:	publicationBiasAdjustment.value != "PP"
+			enabled:	publicationBiasAdjustmentValue != "PP"
 			name:		"publicationBiasAdjustmentWeightfunctionEstimates"
 			text:		qsTr("Weight function estimates")
 			checked:	false
@@ -224,7 +218,7 @@ Section
 
 		CheckBox
 		{
-			enabled:	publicationBiasAdjustment.value != "original"
+			enabled:	publicationBiasAdjustmentValue != "original"
 			name:		"publicationBiasAdjustmentPetPeeseEstimates"
 			text:		qsTr("PET-PEESE estimates")
 			checked:	false

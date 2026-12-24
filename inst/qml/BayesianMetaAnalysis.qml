@@ -295,6 +295,7 @@ Form
 	{
 		id:				sectionInference
 		analysisType:	"NoBMA"
+		effectSizeMeasureValue:	effectSizeMeasure.value
 	}
 
 	//// Inference Section ////

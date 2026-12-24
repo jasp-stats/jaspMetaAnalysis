@@ -26,6 +26,7 @@
 ## Fixed
 * Preserved numeric estimates and intervals in the classical meta-analysis pooled estimates table.
 * Reported integer degrees of freedom in network meta-analysis treatment-effect tables for multi-arm studies.
+* The convergence targets of the Bayesian meta-analyses exclude their lower limits (e.g., an R-hat target of 1, which cannot be reached), and the forms of the Bayesian and Bayesian binomial meta-analysis no longer refer to settings they do not have.
 
 # jaspMetaAnalysis 0.99.1
 ## Fixes

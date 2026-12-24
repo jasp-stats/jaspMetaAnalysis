@@ -279,6 +279,7 @@ Form
 	{
 		id:				sectionInference
 		analysisType:	"BiBMA"
+		effectSizeMeasureValue:	"logOR"
 	}
 
 	//// Inference Section ////

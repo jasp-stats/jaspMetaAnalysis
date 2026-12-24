@@ -372,6 +372,8 @@ Form
 	{
 		id:				sectionInference
 		analysisType:	"RoBMA"
+		effectSizeMeasureValue:	effectSizeMeasure.value
+		publicationBiasAdjustmentValue:	publicationBiasAdjustment.value
 	}
 
 	//// Inference Section ////
@@ -384,6 +386,7 @@ Form
 	MA.RobustBayesianMetaAnalysisPlots
 	{
 		analysisType:	"RoBMA"
+		publicationBiasAdjustmentValue:	publicationBiasAdjustment.value
 	}
 
 	//// Forest Plots Section ////
@@ -412,6 +415,7 @@ Form
 	MA.RobustBayesianMetaAnalysisDiagnostics
 	{
 		analysisType:	"RoBMA"
+		publicationBiasAdjustmentValue:	publicationBiasAdjustment.value
 	}
 
 	//// Advanced section for prior model probabilities sampling settings ////

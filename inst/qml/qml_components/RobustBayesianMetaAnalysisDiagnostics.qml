@@ -22,6 +22,7 @@ import JASP.Controls
 Section
 {
 	property string analysisType: "RoBMA"
+	property string publicationBiasAdjustmentValue: "none"	// set by the RoBMA form only
 	// RoBMA: Robust Bayesian Meta-Analsis
 	// BiBMA: Binomial Bayesian Meta-Analysis
 	// NoBMA: Normal Bayesian Meta-Analysis
@@ -65,7 +66,7 @@ Section
 			label:		qsTr("Weights")
 			name:		"mcmcDiagnosticsPlotWeights"
 			visible:	analysisType === "RoBMA"
-			enabled:	publicationBiasAdjustment.value != "none" && publicationBiasAdjustment.value != "PP"
+			enabled:	publicationBiasAdjustmentValue != "none" && publicationBiasAdjustmentValue != "PP"
 			id:			mcmcDiagnosticsPlotWeights
 		}
 
@@ -74,7 +75,7 @@ Section
 			label:		qsTr("PET")
 			name:		"mcmcDiagnosticsPlotPet"
 			visible:	analysisType === "RoBMA"
-			enabled:	publicationBiasAdjustment.value != "none" && publicationBiasAdjustment.value != "original"
+			enabled:	publicationBiasAdjustmentValue != "none" && publicationBiasAdjustmentValue != "original"
 			id:			mcmcDiagnosticsPlotPet
 		}
 
@@ -83,7 +84,7 @@ Section
 			label:		qsTr("PEESE")
 			name:		"mcmcDiagnosticsPlotPeese"
 			visible:	analysisType === "RoBMA"
-			enabled:	publicationBiasAdjustment.value != "none" && publicationBiasAdjustment.value != "original"
+			enabled:	publicationBiasAdjustmentValue != "none" && publicationBiasAdjustmentValue != "original"
 			id:			mcmcDiagnosticsPlotPeese
 		}
 	}
