@@ -58,14 +58,7 @@ RobustBayesianMetaAnalysisCommon <- function(jaspResults, dataset, options, stat
   }
 
   # publication bias adjustment tables
-  if (options[["publicationBiasAdjustmentWeightfunctionEstimates"]] && .robmaHasWeightfunction(options))
-    .robmaPublicationBiasWeightfunctionEstimatesTable(jaspResults, options)
-  if (options[["publicationBiasAdjustmentWeightfunctionEstimates"]] && options[["conditionalEstimates"]] && .robmaHasWeightfunction(options))
-    .robmaPublicationBiasWeightfunctionEstimatesTable(jaspResults, options, conditional = TRUE)
-  if (options[["publicationBiasAdjustmentPetPeeseEstimates"]] && .robmaHasPetPeese(options))
-    .robmaPublicationBiasPetPeeseEstimatesTable(jaspResults, options)
-  if (options[["publicationBiasAdjustmentPetPeeseEstimates"]] && options[["conditionalEstimates"]] && .robmaHasPetPeese(options))
-    .robmaPublicationBiasPetPeeseEstimatesTable(jaspResults, options, conditional = TRUE)
+  .robmaPublicationBiasTables(jaspResults, options)
 
   # estimated marginal means and contrasts (the whole section is created within the dispatch)
   .robmaEstimatedMarginalMeans(jaspResults, options)

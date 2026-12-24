@@ -353,19 +353,19 @@
   # get table settings
   if (standardized && conditional) {
     tableName     <- "coefficientsStandardizedConditional"
-    tableTitle    <- gettext("Standardized Conditional Meta-Regression Coefficients")
+    tableTitle    <- gettext("Conditional Standardized Effect Size Meta-Regression Coefficients")
     tablePosition <- 5
   } else if (standardized && !conditional) {
     tableName     <- "coefficientsStandardized"
-    tableTitle    <- gettext("Standardized Meta-Regression Coefficients")
+    tableTitle    <- gettext("Standardized Effect Size Meta-Regression Coefficients")
     tablePosition <- 4
   } else if (!standardized && conditional) {
     tableName     <- "coefficientsConditional"
-    tableTitle    <- gettext("Conditional Meta-Regression Coefficients")
+    tableTitle    <- gettext("Conditional Effect Size Meta-Regression Coefficients")
     tablePosition <- 3
   } else if (!standardized && !conditional) {
     tableName     <- "coefficients"
-    tableTitle    <- gettext("Meta-Regression Coefficients")
+    tableTitle    <- gettext("Effect Size Meta-Regression Coefficients")
     tablePosition <- 2
   }
 
@@ -381,7 +381,7 @@
                                if (standardized) "metaregressionStandardizedCoefficientEstimates" else "metaregressionCoefficientEstimates"))
   metaregressionContainer[[tableName]] <- coefficientsTable
 
-  coefficientsTable$addColumnInfo(name = "par",  type = "string", title = "")
+  coefficientsTable$addColumnInfo(name = "name", type = "string", title = "")
   .maAddSubgroupColumn(coefficientsTable, options)
   coefficientsTable$addColumnInfo(name = "mean",    type = "number", title = gettext("Mean"))
   coefficientsTable$addColumnInfo(name = "median",  type = "number", title = gettext("Median"))
@@ -393,8 +393,8 @@
 
   estimates <- .maSafeRbind(lapply(fit, .robmaRowSummaryEstimates, options = options, table = "estimates_mods", standardized = standardized, conditional = conditional))
   if (!is.null(estimates))
-    estimates[["par"]] <- .robmaVariableNames(estimates[["par"]], options)
-  estimates <- .maSafeOrderAndSimplify(estimates, "par", options)
+    estimates[["name"]] <- .robmaVariableNames(estimates[["par"]], options)
+  estimates <- .maSafeOrderAndSimplify(estimates, "name", options)
 
   # add messages
   if (conditional)
@@ -406,116 +406,95 @@
   return()
 }
 
-.robmaPublicationBiasWeightfunctionEstimatesTable <- function(jaspResults, options, conditional = FALSE) {
+.robmaPublicationBiasTables                       <- function(jaspResults, options) {
 
-  publicationBiasContainer <- .robmaExtractPublicationBiasContainer(jaspResults)
+  for (conditional in c(FALSE, if (options[["conditionalEstimates"]]) TRUE)) {
+    if (options[["publicationBiasAdjustmentWeightfunctionEstimates"]] && .robmaHasWeightfunction(options))
+      .robmaWeightFunctionTable(jaspResults, options, conditional)
 
-  # get table settings
-  if (conditional) {
-    tableName     <- "coefficientsConditionalWeightfunction"
-    tableTitle    <- gettext("Conditional Publication Bias Adjustment Estimates (Weight Function)")
-    tablePosition <- 3
-  } else {
-    tableName     <- "coefficientsWeightfunction"
-    tableTitle    <- gettext("Publication Bias Adjustment Estimates (Weight Function)")
-    tablePosition <- 1
+    if (options[["publicationBiasAdjustmentPetPeeseEstimates"]] && .robmaHasPetPeese(options))
+      .robmaPetPeeseTable(jaspResults, options, conditional)
   }
+}
 
-  if (!is.null(publicationBiasContainer[[tableName]]))
+.robmaWeightFunctionTable                         <- function(jaspResults, options, conditional = FALSE) {
+
+  container <- .robmaExtractWeightFunctionContainer(jaspResults)
+  tableName <- if (conditional) "selectionParametersConditional" else "selectionParameters"
+
+  if (!is.null(container[[tableName]]))
     return()
 
-  fit <- .maExtractFit(jaspResults, options)
+  table <- createJaspTable(if (conditional) gettext("Conditional Weight Function Estimates") else gettext("Weight Function Estimates"))
+  table$position <- if (conditional) 2 else 1
+  table$dependOn(c("publicationBiasAdjustmentWeightfunctionEstimates", "confidenceIntervals", "confidenceIntervalsLevel",
+                   "includeFullDatasetInSubgroupAnalysis", if (conditional) "conditionalEstimates"))
+  container[[tableName]] <- table
 
-  coefficientsTable <- createJaspTable(tableTitle)
-  coefficientsTable$position <- tablePosition
-  coefficientsTable$dependOn(c("confidenceIntervals", "confidenceIntervalsLevel", "includeFullDatasetInSubgroupAnalysis",
-                               if (conditional) "conditionalEstimates",
-                               "publicationBiasAdjustmentWeightfunctionEstimates"))
-  publicationBiasContainer[[tableName]] <- coefficientsTable
+  table$addColumnInfo(name = "par", type = "string", title = gettext("<em>p</em>-Values Interval"))
+  fits <- .robmaFillBiasTable(table, jaspResults, options, conditional, .robmaRowWeightFunctionEstimates)
 
-  coefficientsTable$addColumnInfo(name = "lowerRange", type = "number", title = gettext("Lower"), overtitle = gettext("<em>p</em>-Values Interval"))
-  coefficientsTable$addColumnInfo(name = "upperRange", type = "number", title = gettext("Upper"), overtitle = gettext("<em>p</em>-Values Interval"))
-  .maAddSubgroupColumn(coefficientsTable, options)
-  coefficientsTable$addColumnInfo(name = "mean",    type = "number", title = gettext("Mean"))
-  coefficientsTable$addColumnInfo(name = "median",  type = "number", title = gettext("Median"))
-  .maAddCiColumn(coefficientsTable, options)
-
-  # skip on error
-  if (length(fit) == 0 || (length(fit) == 1 && jaspBase::isTryError(fit[[1]])))
+  if (is.null(fits))
     return()
 
-  estimates <- .maSafeRbind(lapply(fit, .robmaRowSummaryEstimates, options = options, table = "estimates_bias", conditional = conditional))
-  if (!is.null(estimates)) {
-    estimates <- estimates[startsWith(estimates[["par"]], "omega"), , drop = FALSE]
-
-    # p-value intervals of the weights
-    pValueIntervals <- do.call(rbind, strsplit(gsub("omega\\[|\\]", "", estimates[["par"]]), ",", fixed = TRUE))
-    estimates[["lowerRange"]] <- as.numeric(pValueIntervals[, 1])
-    estimates[["upperRange"]] <- as.numeric(pValueIntervals[, 2])
+  table$addFootnote(gettext("The p-value intervals of the weights correspond to one-sided p-values."))
+  for (fit in Filter(Negate(jaspBase::isTryError), fits)) {
+    direction <- switch(attr(fit[["data"]], "effect_direction"), positive = gettext("positive"), negative = gettext("negative"))
+    .smAddSubgroupFootnotes(table, gettextf("Expected effect direction: %1$s.", direction), fit, options)
   }
-  estimates <- .maSafeOrderAndSimplify(estimates, "par", options)
-
-  # add messages
-  coefficientsTable$addFootnote(gettext("The p-value intervals of the weights correspond to one-sided p-values."))
-  if (conditional)
-    coefficientsTable$addFootnote(gettext("Conditional estimates are based on models assuming the presence of a given component."))
-
-  coefficientsTable$setData(estimates)
-  coefficientsTable$showSpecifiedColumnsOnly <- TRUE
 
   return()
 }
 
-.robmaPublicationBiasPetPeeseEstimatesTable       <- function(jaspResults, options, conditional = FALSE) {
+.robmaPetPeeseTable                               <- function(jaspResults, options, conditional = FALSE) {
 
-  publicationBiasContainer <- .robmaExtractPublicationBiasContainer(jaspResults)
+  container <- .robmaExtractPetPeeseContainer(jaspResults)
+  tableName <- if (conditional) "coefficientEstimatesConditional" else "coefficientEstimates"
 
-  # get table settings
-  if (conditional) {
-    tableName     <- "coefficientsConditionalPetPeese"
-    tableTitle    <- gettext("Conditional Publication Bias Adjustment Estimates (PET-PEESE)")
-    tablePosition <- 4
-  } else {
-    tableName     <- "coefficientsPetPeese"
-    tableTitle    <- gettext("Publication Bias Adjustment Estimates (PET-PEESE)")
-    tablePosition <- 2
-  }
-
-  if (!is.null(publicationBiasContainer[[tableName]]))
+  if (!is.null(container[[tableName]]))
     return()
 
-  fit <- .maExtractFit(jaspResults, options)
+  table <- createJaspTable(if (conditional) gettext("Conditional Bias Coefficient Estimates") else gettext("Bias Coefficient Estimates"))
+  table$position <- if (conditional) 2 else 1
+  table$dependOn(c("publicationBiasAdjustmentPetPeeseEstimates", "confidenceIntervals", "confidenceIntervalsLevel",
+                   "includeFullDatasetInSubgroupAnalysis", "transformEffectSize", if (conditional) "conditionalEstimates"))
+  container[[tableName]] <- table
 
-  coefficientsTable <- createJaspTable(tableTitle)
-  coefficientsTable$position <- tablePosition
-  coefficientsTable$dependOn(c("confidenceIntervals", "confidenceIntervalsLevel", "includeFullDatasetInSubgroupAnalysis",
-                               if (conditional) "conditionalEstimates",
-                               "publicationBiasAdjustmentPetPeeseEstimates"))
-  publicationBiasContainer[[tableName]] <- coefficientsTable
+  table$addColumnInfo(name = "par", type = "string", title = "")
+  fits <- .robmaFillBiasTable(table, jaspResults, options, conditional, .robmaRowPetPeeseEstimates)
 
-  coefficientsTable$addColumnInfo(name = "par", type = "string", title = "")
-  .maAddSubgroupColumn(coefficientsTable, options)
-  coefficientsTable$addColumnInfo(name = "mean",    type = "number", title = gettext("Mean"))
-  coefficientsTable$addColumnInfo(name = "median",  type = "number", title = gettext("Median"))
-  .maAddCiColumn(coefficientsTable, options)
-
-  # skip on error
-  if (length(fit) == 0 || (length(fit) == 1 && jaspBase::isTryError(fit[[1]])))
-    return()
-
-  estimates <- .maSafeRbind(lapply(fit, .robmaRowSummaryEstimates, options = options, table = "estimates_bias", conditional = conditional))
-  if (!is.null(estimates))
-    estimates <- estimates[estimates[["par"]] %in% c("PET", "PEESE"), , drop = FALSE]
-  estimates <- .maSafeOrderAndSimplify(estimates, "par", options)
-
-  # add messages
-  if (conditional)
-    coefficientsTable$addFootnote(gettext("Conditional estimates are based on models assuming the presence of a given component."))
-
-  coefficientsTable$setData(estimates)
-  coefficientsTable$showSpecifiedColumnsOnly <- TRUE
+  if (!is.null(fits) && options[["transformEffectSize"]] != "none")
+    table$addFootnote(gettext("The coefficients are not transformed."))
 
   return()
+}
+
+# adds the estimates to a publication bias table; returns the fits, or NULL if there is nothing to report
+.robmaFillBiasTable                               <- function(table, jaspResults, options, conditional, rowFunction) {
+
+  table$showSpecifiedColumnsOnly <- TRUE
+  .maAddSubgroupColumn(table, options)
+  table$addColumnInfo(name = "mean",   type = "number", title = gettext("Mean"))
+  table$addColumnInfo(name = "median", type = "number", title = gettext("Median"))
+  .maAddCiColumn(table, options)
+
+  fits <- .maExtractFit(jaspResults, options)
+
+  if (length(fits) == 0)
+    return(NULL)
+
+  if (length(fits) == 1 && jaspBase::isTryError(fits[[1]])) {
+    table$setError(.maTryCleanErrorMessages(fits[[1]]))
+    return(NULL)
+  }
+
+  estimates <- .maSafeRbind(lapply(fits, rowFunction, options = options, conditional = conditional))
+  table$setData(.maSafeOrderAndSimplify(estimates, "par", options))
+
+  if (conditional)
+    table$addFootnote(gettext("Conditional estimates are based on models assuming the presence of a given component."))
+
+  return(fits)
 }
 
 # Row builders ----
@@ -665,4 +644,26 @@
   )
 
   return(estimates)
+}
+
+.robmaRowWeightFunctionEstimates             <- function(fit, options, conditional) {
+
+  estimates <- .robmaRowSummaryEstimates(fit, options, table = "estimates_bias", conditional = conditional)
+  estimates <- estimates[grepl("^omega\\[", estimates[["par"]]), , drop = FALSE]
+
+  if (is.null(estimates) || nrow(estimates) == 0)
+    return(NULL)
+
+  # the weights are named by their p-value intervals, e.g., 'omega[0.025,0.05]'
+  steps              <- as.numeric(sub("^omega\\[.*,(.*)\\]$", "\\1", estimates[["par"]]))
+  estimates[["par"]] <- .smPValueIntervalLabels(steps)
+
+  return(estimates)
+}
+
+.robmaRowPetPeeseEstimates                   <- function(fit, options, conditional) {
+
+  estimates <- .robmaRowSummaryEstimates(fit, options, table = "estimates_bias", conditional = conditional)
+
+  return(estimates[estimates[["par"]] %in% c("PET", "PEESE"), , drop = FALSE])
 }

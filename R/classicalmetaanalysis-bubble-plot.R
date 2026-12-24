@@ -24,7 +24,7 @@
     bubblePlot       <- .maBubblePlotFun(fit[[1]], options)
     bubblePlot$title <- gettext("Bubble Plots")
     bubblePlot$dependOn(c(.maBubblePlotDependencies, "includeFullDatasetInSubgroupAnalysis", .maModelDependencies(options)))
-    bubblePlot$position <- if (.maIsClassical(options)) 7 else 8
+    bubblePlot$position <- if (.maIsClassical(options)) 7 else 9
     jaspResults[["bubblePlot"]] <- bubblePlot
     return()
 
@@ -34,7 +34,7 @@
     bubblePlot       <- createJaspContainer()
     bubblePlot$title <- gettext("Bubble Plots")
     bubblePlot$dependOn(c(.maBubblePlotDependencies, "includeFullDatasetInSubgroupAnalysis", .maModelDependencies(options)))
-    bubblePlot$position <- if (.maIsClassical(options)) 7 else 8
+    bubblePlot$position <- if (.maIsClassical(options)) 7 else 9
     jaspResults[["bubblePlot"]] <- bubblePlot
 
     for (i in seq_along(fit)) {

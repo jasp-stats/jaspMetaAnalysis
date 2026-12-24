@@ -32,18 +32,32 @@
   return(metaregressionContainer)
 }
 
-.robmaExtractPublicationBiasContainer        <- function(jaspResults) {
+.robmaExtractWeightFunctionContainer         <- function(jaspResults) {
 
-  if (!is.null(jaspResults[["publicationBiasContainer"]]))
-    return(jaspResults[["publicationBiasContainer"]])
+  if (!is.null(jaspResults[["weightFunctionSummary"]]))
+    return(jaspResults[["weightFunctionSummary"]])
 
   # create the output container
-  publicationBiasContainer <- createJaspContainer(gettext("Publication Bias Adjustment Summary"))
-  publicationBiasContainer$dependOn(c(.robmaDependencies, "confidenceIntervals"))
-  publicationBiasContainer$position <- 4
-  jaspResults[["publicationBiasContainer"]] <- publicationBiasContainer
+  container <- createJaspContainer(gettext("Weight Function Summary"))
+  container$dependOn(c(.robmaDependencies, "includeFullDatasetInSubgroupAnalysis"))
+  container$position <- 4
+  jaspResults[["weightFunctionSummary"]] <- container
 
-  return(publicationBiasContainer)
+  return(container)
+}
+
+.robmaExtractPetPeeseContainer               <- function(jaspResults) {
+
+  if (!is.null(jaspResults[["petPeeseSummary"]]))
+    return(jaspResults[["petPeeseSummary"]])
+
+  # create the output container
+  container <- createJaspContainer(gettext("PET-PEESE Summary"))
+  container$dependOn(c(.robmaDependencies, "includeFullDatasetInSubgroupAnalysis"))
+  container$position <- 5
+  jaspResults[["petPeeseSummary"]] <- container
+
+  return(container)
 }
 
 .robmaExtractEstimatedMarginalMeansContainer <- function(jaspResults) {
@@ -54,7 +68,7 @@
   # create the output container
   estimatedMarginalMeansContainer <- createJaspContainer(gettext("Estimated Marginal Means Summary"))
   estimatedMarginalMeansContainer$dependOn(c(.robmaDependencies, "confidenceIntervals", "confidenceIntervalsLevel", "includeFullDatasetInSubgroupAnalysis", "conditionalEstimates"))
-  estimatedMarginalMeansContainer$position <- 5
+  estimatedMarginalMeansContainer$position <- 6
   jaspResults[["estimatedMarginalMeansContainer"]] <- estimatedMarginalMeansContainer
 
   return(estimatedMarginalMeansContainer)
@@ -68,7 +82,7 @@
   # create the output container
   priorAndPosteriorPlotContainer <- createJaspContainer(gettext("Prior and Posterior Plots"))
   priorAndPosteriorPlotContainer$dependOn(c(.robmaDependencies, "includeFullDatasetInSubgroupAnalysis", "priorAndPosteriorPlotType", "priorAndPosteriorPlotIncludePriorDistribution"))
-  priorAndPosteriorPlotContainer$position <- 6
+  priorAndPosteriorPlotContainer$position <- 7
   jaspResults[["priorAndPosteriorPlotContainer"]] <- priorAndPosteriorPlotContainer
 
   return(priorAndPosteriorPlotContainer)
@@ -82,7 +96,7 @@
   # create the output container
   diagnosticsContainer <- createJaspContainer(gettext("Diagnostics"))
   diagnosticsContainer$dependOn(c(.robmaDependencies, "includeFullDatasetInSubgroupAnalysis"))
-  diagnosticsContainer$position <- 9
+  diagnosticsContainer$position <- 10
   jaspResults[["diagnosticsContainer"]] <- diagnosticsContainer
 
   return(diagnosticsContainer)
@@ -245,9 +259,13 @@
   return(unname(sapply(varNames, function(varName) {
     if (varName %in% c("intrcpt", "intercept", "mu"))
       return(if (.maIsMetaregression(options)) gettext("Intercept") else varName)
-    # interaction terms are separated by ':' (the factor level labels in brackets, e.g., '[dif: 1]', are kept)
-    term <- sub("\\[.*$", "", varName)
-    return(paste0(gsub(":", jaspBase::interactionSymbol, term, fixed = TRUE), substring(varName, nchar(term) + 1)))
+    # weights keep their p-value interval, e.g., 'omega[0.025,0.05]'
+    if (grepl("^omega\\[[0-9.]+,[0-9.]+\\]$", varName))
+      return(varName)
+    # interaction terms are separated by ':', the factor levels follow in brackets, e.g., 'x:group[dif: 1]'
+    term  <- sub("\\[.*$", "", varName)
+    level <- sub("^\\[(.*)\\]$", " (\\1)", substring(varName, nchar(term) + 1))
+    return(paste0(gsub(":", jaspBase::interactionSymbol, term, fixed = TRUE), level))
   })))
 }
 

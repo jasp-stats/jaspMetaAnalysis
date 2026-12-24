@@ -22,6 +22,7 @@
 * The Bayesian meta-analysis, robust Bayesian meta-analysis, and Bayesian binomial meta-analysis use RoBMA 5.0.0 and BayesTools 0.5.0 (`BMA()`, `RoBMA()`, and `BMA.glmm()`), which require JAGS 5. Adaptation and burn-in are counted at the thinning interval like the samples, so with thinning above 1 they run that many times more iterations.
 * The Bayesian binomial meta-analysis uses a single base-rate prior distribution (RoBMA's default Beta(1, 1) on the midpoint of the two group probabilities); saved baseline prior distributions are replaced.
 * The robust Bayesian meta-analysis no longer offers risk differences and general effect sizes (use the Bayesian meta-analysis), and medicine-informed prior distributions are not offered for Fisher's z. Saved analyses with risk differences or general effect sizes cannot be updated.
+* The Bayesian meta-analyses report the weight function and PET-PEESE estimates and the meta-regression coefficients in the layout of the frequentist analyses: separate "Weight Function Summary" and "PET-PEESE Summary" sections, one p-value interval column, factor levels in parentheses, and the error message of a failed model.
 
 ## Fixed
 * Preserved numeric estimates and intervals in the classical meta-analysis pooled estimates table.
