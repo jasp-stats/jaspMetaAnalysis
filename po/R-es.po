@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: JASP 0.9.2\n"
 "POT-Creation-Date: 2026-11-28 02:32\n"
-"PO-Revision-Date: 2026-12-23 18:51+0000\n"
+"PO-Revision-Date: 2026-12-25 04:51+0000\n"
 "Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
@@ -1920,9 +1920,8 @@ msgstr ""
 msgid "Ratio"
 msgstr ""
 
-#, fuzzy
 msgid "Difference"
-msgstr "Diferencias de subgrupos"
+msgstr "Diferencia"
 
 #, fuzzy
 msgid "Lower %s%% CI"
