@@ -3,10 +3,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Language: es\n"
 "X-Source-Language: American English\n"
 "X-Qt-Contexts: true\n"
+"PO-Revision-Date: 2026-12-25 12:51+0000\n"
+"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
+"\n"
+"Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
+"jaspmetaanalysis-qml/es/>\n"
+"Language: es\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
 msgid "Meta-Analysis"
@@ -8891,20 +8898,25 @@ msgid ""
 "Profile likelihood diagnostics for free heterogeneity and selection "
 "parameters."
 msgstr ""
+"Diagnósticos mediante verosimilitud de perfil para parámetros libres de "
+"heterogeneidad y parámetros de selección."
 
 msgctxt "ClassicalMetaAnalysisDiagnostics|"
 msgid ""
 "Profile free heterogeneity and selection parameters. Unavailable for ordinal "
 "models."
 msgstr ""
+"Parámetros de heterogeneidad y selección mediante perfiles. No disponible "
+"para modelos ordinales."
 
 msgctxt "ClassicalMetaAnalysisExport|"
 msgid ""
 "Export all candidate models independently of the display filter. Column "
 "names include the model and subgroup."
 msgstr ""
+"Exportar todos los modelos candidatos independientemente del filtro de "
+"visualización. Los nombres de columna incluyen el modelo y subgrupo."
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Method"
 msgstr "Método"
@@ -8914,6 +8926,9 @@ msgid ""
 "Selection models use maximum likelihood and z/Wald coefficient tests. The "
 "same method and moderators apply to all candidates."
 msgstr ""
+"Los modelos de selección usan pruebas de coeficientes de máxima "
+"verosimilitud y z/Wald. El mismo método y moderadores se aplican a todos los "
+"candidatos."
 
 #, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
@@ -8945,27 +8960,22 @@ msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Restricted ML"
 msgstr "MV restringida"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "DerSimonian-Laird"
 msgstr "DerSimonian-Laird"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Hedges"
 msgstr "Hedges"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Hunter-Schmidt"
 msgstr "Hunter-Schmidt"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Hunter-Schmidt (SSC)"
 msgstr "Hunter-Schmidt (SSC)"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Sidik-Jonkman"
 msgstr "Sidik-Jonkman"
@@ -8975,12 +8985,10 @@ msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Empirical Bayes"
 msgstr "Bayes Empírico"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Paule-Mandel"
 msgstr "Paule-Mandel"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisMethod|"
 msgid "Paule-Mandel (MU)"
 msgstr "Paule-Mandel (MU)"
@@ -9899,7 +9907,6 @@ msgctxt "ClassicalMetaAnalysisRandomEffects|"
 msgid "Type of random effect to include in the model."
 msgstr "Tipo de efecto aleatorio a incluir en el modelo."
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisRandomEffects|"
 msgid "Simple"
 msgstr "Simple"
@@ -9970,7 +9977,6 @@ msgctxt "ClassicalMetaAnalysisRandomEffects|"
 msgid "Identity"
 msgstr "Identidad"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisRandomEffects|"
 msgid "Diagonal"
 msgstr "Diagonal"
@@ -10197,7 +10203,6 @@ msgctxt "ClassicalMetaAnalysisRandomEffects|"
 msgid "Euclidean"
 msgstr "Euclídea"
 
-#, fuzzy
 msgctxt "ClassicalMetaAnalysisRandomEffects|"
 msgid "Manhattan"
 msgstr "Manhattan"
