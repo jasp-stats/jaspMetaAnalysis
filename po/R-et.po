@@ -1,0 +1,3406 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspMetaAnalysis 0.99.1\n"
+"POT-Creation-Date: 2026-12-05 02:34\n"
+"PO-Revision-Date: 2026-12-23 18:52+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/"
+"jaspmetaanalysis-r/et/>\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid "There must be at least one observation in each group."
+msgstr "Igas rühmas peab olema vähemalt üks vaatlus."
+
+msgid "Forest Plot"
+msgstr "Metsagraafik"
+
+msgid "Study"
+msgstr "Uuring"
+
+msgid "Observed study effects"
+msgstr "Vaadeldud uuringuefektid"
+
+msgid "Estimated study effects"
+msgstr "Hinnatud uuringuefektid"
+
+msgid "Observed and estimated study effects"
+msgstr "Vaadeldud ja hinnatud uuringuefektid"
+
+msgid "Cumulative forest plot"
+msgstr "Kumulatiivne metsagraafik"
+
+msgid "Fixed effects"
+msgstr "Fikseeritud efektid"
+
+msgid "Random effects"
+msgstr "Juhuslikud efektid"
+
+msgid "Averaged"
+msgstr "Keskmistatud"
+
+msgid "Ordered effects"
+msgstr "Järjestatud efektid"
+
+msgid "Estimated"
+msgstr "Hinnatud"
+
+msgid "Observed"
+msgstr "Vaadeldud"
+
+msgid "Effect size"
+msgstr "Efekti suurus"
+
+msgid "Prior"
+msgstr "Eeljaotus"
+
+msgid "Overall effect size"
+msgstr "Üldine efekti suurus"
+
+msgid "Effect Size"
+msgstr "Efekti suurus"
+
+msgid "Heterogeneity"
+msgstr "Heterogeensus"
+
+msgid "Density"
+msgstr "Tihedus"
+
+msgid "Prior and Posteriors"
+msgstr "Eeljaotus ja järeljaotused"
+
+msgid "Fixed H"
+msgstr "Fikseeritud H"
+
+msgid "Random H"
+msgstr "Juhuslik H"
+
+msgid "Averaged H"
+msgstr "Keskmistatud H"
+
+msgid "Prior H"
+msgstr "Eeljaotus H"
+
+msgid "Ordered H"
+msgstr "Järjestatud H"
+
+msgid "Sequential Analysis"
+msgstr "Sekventsiaalanalüüs"
+
+msgid "Bayes factors effect size"
+msgstr "Efekti suuruse Bayesi faktorid"
+
+msgid "Bayes factors heterogeneity"
+msgstr "Heterogeensuse Bayesi faktorid"
+
+msgid "Posterior model probabilities"
+msgstr "Mudelite järeltõenäosused"
+
+msgid "Evidence for random effects"
+msgstr "Tõendus juhuslike efektide kasuks"
+
+msgid "Evidence for fixed effects"
+msgstr "Tõendus fikseeritud efektide kasuks"
+
+msgid "random"
+msgstr "juhuslik"
+
+msgid "fixed"
+msgstr "fikseeritud"
+
+msgid "Anecdotal"
+msgstr "Anekdootlik"
+
+msgid "Moderate"
+msgstr "Mõõdukas"
+
+msgid "Strong"
+msgstr "Tugev"
+
+msgid "Very Strong"
+msgstr "Väga tugev"
+
+msgid "Extreme"
+msgstr "Äärmuslik"
+
+msgid "Evidence for %s:"
+msgstr "Tõendus: %s"
+
+msgid "Plotting failed: The Bayes factors contain infinity."
+msgstr "Joonistamine ebaõnnestus: Bayesi faktorid sisaldavad lõpmatust."
+
+msgid "Studies"
+msgstr "Uuringud"
+
+msgid "Posterior model \n probability"
+msgstr ""
+"Mudeli \n"
+" järeltõenäosus"
+
+msgid "Posterior Estimates per Model"
+msgstr "Järeljaotuse hinnangud mudelite kaupa"
+
+msgid "BF%1$s%2$s"
+msgstr "BF%1$s%2$s"
+
+msgid "Log(BF%1$s%2$s)"
+msgstr "Log(BF%1$s%2$s)"
+
+msgid "Mean"
+msgstr "Keskmine"
+
+msgid "SD"
+msgstr "SD"
+
+msgid "Lower"
+msgstr "Alumine"
+
+msgid "95%% Credible Interval"
+msgstr "95%% usutavusvahemik"
+
+msgid "Upper"
+msgstr "Ülemine"
+
+msgid "%1$s and %2$s are the group-level effect size and standard deviation, respectively."
+msgstr "%1$s ja %2$s on vastavalt rühmataseme efekti suurus ja standardhälve."
+
+msgid "%s is the group-level effect size."
+msgstr "%s on rühmataseme efekti suurus."
+
+msgid "Bayes factor of the random effects H%1$s over the fixed effects H%1$s."
+msgstr ""
+"Juhuslike efektide H%1$s Bayesi faktor fikseeritud efektide H%1$s suhtes."
+
+msgid "Posterior estimates are based on the models that assume an effect to be present. The Bayes factor is based on all four models: fixed effects H%2$s & random effects H%2$s over the fixed effects H%1$s & random effects H%1$s."
+msgstr ""
+"Järeljaotuse hinnangud põhinevad mudelitel, mis eeldavad efekti olemasolu. "
+"Bayesi faktor põhineb kõigil neljal mudelil: fikseeritud efektide H%2$s ja "
+"juhuslike efektide H%2$s võrreldes fikseeritud efektide H%1$s ja juhuslike "
+"efektide H%1$s-ga."
+
+msgid "Model averaged posterior estimates for %3$s are not yet available, but will be added in the future. The Bayes factor is based on all four models: random effects H%1$s & H%2$s over the fixed effects H%1$s & H%2$s."
+msgstr ""
+"Mudelite üle keskmistatud järeljaotuse hinnangud %3$s jaoks pole veel "
+"saadaval, kuid lisatakse tulevikus. Bayesi faktor põhineb kõigil neljal "
+"mudelil: juhuslike efektide H%1$s ja H%2$s võrreldes fikseeritud efektide "
+"H%1$s ja H%2$s-ga."
+
+msgid "Bayes factor of the (unconstrained/constrained) random effects H%1$s over the fixed effects H%1$s."
+msgstr ""
+"(Piiranguteta/piirangutega) juhuslike efektide H%1$s Bayesi faktor "
+"fikseeritud efektide H%1$s suhtes."
+
+msgid "Bayes factor of the fixed effects H%1$s over the random effects H%1$s."
+msgstr ""
+"Fikseeritud efektide H%1$s Bayesi faktor juhuslike efektide H%1$s suhtes."
+
+msgid "Model averaged posterior estimates are based on the models that assume an effect to be present. The Bayes factor is based on all four models: fixed effects H%1$s & random effects H%1$s over the fixed effects H%2$s & random effects H%2$s."
+msgstr ""
+"Mudelite üle keskmistatud järeljaotuse hinnangud põhinevad mudelitel, mis "
+"eeldavad efekti olemasolu. Bayesi faktor põhineb kõigil neljal mudelil: "
+"fikseeritud efektide H%1$s ja juhuslike efektide H%1$s võrreldes fikseeritud "
+"efektide H%2$s ja juhuslike efektide H%2$s-ga."
+
+msgid "Model averaged posterior estimates for %3$s are not yet available, but will be added in the future. The Bayes factor is based on all four models: fixed effects H%1$s & H%2$s over the random effects H%1$s & H%2$s."
+msgstr ""
+"Mudelite üle keskmistatud järeljaotuse hinnangud %3$s jaoks pole veel "
+"saadaval, kuid lisatakse tulevikus. Bayesi faktor põhineb kõigil neljal "
+"mudelil: fikseeritud efektide H%1$s ja H%2$s võrreldes juhuslike efektide "
+"H%1$s ja H%2$s-ga."
+
+msgid "Bayes factor of the fixed effects H%1$s over the (unconstrained/constrained) random effects H%1$s."
+msgstr ""
+"Fikseeritud efektide H%1$s Bayesi faktor (piiranguteta/piirangutega) "
+"juhuslike efektide H%1$s suhtes."
+
+msgid "Bayes factor of the ordered effects H%1$s over the fixed effects H%2$s. The Bayes factor for the ordered effects H%1$s versus the unconstrained (random) effects H%1$s model is %3$.3f."
+msgstr ""
+"Järjestatud efektide H%1$s Bayesi faktor fikseeritud efektide H%2$s suhtes. "
+"Järjestatud efektide H%1$s Bayesi faktor piiranguteta (juhuslike) efektide "
+"H%1$s mudeli suhtes on %3$.3f."
+
+msgid "Bayes factor of the fixed effects H%2$s over the ordered effects H%1$s. The Bayes factor for the unconstrained (random) effects H%1$s versus the ordered effects H%1$s model is %3$.3f."
+msgstr ""
+"Fikseeritud efektide H%2$s Bayesi faktor järjestatud efektide H%1$s suhtes. "
+"Piiranguteta (juhuslike) efektide H%1$s Bayesi faktor järjestatud efektide "
+"H%1$s mudeli suhtes on %3$.3f."
+
+msgid "Model Probabilities"
+msgstr "Mudelite tõenäosused"
+
+msgid "Posterior"
+msgstr "Järeljaotus"
+
+msgid "Fixed H%s"
+msgstr "Fikseeritud H%s"
+
+msgid "Random H%s"
+msgstr "Juhuslik H%s"
+
+msgid "Ordered H%s"
+msgstr "Järjestatud H%s"
+
+msgid "Effect Sizes per Study"
+msgstr "Efekti suurused uuringute kaupa"
+
+msgid "Posterior mean and 95%% credible interval estimates from the random effects model."
+msgstr ""
+"Järeljaotuse keskmine ja 95%% usutavusvahemiku hinnangud juhuslike efektide "
+"mudelist."
+
+msgid "Posterior mean and 95%% credible interval estimates from the constrained random effects model."
+msgstr ""
+"Järeljaotuse keskmine ja 95%% usutavusvahemiku hinnangud piirangutega "
+"juhuslike efektide mudelist."
+
+msgid "The prior lower bound is not smaller than the upper bound."
+msgstr "Eeljaotuse alumine piir ei ole väiksem kui ülemine piir."
+
+msgid "Your prior contains negative values."
+msgstr "Teie eeljaotus sisaldab negatiivseid väärtusi."
+
+msgid "Your prior contains positive values."
+msgstr "Teie eeljaotus sisaldab positiivseid väärtusi."
+
+msgid "No positive numbers found in %s"
+msgstr "Tunnusest %s ei leitud positiivseid arve"
+
+msgid "No negative numbers found in %s"
+msgstr "Tunnusest %s ei leitud negatiivseid arve"
+
+msgid "The 95%% CI Lower Bound must be smaller than the Upper Bound."
+msgstr "95%% usaldusvahemiku alumine piir peab olema väiksem kui ülemine piir."
+
+msgid "You cannot set all the prior model probabilties to zero."
+msgstr "Kõiki mudelite eeltõenäosusi ei saa seada nulliks."
+
+msgid "The model could not be fit. Please check the following: Do you have at least n=2 studies? If the prior is truncated, is it consistent with the data (when most effect sizes are negative, the analysis may not work when the prior is constrained to be postive)?"
+msgstr ""
+"Mudelit ei õnnestunud sobitada. Kontrollige järgmist: kas teil on vähemalt n "
+"= 2 uuringut? Kui eeljaotus on kärbitud, kas see on andmetega kooskõlas (kui "
+"enamik efekti suurusi on negatiivsed, ei pruugi analüüs töötada, kui "
+"eeljaotus on piiratud positiivsetele väärtustele)?"
+
+msgid "Prior and posterior plot"
+msgstr "Eel- ja järeljaotuse graafik"
+
+msgid "Value"
+msgstr "Väärtus"
+
+msgid "Running means plot"
+msgstr "Jooksvate keskmiste graafik"
+
+msgid "Iteration"
+msgstr "Iteratsioon"
+
+msgid "Running mean"
+msgstr "Jooksev keskmine"
+
+msgid "Autocorrelations plot"
+msgstr "Autokorrelatsioonide graafik"
+
+msgid "Lag"
+msgstr "Viide"
+
+msgid "Autocorrelation"
+msgstr "Autokorrelatsioon"
+
+msgid "Gelman-Rubin plot"
+msgstr "Gelman-Rubini graafik"
+
+msgid "Last iteration in chain"
+msgstr "Ahela viimane iteratsioon"
+
+msgid "Shrink factor"
+msgstr "Kokkutõmbamistegur"
+
+msgid "Model type '%1$s' is not available for effect size measure '%2$s'."
+msgstr "Mudeli tüüp '%1$s' ei ole efekti suuruse näitaja '%2$s' puhul saadaval."
+
+msgid "All observations must be non-negative."
+msgstr "Kõik vaatlused peavad olema mittenegatiivsed."
+
+msgid "All sample sizes must be positive."
+msgstr "Kõik valimi mahud peavad olema positiivsed."
+
+msgid "Event counts must be smaller than or equal to the corresponding sample sizes."
+msgstr ""
+"Sündmuste arvud peavad olema vastavatest valimi mahtudest väiksemad või "
+"nendega võrdsed."
+
+msgid "All person-time values must be positive."
+msgstr "Kõik inimaja väärtused peavad olema positiivsed."
+
+msgid "Heterogeneity (Wald)"
+msgstr "Heterogeensus (Wald)"
+
+msgid "Heterogeneity (LRT)"
+msgstr "Heterogeensus (LRT)"
+
+msgid "Residual heterogeneity (Wald)"
+msgstr "Jääkheterogeensus (Wald)"
+
+msgid "Residual heterogeneity (LRT)"
+msgstr "Jääkheterogeensus (LRT)"
+
+msgid "Some GLMM heterogeneity tests could not be computed for this model fit."
+msgstr ""
+"Mõnda GLMM-i heterogeensuse testi ei õnnestunud selle mudeli puhul arvutada."
+
+msgid "Cochran-Mantel-Haenszel"
+msgstr "Cochran-Mantel-Haenszel"
+
+msgid "Mantel-Haenszel"
+msgstr "Mantel-Haenszel"
+
+msgid "Tarone"
+msgstr "Tarone"
+
+msgid "Bubble Plots"
+msgstr "Mullgraafikud"
+
+msgid "Subgroup: %1$s"
+msgstr "Alamrühm: %1$s"
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "Profile Likelihood Plot"
+msgstr "Profiiltõepära graafik"
+
+msgid "Profile likelihood is not available for models that contain meta-regression on heterogeneity."
+msgstr ""
+"Profiiltõepära ei ole saadaval mudelite puhul, mis sisaldavad heterogeensuse "
+"metaregressiooni."
+
+msgid "Profile likelihood is not available for equal effects, fixed effects, or unrestricted weighted least squares models."
+msgstr ""
+"Profiiltõepära ei ole saadaval võrdsete efektide, fikseeritud efektide ega "
+"piiranguteta kaalutud vähimruutude mudelite puhul."
+
+msgid "Baujat Plot"
+msgstr "Baujat' graafik"
+
+msgid "Baujat plot is not available for models that contain meta-regression on heterogeneity."
+msgstr ""
+"Baujat' graafik ei ole saadaval mudelite puhul, mis sisaldavad "
+"heterogeensuse metaregressiooni."
+
+msgid "Squared Pearson Residual"
+msgstr "Pearsoni jäägi ruut"
+
+msgid "Influence on Fitted Value"
+msgstr "Mõju sobitatud väärtusele"
+
+msgid "Residual Funnel Plot"
+msgstr "Jääkide lehtrigraafik"
+
+msgid "Residual Value"
+msgstr "Jäägi väärtus"
+
+msgid "Standard Error"
+msgstr "Standardviga"
+
+msgid "Profile Likelihood"
+msgstr "Profiiltõepära"
+
+msgid "Variance Inflation Summary"
+msgstr "Dispersiooni inflatsiooni kokkuvõte"
+
+msgid "Casewise diagnostics could not be computed because the model coefficient covariance matrix is not positive definite. This can occur with the Knapp and Hartung adjustment when effect sizes are identical or nearly identical. Try changing the fixed effects test or revising the model."
+msgstr ""
+"Vaatluspõhist diagnostikat ei õnnestunud arvutada, sest mudeli kordajate "
+"kovariatsioonimaatriks ei ole positiivselt määratud. See võib juhtuda Knappi "
+"ja Hartungi korrektsiooni korral, kui efekti suurused on identsed või "
+"peaaegu identsed. Proovige muuta fikseeritud efektide testi või mudelit."
+
+msgid "Casewise diagnostics could not be computed: %1$s"
+msgstr "Vaatluspõhist diagnostikat ei õnnestunud arvutada: %1$s"
+
+msgid "Effect Size Meta-Regression Variance Inflation"
+msgstr "Efekti suuruse metaregressiooni dispersiooni inflatsioon"
+
+msgid "Heterogeneity Meta-Regression Variance Inflation"
+msgstr "Heterogeensuse metaregressiooni dispersiooni inflatsioon"
+
+msgid "Parameters"
+msgstr "Parameetrid"
+
+msgid "VIF"
+msgstr "VIF"
+
+msgid "SIF"
+msgstr "SIF"
+
+msgid "Casewise Diagnostics Table"
+msgstr "Vaatluspõhise diagnostika tabel"
+
+msgid "Label"
+msgstr "Silt"
+
+msgid "Predictor"
+msgstr "Prediktor"
+
+msgid "Standardized Residual"
+msgstr "Standarditud jääk"
+
+msgid "DFFITS"
+msgstr "DFFITS"
+
+msgid "Cook's Distance"
+msgstr "Cooki kaugus"
+
+msgid "Covariance ratio"
+msgstr "Kovariatsioonisuhe"
+
+msgid "𝜏"
+msgstr "𝜏"
+
+msgid "Leave One Out"
+msgstr "Ühe väljajätmisega"
+
+msgid "𝜏²"
+msgstr "𝜏²"
+
+msgid "Qₑ"
+msgstr "Qₑ"
+
+msgid "Hat"
+msgstr "Hat"
+
+msgid "Weight"
+msgstr "Kaal"
+
+msgid "Difference in coefficients"
+msgstr "Kordajate erinevus"
+
+msgid "Influential"
+msgstr "Mõjukas"
+
+msgid "No influential cases found."
+msgstr "Mõjukaid vaatlusi ei leitud."
+
+msgid "%1$sNo influential cases found."
+msgstr "%1$sMõjukaid vaatlusi ei leitud."
+
+msgid "Diagnostics are based on the subgroup models."
+msgstr "Diagnostika põhineb alamrühmade mudelitel."
+
+msgid "Diagnostics are based on the non-clustered model."
+msgstr "Diagnostika põhineb klasterdumiseta mudelil."
+
+msgid "Estimated Marginal Means and Contrasts Summary"
+msgstr "Hinnatud marginaalsete keskmiste ja kontrastide kokkuvõte"
+
+msgid "Estimated Marginal Means / Contrasts"
+msgstr "Hinnatud marginaalsed keskmised / kontrastid"
+
+msgid "(Effect Size)"
+msgstr "(Efekti suurus)"
+
+msgid "(Heterogeneity)"
+msgstr "(Heterogeensus)"
+
+msgid "Adjusted Estimate"
+msgstr "Korrigeeritud hinnang"
+
+msgid "Estimated Marginal Means"
+msgstr "Hinnatud marginaalsed keskmised"
+
+msgid "Level"
+msgstr "Tase"
+
+msgid "Estimate"
+msgstr "Hinnang"
+
+msgid "Heterogeneity Level"
+msgstr "Heterogeensuse tase"
+
+msgid "t"
+msgstr "t"
+
+msgid "z"
+msgstr "z"
+
+msgid "df"
+msgstr "df"
+
+msgid "p"
+msgstr "p"
+
+msgid "Contrasts"
+msgstr "Kontrastid"
+
+msgid "Comparison"
+msgstr "Võrdlus"
+
+msgid "Contrast tests based on Wald-type z-tests."
+msgstr "Kontrastide testid põhinevad Waldi tüüpi z-testidel."
+
+msgid "Mean - %1$sSD"
+msgstr "Keskmine - %1$sSD"
+
+msgid "Mean + %1$sSD"
+msgstr "Keskmine + %1$sSD"
+
+msgid "Adjusted estimate"
+msgstr "Korrigeeritud hinnang"
+
+msgid "Each marginal mean estimate is averaged across the levels of the remaining predictors."
+msgstr ""
+"Iga marginaalse keskmise hinnang on keskmistatud üle ülejäänud prediktorite "
+"tasemete."
+
+msgid "Each marginal mean estimate is averaged across the levels of the remaining predictors in a given subgroup."
+msgstr ""
+"Iga marginaalse keskmise hinnang on keskmistatud üle ülejäänud prediktorite "
+"tasemete antud alamrühmas."
+
+msgid "NAs in the marginal mean estimates were introduced due to the %1$s transformation. Please verify that you are using the correct effect size transformation."
+msgstr ""
+"NA-väärtused marginaalsete keskmiste hinnangutes tekkisid teisenduse tõttu: "
+"%1$s. Palun kontrollige, kas kasutate õiget efekti suuruse teisendust."
+
+msgid "The marginal mean estimates and intervals are transformed using %1$s transformation. For nonlinear transformations, transformed marginal means are interpreted as medians on the transformed scale."
+msgstr ""
+"Marginaalsete keskmiste hinnangud ja vahemikud on teisendatud (teisendus: "
+"%1$s). Mittelineaarsete teisenduste korral tõlgendatakse teisendatud "
+"marginaalseid keskmisi mediaanidena teisendatud skaalal."
+
+msgid "The estimates and intervals correspond to %1$s."
+msgstr "Hinnangud ja vahemikud vastavad: %1$s."
+
+msgid "Each contrast is averaged across the levels of the remaining predictors."
+msgstr "Iga kontrast on keskmistatud üle ülejäänud prediktorite tasemete."
+
+msgid "Contrasts of estimates marginal means cannot be transformed via the effect size transformation."
+msgstr ""
+"Hinnatud marginaalsete keskmiste kontraste ei saa efekti suuruse "
+"teisendusega teisendada."
+
+msgid "Contrasts of estimated marginal means are adjusted for multiple comparisons using %1$s correction."
+msgstr ""
+"Hinnatud marginaalsete keskmiste kontrastid on mitmese võrdlemise suhtes "
+"korrigeeritud (korrektsioon: %1$s)."
+
+msgid "Contrasts of estimated marginal means cannot be transformed via the link function. As such, the contrasts are summarized on the model scale: log(𝜏²)."
+msgstr ""
+"Hinnatud marginaalsete keskmiste kontraste ei saa seosefunktsiooniga "
+"teisendada. Seetõttu esitatakse kontrastid mudeli skaalal: log(𝜏²)."
+
+msgid "Contrasts of estimated marginal means cannot be transformed via the heterogeneity transformation. As such, the contrasts are summarized as 𝜏²."
+msgstr ""
+"Hinnatud marginaalsete keskmiste kontraste ei saa heterogeensuse "
+"teisendusega teisendada. Seetõttu esitatakse kontrastid kujul 𝜏²."
+
+msgid "Another analysis has already exported columns. Specify a prefix for the exported column names before exporting from this analysis."
+msgstr ""
+"Mõni teine analüüs on veerud juba eksportinud. Enne sellest analüüsist "
+"eksportimist määrake eksporditavate veergude nimede eesliide."
+
+msgid "Another analysis already exported columns with the same names. Specify a unique prefix for the exported column names."
+msgstr ""
+"Mõni teine analüüs on samade nimedega veerud juba eksportinud. Määrake "
+"eksporditavate veergude nimedele kordumatu eesliide."
+
+msgid "Estimating Meta-Analytic Model"
+msgstr "Metaanalüüsi mudeli hindamine"
+
+msgid "Full dataset"
+msgstr "Kogu andmestik"
+
+msgid "Estimating Subgroup Models"
+msgstr "Alamrühmade mudelite hindamine"
+
+msgid "The loaded distance matrix for '%1$s' does not match the dataset. The following levels are missing: %2$s."
+msgstr ""
+"Laaditud kauguste maatriks ('%1$s') ei vasta andmestikule. Puuduvad "
+"järgmised tasemed: %2$s."
+
+msgid "The loaded correlation matrix for '%1$s' does not match the dataset. The following levels are missing: %2$s."
+msgstr ""
+"Laaditud korrelatsioonimaatriks ('%1$s') ei vasta andmestikule. Puuduvad "
+"järgmised tasemed: %2$s."
+
+msgid "All observations were removed as influential."
+msgstr "Kõik vaatlused eemaldati kui mõjukad."
+
+msgid "Intercept"
+msgstr "Vabaliige"
+
+msgid "Heterogeneity test: not available"
+msgstr "Heterogeensuse test: pole saadaval"
+
+msgid "%1$s: not available"
+msgstr "%1$s: pole saadaval"
+
+msgid "Residual heterogeneity"
+msgstr "Jääkheterogeensus"
+
+msgid "not available"
+msgstr "pole saadaval"
+
+msgid "Moderation (effect size): %1$s"
+msgstr "Moderatsioon (efekti suurus): %1$s"
+
+msgid "Moderation (heterogeneity): %1$s"
+msgstr "Moderatsioon (heterogeensus): %1$s"
+
+msgid "Moderation: %1$s"
+msgstr "Moderatsioon: %1$s"
+
+msgid "%s%% CI"
+msgstr "%s%% CI"
+
+msgid "%s%% PI"
+msgstr "%s%% PI"
+
+msgid "Subgroup"
+msgstr "Alamrühm"
+
+msgid "Warning:"
+msgstr "Hoiatus:"
+
+msgid "Cluster-robust inference has very low effective degrees of freedom. When Satterthwaite df < 4, p-values should be interpreted with extreme caution."
+msgstr ""
+"Klasterdumise suhtes robustsetel järeldustel on väga vähe efektiivseid "
+"vabadusastmeid. Kui Satterthwaite'i df < 4, tuleks p-väärtusi tõlgendada "
+"äärmise ettevaatusega."
+
+msgid "Knapp-Hartung inference is based on very few residual degrees of freedom; results can be sensitive and should be interpreted cautiously."
+msgstr ""
+"Knappi-Hartungi järeldused põhinevad väga vähestel jääkide vabadusastmetel; "
+"tulemused võivad olla tundlikud ja neid tuleks tõlgendada ettevaatlikult."
+
+msgid "There are too few estimates to estimate the model."
+msgstr "Mudeli hindamiseks on hinnanguid liiga vähe."
+
+msgid "The model estimation failed with the following message: %1$s. Please, consider simplifying the model."
+msgstr ""
+"Mudeli hindamine ebaõnnestus järgmise teatega: %1$s. Palun kaaluge mudeli "
+"lihtsustamist."
+
+msgid "The cluster-robust standard errors could not be computed. Please, consider modifying the clustering settings in the 'Advanced' section."
+msgstr ""
+"Klasterdumise suhtes robustseid standardvigu ei õnnestunud arvutada. Palun "
+"kaaluge klasterdumise seadete muutmist jaotises 'Täpsemalt'."
+
+msgid "Fewer than two estimates."
+msgstr "Vähem kui kaks hinnangut."
+
+msgid "The selected 'Method' requires specification of the 'Weights' option in the 'Advanced' section."
+msgstr "Valitud 'Meetod' nõuab valiku 'Kaalud' määramist jaotises 'Täpsemalt'."
+
+msgid "The GLMM could not be estimated for the selected model. This can happen with sparse event counts, risk differences, random study effects, or a moderator structure that is too complex for the data. Try simplifying the moderator model, using the fixed study-effects GLMM, changing the effect-size measure if appropriate, or centering/scaling continuous moderators.\n\nMetafor reported: Cannot fit ML model."
+msgstr ""
+"GLMM-i ei õnnestunud valitud mudeli puhul hinnata. See võib juhtuda hõredate "
+"sündmuste arvude, riskide vahede, juhuslike uuringuefektide või andmete "
+"jaoks liiga keeruka moderaatorite struktuuri korral. Proovige lihtsustada "
+"moderaatorite mudelit, kasutada fikseeritud uuringuefektidega GLMM-i, "
+"vajaduse korral muuta efekti suuruse näitajat või tsentreerida/skaleerida "
+"pidevaid moderaatoreid.\n"
+"\n"
+"Metafori teade: Cannot fit ML model."
+
+msgid "Meta-Regression Summary"
+msgstr "Metaregressiooni kokkuvõte"
+
+msgid "Effect Size Meta-Regression Terms Tests"
+msgstr "Efekti suuruse metaregressiooni liikmete testid"
+
+msgid "Heterogeneity Meta-Regression Terms Tests"
+msgstr "Heterogeensuse metaregressiooni liikmete testid"
+
+msgid "F"
+msgstr "F"
+
+msgid "Qₘ"
+msgstr "Qₘ"
+
+msgid "df₁"
+msgstr "df₁"
+
+msgid "df₂"
+msgstr "df₂"
+
+msgid "p (permutation)"
+msgstr "p (permutatsioon)"
+
+msgid "Term tests based on Wald-type chi-squared tests."
+msgstr "Liikmete testid põhinevad Waldi tüüpi hii-ruut-testidel."
+
+msgid "Effect Size Meta-Regression Coefficients"
+msgstr "Efekti suuruse metaregressiooni kordajad"
+
+msgid "Heterogeneity Meta-Regression Coefficients"
+msgstr "Heterogeensuse metaregressiooni kordajad"
+
+msgid "Effect Size Meta-Regression Correlation Matrix"
+msgstr "Efekti suuruse metaregressiooni korrelatsioonimaatriks"
+
+msgid "Heterogeneity Meta-Regression Correlation Matrix"
+msgstr "Heterogeensuse metaregressiooni korrelatsioonimaatriks"
+
+msgid "Subgroup %1$s:"
+msgstr "Alamrühm %1$s:"
+
+msgid "%1$sThe term %2$s was completely removed from the model. Possible causes are missing values, collinear predictors, or missing crossed cells in an interaction term."
+msgstr ""
+"%1$sLiige %2$s eemaldati mudelist täielikult. Võimalikud põhjused on "
+"puuduvad väärtused, kollineaarsed prediktorid või puuduvad ristatud lahtrid "
+"interaktsiooni liikmes."
+
+msgid "%1$sThe term %2$s was partilly removed (%3$i/%4$i coefficients) from the model. Possible causes are missing values, collinear predictors, or missing crossed cells in an interaction term."
+msgstr ""
+"%1$sLiige %2$s eemaldati mudelist osaliselt (%3$i/%4$i kordajat). Võimalikud "
+"põhjused on puuduvad väärtused, kollineaarsed prediktorid või puuduvad "
+"ristatud lahtrid interaktsiooni liikmes."
+
+msgid "%1$sThe following coefficients were removed from the model: %2$s. Possible causes are missing values, collinear predictors, or missing crossed cells in an interaction term."
+msgstr ""
+"%1$sMudelist eemaldati järgmised kordajad: %2$s. Võimalikud põhjused on "
+"puuduvad väärtused, kollineaarsed prediktorid või puuduvad ristatud lahtrid "
+"interaktsiooni liikmes."
+
+msgid "Pooled effect"
+msgstr "Koondatud efekt"
+
+msgid "Indexes of %1$s moderation coefficients were specified in an incorrect format. Try '(1, 2)' to test the first two coefficients."
+msgstr ""
+"Moderatsioonikordajate (%1$s) indeksid määrati vales vormingus. Kahe esimese "
+"kordaja testimiseks proovige '(1, 2)'."
+
+msgid "The selected coefficients for %1$s moderation must be between 1 and %2$i (i.e., the number of regression parameters)."
+msgstr ""
+"Valitud moderatsioonikordajad (%1$s) peavad olema vahemikus 1 kuni %2$i (st "
+"regressiooniparameetrite arv)."
+
+msgid "Effect size (coef: %1$s)"
+msgstr "Efekti suurus (kordaja: %1$s)"
+
+msgid "Effect size coefficients %1$s correspond to %2$s."
+msgstr "Efekti suuruse kordajad %1$s vastavad: %2$s."
+
+msgid "Heterogeneity (coef: %1$s)"
+msgstr "Heterogeensus (kordaja: %1$s)"
+
+msgid "Heterogeneity coefficients %1$s correspond to %2$s."
+msgstr "Heterogeensuse kordajad %1$s vastavad: %2$s."
+
+msgid "The pooled effect size could not be calculated."
+msgstr "Koondatud efekti suurust ei õnnestunud arvutada."
+
+msgid "(coef ...)"
+msgstr "(kordaja ...)"
+
+msgid "Moderation effect size%1$s"
+msgstr "Efekti suuruse moderatsioon%1$s"
+
+msgid "Moderation%1$s"
+msgstr "Moderatsioon%1$s"
+
+msgid "Moderation heterogeneity%1$s"
+msgstr "Heterogeensuse moderatsioon%1$s"
+
+msgid "(coef: %1$s)"
+msgstr "(kordaja: %1$s)"
+
+msgid "Subgroup differences"
+msgstr "Alamrühmade erinevused"
+
+msgid "Model Summary"
+msgstr "Mudeli kokkuvõte"
+
+msgid "Meta-Analytic Tests"
+msgstr "Metaanalüüsi testid"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "The model for subgroup '%1$s' failed with the following error: %2$s"
+msgstr "Alamrühma '%1$s' mudel ebaõnnestus järgmise veaga: %2$s"
+
+msgid "Error:"
+msgstr "Viga:"
+
+msgid "Moderation test based on a Wald-type F-test."
+msgstr "Moderatsiooni test põhineb Waldi tüüpi F-testil."
+
+msgid "Moderation test based on a Wald-type chi-squared test."
+msgstr "Moderatsiooni test põhineb Waldi tüüpi hii-ruut-testil."
+
+msgid "Meta-Analytic Estimates"
+msgstr "Metaanalüüsi hinnangud"
+
+msgid "For unconditional models with random study effects, σ and σ² denote the study-level standard deviation and variance, respectively, and ρ denotes the correlation between study and group random effects."
+msgstr ""
+"Juhuslike uuringuefektidega tingimatute mudelite puhul tähistavad σ ja σ² "
+"vastavalt uuringu taseme standardhälvet ja dispersiooni ning ρ tähistab "
+"uuringu ja rühma juhuslike efektide korrelatsiooni."
+
+msgid "For unconditional models with random study effects, σ and σ² denote the study-level standard deviation and variance, respectively."
+msgstr ""
+"Juhuslike uuringuefektidega tingimatute mudelite puhul tähistavad σ ja σ² "
+"vastavalt uuringu taseme standardhälvet ja dispersiooni."
+
+msgid "For unconditional models with random study effects, ρ denotes the correlation between study and group random effects."
+msgstr ""
+"Juhuslike uuringuefektidega tingimatute mudelite puhul tähistab ρ uuringu ja "
+"rühma juhuslike efektide korrelatsiooni."
+
+msgid "Fit Measures"
+msgstr "Sobivusnäitajad"
+
+msgid "Observations"
+msgstr "Vaatlused"
+
+msgid "Log Lik."
+msgstr "Log. tõep."
+
+msgid "Deviance"
+msgstr "Hälbimus"
+
+msgid "AIC"
+msgstr "AIC"
+
+msgid "BIC"
+msgstr "BIC"
+
+msgid "AICc"
+msgstr "AICc"
+
+msgid "R²"
+msgstr "R²"
+
+msgid "Fixed effects tested using cluster-robust t-distribution."
+msgstr "Fikseeritud efekte testiti klasterdumise suhtes robustse t-jaotusega."
+
+msgid "Fixed effects tested using z-distribution."
+msgstr "Fikseeritud efekte testiti z-jaotusega."
+
+msgid "Fixed effects tested using t-distribution."
+msgstr "Fikseeritud efekte testiti t-jaotusega."
+
+msgid "Fixed effects tested using Knapp and Hartung adjustment."
+msgstr "Fikseeritud efekte testiti Knappi ja Hartungi korrektsiooniga."
+
+msgid "The heterogeneity model for 𝜏² is specified on the log scale."
+msgstr "𝜏² heterogeensuse mudel on määratud logaritmilisel skaalal."
+
+msgid "The heterogeneity model for 𝜏² is specified on the identity scale."
+msgstr "𝜏² heterogeensuse mudel on määratud samasusskaalal."
+
+msgid "pooled effect"
+msgstr "koondatud efekt"
+
+msgid "adjusted effect"
+msgstr "korrigeeritud efekt"
+
+msgid "Subgroup %1$s"
+msgstr "Alamrühm %1$s"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+msgid "NAs in the %1$s were introduced due to the %2$s transformation. Please verify that you are using the correct effect size transformation."
+msgstr ""
+"NA-väärtused (%1$s) tekkisid teisenduse tõttu: %2$s. Palun kontrollige, kas "
+"kasutate õiget efekti suuruse teisendust."
+
+msgid "The %1$s is transformed using %2$s transformation. For nonlinear transformations, the transformed estimate is interpreted as a median on the transformed scale."
+msgstr ""
+"Teisendatud on %1$s (teisendus: %2$s). Mittelineaarsete teisenduste korral "
+"tõlgendatakse teisendatud hinnangut mediaanina teisendatud skaalal."
+
+msgid "The pooled effect is evaluated at the average moderator design vector."
+msgstr ""
+"Koondatud efekt on arvutatud moderaatorite keskmise plaanivektori juures."
+
+msgid "The pooled effect size corresponds to the weighted average effect across studies."
+msgstr "Koondatud efekti suurus vastab uuringute kaalutud keskmisele efektile."
+
+msgid "The adjusted effect corresponds to the averaged effect size estimate across the levels of all moderators."
+msgstr ""
+"Korrigeeritud efekt vastab efekti suuruse hinnangule, mis on keskmistatud "
+"üle kõigi moderaatorite tasemete."
+
+msgid "The pooled heterogeneity estimate corresponds to the heterogeneity at the average of predictor values."
+msgstr ""
+"Koondatud heterogeensuse hinnang vastab heterogeensusele prediktorite "
+"keskmiste väärtuste juures."
+
+msgid "The I² and H² statistics are not available for heterogeneity models."
+msgstr "Statistikud I² ja H² ei ole heterogeensuse mudelite puhul saadaval."
+
+msgid "Heterogeneity confidence intervals are not available for this GLMM model type."
+msgstr ""
+"Heterogeensuse usaldusvahemikud ei ole seda tüüpi GLMM-i puhul saadaval."
+
+msgid "The Model Structure %1$s was not completely specified and was skipped."
+msgstr "Mudeli struktuur %1$s ei olnud täielikult määratud ja jäeti vahele."
+
+msgid "Prediction interval for the %1$s is not available for models with multiple heterogeneity estimates."
+msgstr ""
+"Prognoosivahemik (%1$s) ei ole saadaval mitme heterogeensuse hinnanguga "
+"mudelite puhul."
+
+msgid "Cluster-robust tests and confidence intervals were computed using %1$s as the clustering variable (%2$s). %3$s"
+msgstr ""
+"Klasterdumise suhtes robustsed testid ja usaldusvahemikud arvutati "
+"klasterdumise tunnusega %1$s (%2$s). %3$s"
+
+msgid "%1$i clusters; %2$i estimates per cluster"
+msgstr "klastreid %1$i; hinnanguid klastri kohta %2$i"
+
+msgid "%1$i clusters; min/median/max %2$i/%3$i/%4$i estimates per cluster"
+msgstr "klastreid %1$i; hinnanguid klastri kohta min/mediaan/max %2$i/%3$i/%4$i"
+
+msgid "clubSandwich was used with CR2 adjustment and Satterthwaite degrees of freedom."
+msgstr ""
+"Kasutati clubSandwichi CR2-korrektsiooni ja Satterthwaite'i vabadusastmetega."
+
+msgid "A CR1 small-sample correction was applied."
+msgstr "Rakendati väikese valimi korrektsiooni CR1."
+
+msgid "Unadjusted CR0 cluster-robust standard errors were used."
+msgstr ""
+"Kasutati korrigeerimata klasterdumise suhtes robustseid standardvigu CR0."
+
+msgid "Permutation p-value is based on %1$s permutations."
+msgstr "Permutatsiooni p-väärtuse aluseks olevate permutatsioonide arv: %1$s."
+
+msgid "Clustering is not supported when specifying a heterogeneity meta-regression model."
+msgstr ""
+"Heterogeensuse metaregressiooni mudeli määramisel klasterdumist ei toetata."
+
+msgid "The fixed value for tau2 must be a positive number."
+msgstr "Tau2 fikseeritud väärtus peab olema positiivne arv."
+
+msgid "The custom R code for extending the metafor call failed with the following message: %1$s"
+msgstr ""
+"Metafori kutse laiendamise kohandatud R-kood ebaõnnestus järgmise teatega: "
+"%1$s"
+
+msgid "Fisher's z to r"
+msgstr "Fisheri z → r"
+
+msgid "exponential"
+msgstr "eksponentfunktsioon"
+
+msgid "log odds to proportions"
+msgstr "logaritmitud šansid osakaaludeks"
+
+msgid "log odds to SMD (normal)"
+msgstr "logaritmitud šansid SMD-ks (normaaljaotus)"
+
+msgid "log odds to SMD (logistic)"
+msgstr "logaritmitud šansid SMD-ks (logistiline)"
+
+msgid "SMD to log odds (normal)"
+msgstr "SMD → logaritmitud šansid (normaaljaotus)"
+
+msgid "SMD to log odds (logistic)"
+msgstr "SMD → logaritmitud šansid (logistiline)"
+
+msgid "Hakstian & Whalen inverse α"
+msgstr "Hakstiani ja Whaleni pöördteisendus α"
+
+msgid "Bonett inverse α"
+msgstr "Bonetti pöördteisendus α"
+
+msgid "z to R²"
+msgstr "z R²-ks"
+
+msgid "SMD to Cohen's U₁"
+msgstr "SMD → Coheni U₁"
+
+msgid "SMD to Cohen's U₂"
+msgstr "SMD → Coheni U₂"
+
+msgid "SMD to Cohen's U₃"
+msgstr "SMD → Coheni U₃"
+
+msgid "SMD to CLES, Pr(superiority)"
+msgstr "SMD → CLES, Pr(paremus)"
+
+msgid "None"
+msgstr "Puudub"
+
+msgid "Bonferroni"
+msgstr "Bonferroni"
+
+msgid "Holm"
+msgstr "Holm"
+
+msgid "Hochberg"
+msgstr "Hochberg"
+
+msgid "Hommel"
+msgstr "Hommel"
+
+msgid "Benjamini-Hochberg"
+msgstr "Benjamini-Hochberg"
+
+msgid "Benjamini-Yekutieli"
+msgstr "Benjamini-Yekutieli"
+
+msgid "Metafor R Code"
+msgstr "Metafori R-kood"
+
+msgid "Distance Matrix"
+msgstr "Kauguste maatriks"
+
+msgid "Correlation Matrix"
+msgstr "Korrelatsioonimaatriks"
+
+msgid "All standard errors must be positive."
+msgstr "Kõik standardvead peavad olema positiivsed."
+
+msgid "Error reading the distance matrix file: %1$s"
+msgstr "Viga kauguste maatriksi faili lugemisel: %1$s"
+
+msgid "The distance matrix must be square. The number of rows (%1$i) does not match the number of columns (%2$i)."
+msgstr ""
+"Kauguste maatriks peab olema ruutmaatriks. Ridade arv (%1$i) ei vasta "
+"veergude arvule (%2$i)."
+
+msgid "Error reading the correlation matrix file: %1$s"
+msgstr "Viga korrelatsioonimaatriksi faili lugemisel: %1$s"
+
+msgid "Testing Inclusion of Random Effects / Model Structure"
+msgstr "Juhuslike efektide / mudeli struktuuri kaasamise testimine"
+
+msgid "Subgroup %1$s: Testing Inclusion of Random Effects / Model Structure"
+msgstr ""
+"Alamrühm %1$s: juhuslike efektide / mudeli struktuuri kaasamise testimine"
+
+msgid "Testing Inclusion of Nested Random Effects: %1$s"
+msgstr "Pesastatud juhuslike efektide kaasamise testimine: %1$s"
+
+msgid "Subgroup %1$s: Testing Inclusion of Nested Random Effects: %2$s"
+msgstr "Alamrühm %1$s: pesastatud juhuslike efektide kaasamise testimine: %2$s"
+
+msgid "Random Slopes"
+msgstr "Juhuslikud tõusud"
+
+msgid "Compound Symmetry"
+msgstr "Ühtlane sümmeetria"
+
+msgid "Heteroscedastic Compound Symmetry"
+msgstr "Heteroskedastiivne ühtlane sümmeetria"
+
+msgid "Unstructured"
+msgstr "Struktureerimata"
+
+msgid "Identity"
+msgstr "Ülekattes"
+
+msgid "Diagonal"
+msgstr "Diagonaalne"
+
+msgid "AR(1)"
+msgstr "AR(1)"
+
+msgid "Heteroskedastic AR(1)"
+msgstr "Heteroskedastiivne AR(1)"
+
+msgid "Continuous-Time AR"
+msgstr "Pideva ajaga AR"
+
+msgid "Exponential"
+msgstr "Eksponentjaotus"
+
+msgid "Gaussian"
+msgstr "Normaaljaotus"
+
+msgid "Linear"
+msgstr "Lineaarne"
+
+msgid "Rational Quadratic"
+msgstr "Ratsionaalne ruutfunktsioon"
+
+msgid "Spherical"
+msgstr "Sfääriline"
+
+msgid "Random Effects / Model Structure Summary"
+msgstr "Juhuslike efektide / mudeli struktuuri kokkuvõte"
+
+msgid "Simple / Nested Summary"
+msgstr "Lihtsa / pesastatud struktuuri kokkuvõte"
+
+msgid "Estimates"
+msgstr "Hinnangud"
+
+msgid "σ²"
+msgstr "σ²"
+
+msgid "σ"
+msgstr "σ"
+
+msgid "Levels"
+msgstr "Tasemed"
+
+msgid "Fixed"
+msgstr "Fikseeritud"
+
+msgid "Confidence Intervals"
+msgstr "Usaldusvahemikud"
+
+msgid "Inclusion Tests"
+msgstr "Kaasamise testid"
+
+msgid "Component Inclusion Test"
+msgstr "Komponentide kaasamise test"
+
+msgid "%1$s: Level Inclusion Test"
+msgstr "%1$s: tasemete kaasamise test"
+
+msgid "Removed Levels"
+msgstr "Eemaldatud tasemed"
+
+msgid "Removed Component"
+msgstr "Eemaldatud komponent"
+
+msgid "LRT"
+msgstr "LRT"
+
+msgid "Likelihood Ratio Test (LRT) and p-value are based on a comparison with the complete model."
+msgstr ""
+"Tõepärasuhte test (LRT) ja p-väärtus põhinevad võrdlusel täieliku mudeliga."
+
+msgid "Random Slopes Summary"
+msgstr "Juhuslike tõusude kokkuvõte"
+
+msgid "Structured"
+msgstr "Struktureeritud"
+
+msgid "Summary"
+msgstr "Kokkuvõte"
+
+msgid "Autoregressive"
+msgstr "Autoregressiivne"
+
+msgid "Spatial"
+msgstr "Ruumiline"
+
+msgid "Known Correlation Summary"
+msgstr "Teadaoleva korrelatsiooni kokkuvõte"
+
+msgid "Sqrt. Estimate"
+msgstr "Hinnangu ruutjuur"
+
+msgid "Levels:"
+msgstr "Tasemed:"
+
+msgid "Component:"
+msgstr "Komponent:"
+
+msgid "Estimates 𝜏²"
+msgstr "𝜏² hinnangud"
+
+msgid "Estimates ρ"
+msgstr "ρ hinnangud"
+
+msgid "Confidence intervals are not available for variance components fixed to zero (e.g., levels with a single estimate)."
+msgstr ""
+"Usaldusvahemikud ei ole saadaval nulliks fikseeritud "
+"dispersioonikomponentide puhul (nt ühe hinnanguga tasemed)."
+
+msgid "ρ"
+msgstr "ρ"
+
+msgid "Error reading the variance-covariance matrix file: %1$s"
+msgstr "Viga dispersiooni-kovariatsioonimaatriksi faili lugemisel: %1$s"
+
+msgid "The variance-covariance matrix must be square. The number of rows (%1$i) does not match the number of columns (%2$i)."
+msgstr ""
+"Dispersiooni-kovariatsioonimaatriks peab olema ruutmaatriks. Ridade arv "
+"(%1$i) ei vasta veergude arvule (%2$i)."
+
+msgid "The variance-covariance matrix must match the dimensions of the data set. The number of the matrix rows/columns (%1$i) does not match the number of observations in the dataset (%2$i)."
+msgstr ""
+"Dispersiooni-kovariatsioonimaatriks peab vastama andmestiku mõõtmetele. "
+"Maatriksi ridade/veergude arv (%1$i) ei vasta andmestiku vaatluste arvule "
+"(%2$i)."
+
+msgid "The supplied variance-covariance matrix is not positive definite."
+msgstr "Antud dispersiooni-kovariatsioonimaatriks ei ole positiivselt määratud."
+
+msgid "The Variance-Covariance Matrix could not be computed: There must be as many 'Correlation Matrix' entries as is the number of estimates within the largest 'Cluster'."
+msgstr ""
+"Dispersiooni-kovariatsioonimaatriksit ei õnnestunud arvutada: "
+"'Korrelatsioonimaatriksi' kirjeid peab olema sama palju kui hinnanguid "
+"suurimas 'Klastris'."
+
+msgid "Error computing the variance-covariance matrix: %1$s"
+msgstr "Viga dispersiooni-kovariatsioonimaatriksi arvutamisel: %1$s"
+
+msgid "Please provide a file with the precomputed variance-covariance matrix."
+msgstr ""
+"Palun andke eelnevalt arvutatud dispersiooni-kovariatsioonimaatriksi fail."
+
+msgid "Please provide a clustering variable for the correlation matrix."
+msgstr "Palun andke korrelatsioonimaatriksi klasterdumise tunnus."
+
+msgid "Please provide correlation matrix variables."
+msgstr "Palun andke korrelatsioonimaatriksi tunnused."
+
+msgid "The value of the correlation between construct types is set to 0. This corresponds to no adjustment for dependency between construct types."
+msgstr ""
+"Konstruktide tüüpide vahelise korrelatsiooni väärtus on 0. See tähendab, et "
+"konstruktide tüüpide vahelist sõltuvust ei korrigeerita."
+
+msgid "Please provide a file with the correlation matrix for the construct types."
+msgstr "Palun andke konstruktide tüüpide korrelatsioonimaatriksi fail."
+
+msgid "The value of the correlation between construct types is set to 0. This corresponds to no adjustment for dependency between constructs."
+msgstr ""
+"Konstruktide tüüpide vahelise korrelatsiooni väärtus on 0. See tähendab, et "
+"konstruktide vahelist sõltuvust ei korrigeerita."
+
+msgid "Please provide a file with the correlation matrix for the construct."
+msgstr "Palun andke konstruktide korrelatsioonimaatriksi fail."
+
+msgid "The value of the correlation between time lags is set to 0. This corresponds to no adjustment for dependency between time lags."
+msgstr ""
+"Ajaviidete vahelise korrelatsiooni väärtus on 0. See tähendab, et ajaviidete "
+"vahelist sõltuvust ei korrigeerita."
+
+msgid "The 'Group Size' for specifying dependency due to common group comparison is unspecified. As default, the groups are assumed to be equal."
+msgstr ""
+"Ühise rühma võrdlusest tuleneva sõltuvuse määramiseks vajalik 'Rühma suurus' "
+"on määramata. Vaikimisi eeldatakse, et rühmad on võrdsed."
+
+msgid "The model was estimated using the selected precomputed working effect-size variance-covariance matrix."
+msgstr ""
+"Mudelit hinnati valitud eelnevalt arvutatud efekti suuruse dispersiooni-"
+"kovariatsioonimaatriksiga (töömaatriks)."
+
+msgid "The model was estimated using a working effect-size variance-covariance matrix based on %1$s."
+msgstr ""
+"Mudelit hinnati efekti suuruse dispersiooni-kovariatsioonimaatriksiga "
+"(töömaatriks), mille alus on: %1$s."
+
+msgid "correlation matrix variables"
+msgstr "korrelatsioonimaatriksi tunnused"
+
+msgid "construct"
+msgstr "konstrukt"
+
+msgid "construct type"
+msgstr "konstrukti tüüp"
+
+msgid "group 1"
+msgstr "rühm 1"
+
+msgid "group 2"
+msgstr "rühm 2"
+
+msgid "group size 1"
+msgstr "rühma suurus 1"
+
+msgid "group size 2"
+msgstr "rühma suurus 2"
+
+msgid "with a common correlation of %1$s"
+msgstr "ühise korrelatsiooniga %1$s"
+
+msgid "with a known correlation matrix"
+msgstr "teadaoleva korrelatsioonimaatriksiga"
+
+msgid "%1$s as %2$s %3$s"
+msgstr "%1$s (%2$s) %3$s"
+
+msgid "%1$s as %2$s"
+msgstr "%1$s (%2$s)"
+
+msgid "%1$s with lag-1 correlation of %2$s"
+msgstr "%1$s, viite 1 korrelatsioon %2$s"
+
+msgid "%1$s and %2$s"
+msgstr "%1$s ja %2$s"
+
+msgid "%1$s, and %2$s"
+msgstr "%1$s ja %2$s"
+
+msgid "Error writing the variance-covariance matrix file: %1$s"
+msgstr "Viga dispersiooni-kovariatsioonimaatriksi faili kirjutamisel: %1$s"
+
+msgid "The selected method is only available for the penalized logistic regression pooling method."
+msgstr ""
+"Valitud meetod on saadaval ainult karistusega logistilise regressiooni "
+"koondamismeetodi puhul."
+
+msgid "The variable '%1$s' must contain positive values, but it contains %2$s in the study '%3$s'."
+msgstr ""
+"Tunnus '%1$s' peab sisaldama positiivseid väärtusi, kuid sisaldab väärtust "
+"%2$s uuringus '%3$s'."
+
+msgid "The variable '%1$s' must contain non-negative values, but it contains %2$s in the study '%3$s'."
+msgstr ""
+"Tunnus '%1$s' peab sisaldama mittenegatiivseid väärtusi, kuid sisaldab "
+"väärtust %2$s uuringus '%3$s'."
+
+msgid "The number of events exceeds the sample size in the study '%1$s' (treatment '%2$s')."
+msgstr "Sündmuste arv ületab valimi mahu uuringus '%1$s' (töötlus '%2$s')."
+
+msgid "The network meta-analysis requires at least two different treatments."
+msgstr "Võrgustiku metaanalüüs nõuab vähemalt kaht erinevat töötlust."
+
+msgid "The study '%1$s' contains the treatment '%2$s' in more than one arm. Each treatment can appear in a study only once."
+msgstr ""
+"Uuring '%1$s' sisaldab töötlust '%2$s' rohkem kui ühes harus. Iga töötlus "
+"võib uuringus esineda ainult üks kord."
+
+msgid "The study '%1$s' contains a comparison of the treatment '%2$s' with itself. The two treatments of a comparison must differ."
+msgstr ""
+"Uuring '%1$s' sisaldab töötluse '%2$s' võrdlust iseendaga. Võrdluse kaks "
+"töötlust peavad erinema."
+
+msgid "The study '%1$s' contains the comparison '%2$s' vs. '%3$s' more than once. Each comparison can appear in a study only once."
+msgstr ""
+"Uuring '%1$s' sisaldab võrdlust '%2$s' vs '%3$s' rohkem kui üks kord. Iga "
+"võrdlus võib uuringus esineda ainult üks kord."
+
+msgid "The variable '%1$s' is not constant within the study '%2$s'. The predictor and the subgroup must be study-level variables."
+msgstr ""
+"Tunnus '%1$s' ei ole uuringus '%2$s' konstantne. Prediktor ja alamrühm "
+"peavad olema uuringu taseme tunnused."
+
+msgid "Evidence Structure"
+msgstr "Tõenduse struktuur"
+
+msgid "Direct Evidence"
+msgstr "Otsene tõendus"
+
+msgid "Direct evidence proportion"
+msgstr "Otsese tõenduse osakaal"
+
+msgid "Mean path length"
+msgstr "Keskmine raja pikkus"
+
+msgid "Minimal parallelism"
+msgstr "Minimaalne paralleelsus"
+
+msgid "The mean path length and the minimal parallelism are not available for the Mantel-Haenszel, non-central hypergeometric, and penalized logistic regression pooling methods."
+msgstr ""
+"Keskmine raja pikkus ja minimaalne paralleelsus ei ole saadaval Mantel-"
+"Haenszeli, mittetsentraalse hüpergeomeetrilise jaotuse ja karistusega "
+"logistilise regressiooni koondamismeetodite puhul."
+
+msgid "For the non-central hypergeometric method, the direct evidence proportion compares the variance of the network estimate with the variance of the Mantel-Haenszel direct estimate, so comparisons with only direct evidence can have proportions below 1."
+msgstr ""
+"Mittetsentraalse hüpergeomeetrilise jaotuse meetodi puhul võrdleb otsese "
+"tõenduse osakaal võrgustiku hinnangu dispersiooni Mantel-Haenszeli otsese "
+"hinnangu dispersiooniga, seega võib ainult otsese tõendusega võrdluste "
+"osakaal olla alla 1."
+
+msgid "The minimal parallelism is not defined for a network of two treatments."
+msgstr "Minimaalne paralleelsus ei ole kahe töötlusega võrgustikus määratletud."
+
+msgid "Computing Contribution Matrix"
+msgstr "Panuste maatriksi arvutamine"
+
+msgid "Contribution Matrix"
+msgstr "Panuste maatriks"
+
+msgid "Network comparison"
+msgstr "Võrgustiku võrdlus"
+
+msgid "Percentage contribution of each direct comparison (columns) to each network estimate (rows)."
+msgstr ""
+"Iga otsese võrdluse (veerud) protsentuaalne panus igasse võrgustiku "
+"hinnangusse (read)."
+
+msgid "The study impact cannot be computed because removing a single study disconnects the network."
+msgstr ""
+"Uuringute mõju ei saa arvutada, sest ühe uuringu eemaldamine muudab "
+"võrgustiku mittesidusaks."
+
+msgid "Computing Study Impact"
+msgstr "Uuringute mõju arvutamine"
+
+msgid "Study Impact"
+msgstr "Uuringute mõju"
+
+msgid "Percentage loss of precision of each network estimate (columns) when the study (rows) is removed."
+msgstr ""
+"Iga võrgustiku hinnangu (veerud) täpsuse protsentuaalne kadu uuringu (read) "
+"eemaldamisel."
+
+msgid "Pairwise Meta-Analyses"
+msgstr "Paarikaupa metaanalüüsid"
+
+msgid "The confidence intervals and tests of the pairwise meta-analyses use the normal distribution, also if the t-distribution is used for the treatment effects of the network."
+msgstr ""
+"Paarikaupa metaanalüüside usaldusvahemikud ja testid kasutavad "
+"normaaljaotust ka siis, kui võrgustiku töötluste efektide puhul kasutatakse "
+"t-jaotust."
+
+msgid "The fixed between-study variance of the network meta-analysis is not applied: each pairwise meta-analysis estimates its own between-study variance by the %1$s estimator (a comparison with a single study has no between-study variance)."
+msgstr ""
+"Võrgustiku metaanalüüsi fikseeritud uuringutevahelist dispersiooni ei "
+"rakendata: iga paarikaupa metaanalüüs hindab oma uuringutevahelist "
+"dispersiooni (hindaja: %1$s; ühe uuringuga võrdlusel uuringutevahelist "
+"dispersiooni ei ole)."
+
+msgid "Penalized logistic regression provides no between-study variance: 𝜏² is not available for the pairwise meta-analyses."
+msgstr ""
+"Karistusega logistiline regressioon ei anna uuringutevahelist dispersiooni: 𝜏"
+"² ei ole paarikaupa metaanalüüside puhul saadaval."
+
+msgid "%1$s vs. %2$s"
+msgstr "%1$s vs %2$s"
+
+msgid "Network Meta-Regression"
+msgstr "Võrgustiku metaregressioon"
+
+msgid "Not available for the selected pooling method."
+msgstr "Pole valitud koondamismeetodi puhul saadaval."
+
+msgid "Network meta-regression supports a continuous predictor or a predictor with two levels."
+msgstr ""
+"Võrgustiku metaregressioon toetab pidevat või kahe tasemega prediktorit."
+
+msgid "The predictor has no variation among the studies."
+msgstr "Prediktor uuringute lõikes ei varieeru."
+
+msgid "For this input, netmeta treats the comparisons of a multi-arm study as independent in the meta-regression, so the standard errors may be understated."
+msgstr ""
+"Selle sisendi puhul käsitleb netmeta mitmeharulise uuringu võrdlusi "
+"metaregressioonis sõltumatutena, seega võivad standardvead olla alahinnatud."
+
+msgid "The predictor does not vary among the studies that include the reference treatment '%1$s'. Please, select another reference treatment."
+msgstr ""
+"Prediktor ei varieeru uuringutes, mis sisaldavad võrdlustöötlust '%1$s'. "
+"Palun valige mõni muu võrdlustöötlus."
+
+msgid "The network meta-regression does not support the DerSimonian-Laird estimator: the restricted maximum likelihood estimator is used."
+msgstr ""
+"Võrgustiku metaregressioon ei toeta DerSimoniani-Lairdi hindajat: "
+"kasutatakse piiratud suurima tõepära hindajat."
+
+msgid "The network meta-regression uses z-tests (the t-distribution is not available)."
+msgstr "Võrgustiku metaregressioon kasutab z-teste (t-jaotus ei ole saadaval)."
+
+msgid "The fixed value of the between-study variance is not applied in the network meta-regression: the between-study variance is estimated."
+msgstr ""
+"Uuringutevahelise dispersiooni fikseeritud väärtust võrgustiku "
+"metaregressioonis ei rakendata: uuringutevahelist dispersiooni hinnatakse."
+
+msgid "Network Meta-Regression Tests"
+msgstr "Võrgustiku metaregressiooni testid"
+
+msgid "Moderation"
+msgstr "Moderatsioon"
+
+msgid "The treatment effects are estimated at %1$s = %2$s (the reference level of the predictor); the slopes are the differences in the treatment effects between %1$s = %3$s and %1$s = %2$s."
+msgstr ""
+"Töötluste efektid on hinnatud juhul %1$s = %2$s (prediktori võrdlustase); "
+"tõusud on töötluste efektide erinevused juhtude %1$s = %3$s ja %1$s = %2$s "
+"vahel."
+
+msgid "The treatment effects are estimated at %1$s = 0."
+msgstr "Töötluste efektid on hinnatud juhul %1$s = 0."
+
+msgid "Network Meta-Regression Coefficients"
+msgstr "Võrgustiku metaregressiooni kordajad"
+
+msgid "The slopes and their standard errors are not transformed (they are shown on the scale of the analysis). No standard errors are shown for the transformed treatment effects."
+msgstr ""
+"Tõuse ja nende standardvigu ei teisendata (need on esitatud analüüsi skaalal)"
+". Teisendatud töötluste efektide standardvigu ei näidata."
+
+msgid "The slopes are not transformed (they are shown on the scale of the analysis)."
+msgstr "Tõuse ei teisendata (need on esitatud analüüsi skaalal)."
+
+msgid "%1$s vs. %2$s × %3$s"
+msgstr "%1$s vs %2$s × %3$s"
+
+msgid "Test for Subgroup Differences"
+msgstr "Alamrühmade erinevuste test"
+
+msgid "The test for subgroup differences requires network estimates from at least two subgroups."
+msgstr ""
+"Alamrühmade erinevuste test nõuab võrgustiku hinnanguid vähemalt kahest "
+"alamrühmast."
+
+msgid "No treatment comparison is estimated in at least two subgroups."
+msgstr "Ühtegi töötluste võrdlust ei hinnatud vähemalt kahes alamrühmas."
+
+msgid "The test is based on the estimates on the scale of the analysis (not transformed)."
+msgstr "Test põhineb hinnangutel analüüsi skaalal (teisendamata)."
+
+msgid "The component separator must be a single character."
+msgstr "Komponentide eraldaja peab olema üks märk."
+
+msgid "The inactive treatment '%1$s' must consist of a single component."
+msgstr "Mitteaktiivne töötlus '%1$s' peab koosnema ühest komponendist."
+
+msgid "Please, assign the component indicator variables."
+msgstr "Palun määrake komponentide indikaatortunnused."
+
+msgid "The component indicator '%1$s' must contain only the values 0 and 1."
+msgstr "Komponendi indikaator '%1$s' tohib sisaldada ainult väärtusi 0 ja 1."
+
+msgid "The component indicator '%1$s' is not constant within the treatment '%2$s'."
+msgstr "Komponendi indikaator '%1$s' ei ole töötluse '%2$s' piires konstantne."
+
+msgid "The component indicators are 0 for all treatments."
+msgstr "Komponentide indikaatorid on kõigil töötlustel 0."
+
+msgid "The interaction combination '%1$s' must consist of at least two active components."
+msgstr ""
+"Interaktsiooni kombinatsioon '%1$s' peab koosnema vähemalt kahest aktiivsest "
+"komponendist."
+
+msgid "The component model is not available for the selected pooling method."
+msgstr "Komponentmudel ei ole valitud koondamismeetodi puhul saadaval."
+
+msgid "The network is disconnected: the component model is fitted to the subnetworks jointly (the standard model is not available)."
+msgstr ""
+"Võrgustik on mittesidus: komponentmudel sobitatakse alamvõrgustikele ühiselt "
+"(standardmudel ei ole saadaval)."
+
+msgid "The following components are not uniquely identifiable: %1$s."
+msgstr "Järgmised komponendid ei ole üheselt identifitseeritavad: %1$s."
+
+msgid "Component Effects"
+msgstr "Komponentide efektid"
+
+msgid "Component"
+msgstr "Komponent"
+
+msgid "The effects of the components are relative to the inactive treatment %1$s."
+msgstr "Komponentide efektid on esitatud mitteaktiivse töötluse %1$s suhtes."
+
+msgid "No inactive treatment was selected. Each treatment name contributes its components to the model, including the reference treatment."
+msgstr ""
+"Mitteaktiivset töötlust ei valitud. Iga töötluse nimi, sh võrdlustöötluse "
+"oma, annab mudelisse oma komponendid."
+
+msgid "Components"
+msgstr "Komponendid"
+
+msgid "Component Forest Plot"
+msgstr "Komponentide metsagraafik"
+
+msgid "The network is disconnected: it consists of %1$s separate subnetworks, %2$s."
+msgstr "Võrgustik on mittesidus: eraldi alamvõrgustikke on %1$s, %2$s."
+
+msgid "A component network meta-analysis can analyse disconnected networks."
+msgstr ""
+"Komponentide võrgustiku metaanalüüsiga saab analüüsida mittesidusaid "
+"võrgustikke."
+
+msgid "Study '%1$s' has a wrong number of comparisons: a study with %2$s arms needs all %3$s pairwise comparisons."
+msgstr ""
+"Uuringus '%1$s' on vale arv võrdlusi: kui harusid on %2$s, on vaja kõiki "
+"paarikaupa võrdlusi (%3$s)."
+
+msgid "Please check the data of the multi-arm studies. The tolerance of the consistency check can be changed by the 'Multi-arm consistency tolerance' option in the 'Advanced' section."
+msgstr ""
+"Palun kontrollige mitmeharuliste uuringute andmeid. Kooskõla kontrolli "
+"lubatud hälvet saab muuta jaotise 'Täpsemalt' valikuga 'Mitmeharuliste "
+"uuringute kooskõla lubatud hälve'."
+
+msgid "Please check the data of the multi-arm studies."
+msgstr "Palun kontrollige mitmeharuliste uuringute andmeid."
+
+msgid "The analysis failed after the studies and designs that the selected pooling method cannot analyse (studies without events or with all events, and treatment arms without events or with all events in a design) were excluded: the exclusions can disconnect the network. Penalized logistic regression keeps all studies and designs."
+msgstr ""
+"Analüüs ebaõnnestus pärast nende uuringute ja katseplaanide väljajätmist, "
+"mida valitud koondamismeetod ei saa analüüsida (uuringud, milles ei ole "
+"sündmusi või milles sündmus esines kõigil, ja töötlusharud, milles "
+"katseplaani piires ei ole sündmusi või milles sündmus esines kõigil): "
+"väljajätmised võivad muuta võrgustiku mittesidusaks. Karistusega logistiline "
+"regressioon säilitab kõik uuringud ja katseplaanid."
+
+msgid "The error of the analysis: %1$s"
+msgstr "Analüüsi viga: %1$s"
+
+msgid "Penalized logistic regression requires at least three treatments."
+msgstr "Karistusega logistiline regressioon nõuab vähemalt kolme töötlust."
+
+msgid "Estimating Network Meta-Analysis"
+msgstr "Võrgustiku metaanalüüsi hindamine"
+
+msgid "Inconsistency"
+msgstr "Ebakooskõla"
+
+msgid "Within-Design Heterogeneity"
+msgstr "Katseplaanide sisene heterogeensus"
+
+msgid "Design"
+msgstr "Katseplaan"
+
+msgid "Between-Designs Inconsistency After Detaching Single Designs"
+msgstr ""
+"Katseplaanide vaheline ebakooskõla pärast üksikute katseplaanide eraldamist"
+
+msgid "Detached design"
+msgstr "Eraldatud katseplaan"
+
+msgid "Not available for a network of two treatments."
+msgstr "Pole kahe töötlusega võrgustiku puhul saadaval."
+
+msgid "Designs whose removal disconnects the network cannot be detached and are not shown."
+msgstr ""
+"Katseplaane, mille eemaldamine muudab võrgustiku mittesidusaks, ei saa "
+"eraldada ja neid ei näidata."
+
+msgid "Separating Direct and Indirect Evidence"
+msgstr "Otsese ja kaudse tõenduse eraldamine"
+
+msgid "Direct and Indirect Evidence"
+msgstr "Otsene ja kaudne tõendus"
+
+msgid "Direct proportion"
+msgstr "Otsene osakaal"
+
+msgid "Network"
+msgstr "Võrgustik"
+
+msgid "Direct"
+msgstr "Otsene"
+
+msgid "Indirect"
+msgstr "Kaudne"
+
+msgid "Ratio"
+msgstr "Suhe"
+
+msgid "Difference"
+msgstr "Vahe"
+
+msgid "Lower %s%% CI"
+msgstr "Alumine %s%% CI"
+
+msgid "Upper %s%% CI"
+msgstr "Ülemine %s%% CI"
+
+msgid "The direct and indirect evidence were separated using the %1$s method."
+msgstr "Otsene ja kaudne tõendus eraldati järgmise meetodiga: %1$s."
+
+msgid "The SIDDE method of the Mantel-Haenszel and non-central hypergeometric fits provides no direct evidence proportion."
+msgstr ""
+"SIDDE meetod ei anna Mantel-Haenszeli ja mittetsentraalse hüpergeomeetrilise "
+"jaotuse mudelite puhul otsese tõenduse osakaalu."
+
+msgid "Node splitting uses normal-theory (z) inference."
+msgstr "Sõlmede jagamine kasutab normaaljaotusel (z) põhinevaid järeldusi."
+
+msgid "The node-splitting forest plot shows normal-theory (z) intervals, also for the network estimates."
+msgstr ""
+"Sõlmede jagamise metsagraafik näitab normaaljaotusel (z) põhinevaid "
+"vahemikke, ka võrgustiku hinnangute puhul."
+
+msgid "The test of disagreement (z, p) is on the analysis scale."
+msgstr "Lahknevuse test (z, p) on analüüsi skaalal."
+
+msgid "There are no comparisons with both direct and indirect evidence."
+msgstr "Ühelgi võrdlusel ei ole nii otsest kui ka kaudset tõendust."
+
+msgid "Direct vs. indirect"
+msgstr "Otsene vs kaudne"
+
+msgid "Net Heat Plot"
+msgstr "Võrgustiku soojuskaart"
+
+msgid "The net heat plot is not available for a network with only %1$s designs."
+msgstr ""
+"Võrgustiku soojuskaart ei ole saadaval, sest katseplaane on võrgustikus "
+"ainult %1$s."
+
+msgid "The net heat plot is not available because the network does not contain a loop of more than one design."
+msgstr ""
+"Võrgustiku soojuskaart ei ole saadaval, sest võrgustikus ei ole rohkem kui "
+"ühest katseplaanist koosnevat tsüklit."
+
+msgid "The net heat plot is not available because the network contains no between-design heterogeneity."
+msgstr ""
+"Võrgustiku soojuskaart ei ole saadaval, sest võrgustikus ei ole "
+"katseplaanide vahelist heterogeensust."
+
+msgid "The net heat plot is not available because the network contains too few informative designs."
+msgstr ""
+"Võrgustiku soojuskaart ei ole saadaval, sest võrgustikus on liiga vähe "
+"informatiivseid katseplaane."
+
+msgid "Reduction in Q"
+msgstr "Q vähenemine"
+
+msgid "Network Plot"
+msgstr "Võrgustiku graafik"
+
+msgid "The edge widths by precision are not available for the component model of a disconnected network: the edge widths show the number of studies."
+msgstr ""
+"Täpsuse järgi määratud servade laiused ei ole mittesidusa võrgustiku "
+"komponentmudeli puhul saadaval: servade laiused näitavad uuringute arvu."
+
+msgid "Multi-arm study"
+msgstr "Mitmeharuline uuring"
+
+msgid "vs. %1$s"
+msgstr "vs %1$s"
+
+msgid "Small-Study Effects"
+msgstr "Väikeste uuringute efektid"
+
+msgid "Comparison-Adjusted Funnel Plot"
+msgstr "Võrdluste suhtes korrigeeritud lehtrigraafik"
+
+msgid "There are no comparisons with an effect size and a standard error."
+msgstr "Ühelgi võrdlusel ei ole efekti suurust ja standardviga."
+
+msgid "Comparison-Adjusted Effect Size"
+msgstr "Võrdluste suhtes korrigeeritud efekti suurus"
+
+msgid "Funnel Plot Asymmetry Tests"
+msgstr "Lehtrigraafiku asümmeetria testid"
+
+msgid "Statistic"
+msgstr "Statistik"
+
+msgid "Asymmetry tests require at least 10 comparisons."
+msgstr "Asümmeetria testid nõuavad vähemalt 10 võrdlust."
+
+msgid "Egger (t)"
+msgstr "Egger (t)"
+
+msgid "Begg and Mazumdar (z)"
+msgstr "Begg ja Mazumdar (z)"
+
+msgid "Thompson and Sharp (t)"
+msgstr "Thompson ja Sharp (t)"
+
+msgid "netmeta R Code"
+msgstr "netmeta R-kood"
+
+msgid "Complete cases of the variables used by the analysis"
+msgstr "Analüüsis kasutatud tunnuste täielikud vaatlused"
+
+msgid "The contrasts could not be computed:"
+msgstr "Kontraste ei õnnestunud arvutada:"
+
+msgid "The module reported: %1$s"
+msgstr "Mooduli teade: %1$s"
+
+msgid "The standard network meta-analysis is not available for a disconnected network:"
+msgstr ""
+"Standardne võrgustiku metaanalüüs ei ole mittesidusa võrgustiku puhul "
+"saadaval:"
+
+msgid "The network meta-analysis could not be fitted:"
+msgstr "Võrgustiku metaanalüüsi ei õnnestunud sobitada:"
+
+msgid "Network meta-regression"
+msgstr "Võrgustiku metaregressioon"
+
+msgid "The levels of the predictor are renamed (see the factor() call): netmetareg() fails if a level has the name of a treatment."
+msgstr ""
+"Prediktori tasemed on ümber nimetatud (vt kutset factor()): netmetareg() "
+"ebaõnnestub, kui mõnel tasemel on töötluse nimi."
+
+msgid "Labels of the levels in metareg$results (columns cov_lvl and cov_ref; the first level is the reference level):"
+msgstr ""
+"Tasemete sildid objektis metareg$results (veerud cov_lvl ja cov_ref; esimene "
+"tase on võrdlustase):"
+
+msgid "Component model (additive component network meta-analysis)"
+msgstr "Komponentmudel (aditiivne komponentide võrgustiku metaanalüüs)"
+
+msgid "Not estimable (reported as NA by the module): %1$s."
+msgstr "Pole hinnatav (moodul esitab väärtusena NA): %1$s."
+
+msgid "Treatment Ranking"
+msgstr "Töötluste pingerida"
+
+msgid "Simulating Rank Probabilities"
+msgstr "Astakute tõenäosuste simuleerimine"
+
+msgid "Ranking of Treatments"
+msgstr "Töötluste pingerida"
+
+msgid "Treatment"
+msgstr "Töötlus"
+
+msgid "P-score"
+msgstr "P-skoor"
+
+msgid "SUCRA"
+msgstr "SUCRA"
+
+msgid "P(best)"
+msgstr "P(parim)"
+
+msgid "Mean rank"
+msgstr "Keskmine astak"
+
+msgid "Median rank"
+msgstr "Mediaanastak"
+
+msgid "Negative treatment effects are considered beneficial."
+msgstr "Kasulikuks peetakse töötluste negatiivseid efekte."
+
+msgid "Positive treatment effects are considered beneficial."
+msgstr "Kasulikuks peetakse töötluste positiivseid efekte."
+
+msgid "The ranking metrics other than the P-score are based on %1$s simulations of the treatment effects."
+msgstr ""
+"Pingerea näitajad peale P-skoori põhinevad töötluste efektide "
+"simulatsioonidel (arv: %1$s)."
+
+msgid "The P-scores are based on the p-values of the normal distribution because the network has no degrees of freedom for heterogeneity (the t-distribution is not available)."
+msgstr ""
+"P-skoorid põhinevad normaaljaotuse p-väärtustel, sest võrgustikul ei ole "
+"heterogeensuse vabadusastmeid (t-jaotus ei ole saadaval)."
+
+msgid "Rankogram"
+msgstr "Rankogramm"
+
+msgid "Rank"
+msgstr "Astak"
+
+msgid "Cumulative probability"
+msgstr "Kumulatiivne tõenäosus"
+
+msgid "Probability"
+msgstr "Tõenäosus"
+
+msgid "NAs in the treatment effects were introduced due to the %1$s transformation. Please verify that you are using the correct effect size transformation."
+msgstr ""
+"NA-väärtused töötluste efektides tekkisid teisenduse tõttu: %1$s. Palun "
+"kontrollige, kas kasutate õiget efekti suuruse teisendust."
+
+msgid "The treatment effects are transformed using %1$s transformation. For nonlinear transformations, the transformed estimates are interpreted as medians on the transformed scale."
+msgstr ""
+"Töötluste efektid on teisendatud (teisendus: %1$s). Mittelineaarsete "
+"teisenduste korral tõlgendatakse teisendatud hinnanguid mediaanidena "
+"teisendatud skaalal."
+
+msgid "Estimates above one indicate higher values for the treatment than for %1$s."
+msgstr ""
+"Ühest suuremad hinnangud näitavad, et töötluse väärtused on suuremad kui "
+"võrdlustöötlusel %1$s."
+
+msgid "Positive estimates indicate higher values for the treatment than for %1$s."
+msgstr ""
+"Positiivsed hinnangud näitavad, et töötluse väärtused on suuremad kui "
+"võrdlustöötlusel %1$s."
+
+msgid "Estimates above one indicate higher values for the first treatment of the comparison than for the second."
+msgstr ""
+"Ühest suuremad hinnangud näitavad, et võrdluse esimese töötluse väärtused on "
+"suuremad kui teisel."
+
+msgid "Positive estimates indicate higher values for the first treatment of the comparison than for the second."
+msgstr ""
+"Positiivsed hinnangud näitavad, et võrdluse esimese töötluse väärtused on "
+"suuremad kui teisel."
+
+msgid "Subgroup '%1$s'"
+msgstr "Alamrühm '%1$s'"
+
+msgid "%1$s: the results could not be computed: %2$s"
+msgstr "%1$s: tulemusi ei õnnestunud arvutada: %2$s"
+
+msgid "The ranking is not available because some treatment comparisons are not estimable (the treatments are in different subnetworks and their components do not identify the contrasts)."
+msgstr ""
+"Pingerida ei ole saadaval, sest mõned töötluste võrdlused ei ole hinnatavad "
+"(töötlused on eri alamvõrgustikes ja nende komponendid ei identifitseeri "
+"kontraste)."
+
+msgid "Network Meta-Analysis Summary"
+msgstr "Võrgustiku metaanalüüsi kokkuvõte"
+
+msgid "Input Summary"
+msgstr "Sisendi kokkuvõte"
+
+msgid "Studies (k)"
+msgstr "Uuringud (k)"
+
+msgid "Comparisons (m)"
+msgstr "Võrdlused (m)"
+
+msgid "Treatments (n)"
+msgstr "Töötlused (n)"
+
+msgid "Designs (d)"
+msgstr "Katseplaanid (d)"
+
+msgid "Multi-arm studies"
+msgstr "Mitmeharulised uuringud"
+
+msgid "Person-time"
+msgstr "Inimaeg"
+
+msgid "and %1$i more"
+msgstr "ja veel %1$i"
+
+msgid "Penalized logistic regression models random effects by a dispersion factor. The between-study variance, the Q statistics, I², and the prediction intervals are not available."
+msgstr ""
+"Karistusega logistiline regressioon modelleerib juhuslikke efekte "
+"hajuvusteguriga. Uuringutevaheline dispersioon, Q-statistikud, I² ja "
+"prognoosivahemikud ei ole saadaval."
+
+msgid "Network Meta-Analytic Tests"
+msgstr "Võrgustiku metaanalüüsi testid"
+
+msgid "Select a reference treatment to see results that depend on this choice."
+msgstr "Valige võrdlustöötlus, et näha sellest valikust sõltuvaid tulemusi."
+
+msgid "Heterogeneity and inconsistency tests are not available for the selected pooling method."
+msgstr ""
+"Heterogeensuse ja ebakooskõla testid ei ole valitud koondamismeetodi puhul "
+"saadaval."
+
+msgid "No heterogeneity or inconsistency tests are available because the network has no degrees of freedom."
+msgstr ""
+"Heterogeensuse ega ebakooskõla testid ei ole saadaval, sest võrgustikul ei "
+"ole vabadusastmeid."
+
+msgid "Additive model"
+msgstr "Aditiivne mudel"
+
+msgid "Standard model"
+msgstr "Standardmudel"
+
+msgid "Total"
+msgstr "Kokku"
+
+msgid "Within designs"
+msgstr "Katseplaanide sees"
+
+msgid "Between designs"
+msgstr "Katseplaanide vahel"
+
+msgid "Between designs (design-by-treatment interaction)"
+msgstr "Katseplaanide vahel (katseplaani ja töötluse interaktsioon)"
+
+msgid "The between-study variance 𝜏² was fixed to %1$s."
+msgstr "Uuringutevaheline dispersioon 𝜏² fikseeriti väärtusele %1$s."
+
+msgid "Network Treatment Effects"
+msgstr "Võrgustiku töötluste efektid"
+
+msgid "Treatment Effects vs. %1$s"
+msgstr "Töötluste efektid vs %1$s"
+
+msgid "Treatment Effects"
+msgstr "Töötluste efektid"
+
+msgid "%1$s: the t-distribution is not available because the network has no degrees of freedom for heterogeneity; z-tests are reported (the statistic is z, df is empty)."
+msgstr ""
+"%1$s: t-jaotus ei ole saadaval, sest võrgustikul ei ole heterogeensuse "
+"vabadusastmeid; esitatakse z-testid (statistik on z, df on tühi)."
+
+msgid "The t-distribution is not available because the network has no degrees of freedom for heterogeneity; z-tests are reported."
+msgstr ""
+"T-jaotus ei ole saadaval, sest võrgustikul ei ole heterogeensuse "
+"vabadusastmeid; esitatakse z-testid."
+
+msgid "Prediction intervals are based on very few degrees of freedom and may be very wide."
+msgstr ""
+"Prognoosivahemikud põhinevad väga vähestel vabadusastmetel ja võivad olla "
+"väga laiad."
+
+msgid "Prediction intervals are not available because the network has fewer than two degrees of freedom for heterogeneity (the degrees of freedom of the overall Q statistic)."
+msgstr ""
+"Prognoosivahemikud ei ole saadaval, sest võrgustikul on vähem kui kaks "
+"heterogeensuse vabadusastet (üldise Q-statistiku vabadusastmed)."
+
+msgid "Reference treatment '%1$s' is not part of the analysed network (%2$s); '%3$s' is used as reference."
+msgstr ""
+"Võrdlustöötlus '%1$s' ei kuulu analüüsitavasse võrgustikku (%2$s); "
+"võrdlustasemena kasutatakse töötlust '%3$s'."
+
+msgid "Reference treatment '%1$s' is not part of the analysed network; '%2$s' is used as reference."
+msgstr ""
+"Võrdlustöötlus '%1$s' ei kuulu analüüsitavasse võrgustikku; võrdlustasemena "
+"kasutatakse töötlust '%2$s'."
+
+msgid "The effect of a comparison is not estimable (NA) if the treatments are in different subnetworks and their components do not identify the contrast."
+msgstr ""
+"Võrdluse efekt ei ole hinnatav (NA), kui töötlused on eri alamvõrgustikes ja "
+"nende komponendid ei identifitseeri kontrasti."
+
+msgid "League Table"
+msgstr "Liigatabel"
+
+msgid "The treatments could not be ordered by the ranking: %1$s"
+msgstr "Töötlusi ei õnnestunud pingerea järgi järjestada: %1$s"
+
+msgid "Lower triangle: network estimates of the column treatment versus the row treatment. Upper triangle: direct estimates of the row treatment versus the column treatment."
+msgstr ""
+"Alumine kolmnurk: veeru töötluse võrgustiku hinnangud võrreldes rea "
+"töötlusega. Ülemine kolmnurk: rea töötluse otsesed hinnangud võrreldes veeru "
+"töötlusega."
+
+msgid "Lower triangle: network estimates of the column treatment versus the row treatment. Upper triangle: network estimates of the row treatment versus the column treatment."
+msgstr ""
+"Alumine kolmnurk: veeru töötluse võrgustiku hinnangud võrreldes rea "
+"töötlusega. Ülemine kolmnurk: rea töötluse võrgustiku hinnangud võrreldes "
+"veeru töötlusega."
+
+msgid "The confidence intervals of the direct estimates (upper triangle) are based on the normal distribution; the confidence intervals of the network estimates (lower triangle) are based on the t-distribution."
+msgstr ""
+"Otseste hinnangute (ülemine kolmnurk) usaldusvahemikud põhinevad "
+"normaaljaotusel; võrgustiku hinnangute (alumine kolmnurk) usaldusvahemikud "
+"põhinevad t-jaotusel."
+
+msgid "The component model with indicators requires the component indicator variables."
+msgstr "Indikaatoritega komponentmudel nõuab komponentide indikaatortunnuseid."
+
+msgid "The fixed value for tau2 must be a finite, non-negative number."
+msgstr "Tau2 fikseeritud väärtus peab olema lõplik mittenegatiivne arv."
+
+msgid "The within-cluster correlation is set to 0. This corresponds to no adjustment for dependency between effect sizes within clusters."
+msgstr ""
+"Klastrisisene korrelatsioon on 0. See tähendab, et klastrisiseste efekti "
+"suuruste sõltuvust ei korrigeerita."
+
+msgid "Please provide a time variable for autoregressive correlation structures."
+msgstr "Palun andke autoregressiivsete korrelatsioonistruktuuride ajatunnus."
+
+msgid "The lag-1 correlation is set to 0. This corresponds to no time-based dependency adjustment."
+msgstr ""
+"Viite 1 korrelatsioon on 0. See tähendab, et ajast tulenevat sõltuvust ei "
+"korrigeerita."
+
+msgid "Please provide a construct variable for compound symmetry times autoregressive correlation structures."
+msgstr ""
+"Palun andke konstrukti tunnus korrelatsioonistruktuuride 'ühtlane sümmeetria "
+"× autoregressiivne' jaoks."
+
+msgid "Aggregation Summary"
+msgstr "Koondamise kokkuvõte"
+
+msgid "Input Rows"
+msgstr "Sisendi read"
+
+msgid "Clusters"
+msgstr "Klastrid"
+
+msgid "Method"
+msgstr "Meetod"
+
+msgid "Effect size aggregation was not run yet."
+msgstr "Efekti suuruste koondamist ei ole veel käivitatud."
+
+msgid "Independent"
+msgstr "Sõltumatu"
+
+msgid "Compound symmetry"
+msgstr "Ühtlane sümmeetria"
+
+msgid "Compound symmetry + autoregressive"
+msgstr "Ühtlane sümmeetria + autoregressiivne"
+
+msgid "Compound symmetry × autoregressive"
+msgstr "Ühtlane sümmeetria × autoregressiivne"
+
+msgid "Precomputed variance-covariance matrix"
+msgstr "Eelnevalt arvutatud dispersiooni-kovariatsioonimaatriks"
+
+msgid "Correlation matrix"
+msgstr "Korrelatsioonimaatriks"
+
+msgid "Constructs/groups/times"
+msgstr "Konstruktid/rühmad/ajad"
+
+msgid "sampling variance"
+msgstr "valimijaotuse dispersioon"
+
+msgid "standard error"
+msgstr "standardviga"
+
+msgid "aggregated effect-size, %1$s, and cluster-size"
+msgstr "koondatud efekti suurus, %1$s ja klastri suurus"
+
+msgid "aggregated effect-size and %1$s"
+msgstr "koondatud efekti suurus ja %1$s"
+
+msgid "%1$i input rows were aggregated into %2$i cluster-level estimates. The %3$s columns were added to the dataset at the first row of each cluster."
+msgstr ""
+"Sisendi read (%1$i) koondati klastri taseme hinnanguteks (%2$i). Andmestikku "
+"lisati iga klastri esimesele reale järgmised veerud: %3$s."
+
+msgid "Aggregation used the selected precomputed working effect-size variance-covariance matrix."
+msgstr ""
+"Koondamisel kasutati valitud eelnevalt arvutatud efekti suuruse dispersiooni-"
+"kovariatsioonimaatriksit (töömaatriks)."
+
+msgid "Aggregation used a working effect-size variance-covariance matrix based on %1$s."
+msgstr ""
+"Koondamisel kasutati efekti suuruse dispersiooni-kovariatsioonimaatriksit "
+"(töömaatriks), mille alus on: %1$s."
+
+msgid "Aggregation assumed independent sampling errors within clusters."
+msgstr "Koondamisel eeldati, et klastrisisesed valimivead on sõltumatud."
+
+msgid "Aggregation used compound-symmetry sampling-error dependence within clusters with within-cluster correlation %1$s."
+msgstr ""
+"Koondamisel kasutati klastrisiseste valimivigade ühtlase sümmeetria "
+"sõltuvust; klastrisisene korrelatsioon on %1$s."
+
+msgid "Aggregation used autoregressive sampling-error dependence over %1$s with lag-1 correlation %2$s."
+msgstr ""
+"Koondamisel kasutati valimivigade autoregressiivset sõltuvust (aeg: %1$s); "
+"viite 1 korrelatsioon on %2$s."
+
+msgid "Aggregation used compound-symmetry plus autoregressive sampling-error dependence within clusters with within-cluster correlation %1$s and lag-1 correlation %2$s over %3$s."
+msgstr ""
+"Koondamisel kasutati klastrisiseste valimivigade sõltuvust 'ühtlane "
+"sümmeetria + autoregressiivne'; klastrisisene korrelatsioon on %1$s ja viite "
+"1 korrelatsioon on %2$s (aeg: %3$s)."
+
+msgid "Aggregation used compound-symmetry times autoregressive sampling-error dependence for %1$s with within-cluster correlation %2$s and lag-1 correlation %3$s over %4$s."
+msgstr ""
+"Koondamisel kasutati valimivigade sõltuvust 'ühtlane sümmeetria × "
+"autoregressiivne' (konstrukt: %1$s); klastrisisene korrelatsioon on %2$s ja "
+"viite 1 korrelatsioon on %3$s (aeg: %4$s)."
+
+msgid "Cannot compute outcomes. Check that all of the required information is specified via the appropriate arguments (i.e. an Effect Size and either Standard Error, Sampling Variance, or 95%% Confidence Interval)."
+msgstr ""
+"Väljundeid ei saa arvutada. Kontrollige, kas kogu vajalik teave on vastavate "
+"argumentidega määratud (st efekti suurus ja kas standardviga, valimijaotuse "
+"dispersioon või 95%% usaldusvahemik)."
+
+msgid "Step"
+msgstr "Samm"
+
+msgid "Computed"
+msgstr "Arvutatud"
+
+msgid "Total Computed"
+msgstr "Arvutatud kokku"
+
+msgid "Effect size calculation was not run yet."
+msgstr "Efekti suuruse arvutamist ei ole veel käivitatud."
+
+msgid "Effect sizes were successfully computed and added to the dataset for each data entry."
+msgstr ""
+"Efekti suurused arvutati edukalt ja lisati andmestikku iga andmekirje kohta."
+
+msgid "Effect sizes were successfully computed and added to the dataset for %1$i out of %2$i data entries."
+msgstr ""
+"Efekti suurused arvutati edukalt ja lisati andmestikku; andmekirjeid: %1$i/"
+"%2$i."
+
+msgid "Error in Step %1$i:"
+msgstr "Viga sammus %1$i:"
+
+msgid "Publication bias: %1$s"
+msgstr "Avaldamisnihe: %1$s"
+
+msgid "The fixed effect effect size could not be calculated."
+msgstr "Fikseeritud efekti suurust ei õnnestunud arvutada."
+
+msgid "Fixed effect estimate"
+msgstr "Fikseeritud efekti hinnang"
+
+msgid "Intercept estimate"
+msgstr "Vabaliikme hinnang"
+
+msgid "Unadjusted fixed effect"
+msgstr "Korrigeerimata fikseeritud efekt"
+
+msgid "Unadjusted random effects"
+msgstr "Korrigeerimata juhuslikud efektid"
+
+msgid "The unadjusted fixed effect estimate could not be calculated."
+msgstr "Korrigeerimata fikseeritud efekti hinnangut ei õnnestunud arvutada."
+
+msgid "The unadjusted random effects estimate could not be calculated."
+msgstr "Korrigeerimata juhuslike efektide hinnangut ei õnnestunud arvutada."
+
+msgid "No rows to display. Check that the visualization type mapping assigns at least one level to 'Study' or 'Estimate'."
+msgstr ""
+"Kuvatavaid ridu ei ole. Kontrollige, et kujutamise tüübi vastendamisel oleks "
+"vähemalt üks tase määratud väärtusele 'Uuring' või 'Hinnang'."
+
+msgid "The weight variable must contain finite, non-negative values with at least one positive value."
+msgstr ""
+"Kaalude tunnus peab sisaldama lõplikke mittenegatiivseid väärtusi, millest "
+"vähemalt üks on positiivne."
+
+msgid "Invalid forest plot input."
+msgstr "Metsagraafiku sisend ei sobi."
+
+msgid "Model Information"
+msgstr "Mudeli teave"
+
+msgid "'%1$s' could not be converted into a numeric value for the custom x-axis ticks."
+msgstr ""
+"Väärtust '%1$s' ei õnnestunud x-telje kohandatud jaotismärkide jaoks arvuks "
+"teisendada."
+
+msgid "At least one manual x-axis tick must be specified."
+msgstr "Määrata tuleb vähemalt üks x-telje jaotismärk."
+
+msgid "At least one manual x-axis tick must fall within the x-axis limits."
+msgstr ""
+"Vähemalt üks käsitsi määratud x-telje jaotismärk peab jääma x-telje "
+"piiridesse."
+
+msgid "Funnel Plot"
+msgstr "Lehtrigraafik"
+
+msgid "Funnel plot prediction interval was specified in an incorrect format. Try '(0.90, 0.95, 0.99)'."
+msgstr ""
+"Lehtrigraafiku prognoosivahemik määrati vales vormingus. Proovige '(0.90, "
+"0.95, 0.99)'."
+
+msgid "Funnel plot prediction intervals must be between 0 and 1."
+msgstr "Lehtrigraafiku prognoosivahemikud peavad olema vahemikus 0 kuni 1."
+
+msgid "Funnel plot prediction intervals must be specified."
+msgstr "Lehtrigraafiku prognoosivahemikud tuleb määrata."
+
+msgid "Power enhancement breaks were specified in an incorrect format. Try '(0.30, 0.50, 0.80)'."
+msgstr ""
+"Võimsuse esiletõstu murdepunktid määrati vales vormingus. Proovige '(0.30, "
+"0.50, 0.80)'."
+
+msgid "At least one power enhancement break must be specified."
+msgstr "Määrata tuleb vähemalt üks võimsuse esiletõstu murdepunkt."
+
+msgid "Power enhancement breaks must be between 0.05 and 1."
+msgstr "Võimsuse esiletõstu murdepunktid peavad olema vahemikus 0.05 kuni 1."
+
+msgid "Power"
+msgstr "Võimsus"
+
+msgid "H₁ Funnel Parameter Estimates"
+msgstr "H₁ lehtri parameetrite hinnangud"
+
+msgid "Estimate μ"
+msgstr "μ hinnang"
+
+msgid "Lower 95%% CI"
+msgstr "95%% CI alumine piir"
+
+msgid "Upper 95%% CI"
+msgstr "95%% CI ülemine piir"
+
+msgid "Estimate 𝜏"
+msgstr "𝜏 hinnang"
+
+msgid "The funnel plot parameter estimation failed with the following error:"
+msgstr "Lehtrigraafiku parameetrite hindamine ebaõnnestus järgmise veaga:"
+
+msgid "Trim and Fill Parameter Estimates"
+msgstr "Kärpimise ja täitmise parameetrite hinnangud"
+
+msgid "Missing Estimates"
+msgstr "Puuduvad hinnangud"
+
+msgid "Trim and Fill"
+msgstr "Kärpimine ja täitmine"
+
+msgid "Adjusted Estimate μ"
+msgstr "Korrigeeritud μ hinnang"
+
+msgid "Adjusted Estimate 𝜏"
+msgstr "Korrigeeritud 𝜏 hinnang"
+
+msgid "Meta-Regression Test for Funnel Plot Asymmetry"
+msgstr "Lehtrigraafiku asümmeetria metaregressiooni test"
+
+msgid "Asymmetry Test"
+msgstr "Asümmeetria test"
+
+msgid "Limit Estimate μ"
+msgstr "μ piirhinnang"
+
+msgid "Weighted Regression Test for Funnel Plot Asymmetry"
+msgstr "Lehtrigraafiku asümmeetria kaalutud regressiooni test"
+
+msgid "Rank Correlation Test for Funnel Plot Asymmetry"
+msgstr "Lehtrigraafiku asümmeetria astakkorrelatsioonitest"
+
+msgid "Fail-Safe N"
+msgstr "Fail-safe N"
+
+msgid "Fail-Safe N Summary Table"
+msgstr "Fail-safe N koondtabel"
+
+msgid "Rosenthal"
+msgstr "Rosenthal"
+
+msgid "Orwin"
+msgstr "Orwin"
+
+msgid "Rosenberg"
+msgstr "Rosenberg"
+
+msgid "General"
+msgstr "Üldine"
+
+msgid "The funnel plot asymmetry test failed with the following error:"
+msgstr "Lehtrigraafiku asümmeetria test ebaõnnestus järgmise veaga:"
+
+msgid "The funnel plot asymmetry test at level %1$s failed with the following error:"
+msgstr ""
+"Lehtrigraafiku asümmeetria test tasemel %1$s ebaõnnestus järgmise veaga:"
+
+msgid "The meta-analytic model did not converge. Try modifying the 'Method' option."
+msgstr "Metaanalüüsi mudel ei koondunud. Proovige muuta valikut 'Meetod'."
+
+msgid "The method is not available with only one observation."
+msgstr "Meetod ei ole ainult ühe vaatluse korral saadaval."
+
+msgid "The %1$s fail-safe N calculation %2$sfailed with the following error:"
+msgstr "Fail-safe N arvutus (%1$s) %2$sebaõnnestus järgmise veaga:"
+
+msgid "Missing Data Summary"
+msgstr "Puuduvate andmete kokkuvõte"
+
+msgid "The dataset contains missing values: %1$i missing values were removed from the analysis."
+msgstr ""
+"Andmestik sisaldab puuduvaid väärtusi: analüüsist eemaldati %1$i puuduvat "
+"väärtust."
+
+msgid "Column name %s already exists in the dataset."
+msgstr "Veeru nimi %s on andmestikus juba olemas."
+
+msgid "The 'Correlation/Covariance Matrix' variable input contains the following variable that does not contain the variable name separator '%1$s': %2$s."
+msgstr ""
+"Sisend 'Korrelatsiooni-/kovariatsioonimaatriks' sisaldab järgmist tunnust, "
+"milles ei ole tunnuste nimede eraldajat '%1$s': %2$s."
+
+msgid "The correlation matrix contains values outside the range of -1 and 1. Please check your input."
+msgstr ""
+"Korrelatsioonimaatriks sisaldab väärtusi väljaspool vahemikku -1 kuni 1. "
+"Palun kontrollige sisendit."
+
+msgid "The 'Means' variable input contains the following variable that is not specified in the 'Correlation/Covariance Matrix' variable input: %1$s."
+msgstr ""
+"Sisend 'Keskmised' sisaldab järgmist tunnust, mida ei ole sisendis "
+"'Korrelatsiooni-/kovariatsioonimaatriks' määratud: %1$s."
+
+msgid "Available Variable Names"
+msgstr "Saadaolevad tunnuste nimed"
+
+msgid "Descriptives"
+msgstr "Kirjeldav statistika"
+
+msgid "%1$s: %1$s Matrix"
+msgstr "%1$s: %1$s maatriks"
+
+msgid "Variable"
+msgstr "Tunnus"
+
+msgid "%1$s: Means"
+msgstr "%1$s: keskmised"
+
+msgid "Pooled %1$s Matrix"
+msgstr "Koondatud maatriks: %1$s"
+
+msgid "The pooled correlation/covariance matrix could not be computed. Consider verifying that all correlation/covariance matrix variables are correctly specified via 'Descriptives'."
+msgstr ""
+"Koondatud korrelatsiooni-/kovariatsioonimaatriksit ei õnnestunud arvutada. "
+"Kontrollige valikuga 'Kirjeldav statistika', kas kõik korrelatsiooni-/"
+"kovariatsioonimaatriksi tunnused on õigesti määratud."
+
+msgid "Correlation"
+msgstr "Korrelatsioon"
+
+msgid "Covariance"
+msgstr "Kovariatsioon"
+
+msgid "Random Effect"
+msgstr "Juhuslik efekt"
+
+msgid "Random Effect Covariance"
+msgstr "Juhuslike efektide kovariatsioon"
+
+msgid "Pooled %1$s Matrix Parameters"
+msgstr "Koondatud maatriksi parameetrid: %1$s"
+
+msgid "Row"
+msgstr "Rida"
+
+msgid "Column"
+msgstr "Veerg"
+
+msgid "95%% CI"
+msgstr "95%% CI"
+
+msgid "Computing additional fit measures: %1$s"
+msgstr "Täiendavate sobivusnäitajate arvutamine: %1$s"
+
+msgid "SEM Fit Measures"
+msgstr "SEM-i sobivusnäitajad"
+
+msgid "CLI"
+msgstr "CLI"
+
+msgid "TLI"
+msgstr "TLI"
+
+msgid "RMSEA"
+msgstr "RMSEA"
+
+msgid "p(RMSEA < 0.05)"
+msgstr "p(RMSEA < 0.05)"
+
+msgid "Pairwise Model Comparison"
+msgstr "Mudelite paarikaupa võrdlus"
+
+msgid "2ΔLL"
+msgstr "2ΔLL"
+
+msgid "Δ df"
+msgstr "Δ df"
+
+msgid "At least two models are required for pairwise model comparison."
+msgstr "Mudelite paarikaupa võrdluseks on vaja vähemalt kaht mudelit."
+
+msgid "No pairwise model comparison with at least one degree of freedom difference available."
+msgstr ""
+"Ühtegi mudelite paarikaupa võrdlust, mille vabadusastmete erinevus on "
+"vähemalt üks, ei ole saadaval."
+
+msgid "Regression Estimates"
+msgstr "Regressioonihinnangud"
+
+msgid "Mean/Intercept Estimates"
+msgstr "Keskmiste/vabaliikmete hinnangud"
+
+msgid "Covariance Estimates"
+msgstr "Kovariatsioonihinnangud"
+
+msgid "Random Effects Estimates"
+msgstr "Juhuslike efektide hinnangud"
+
+msgid "Model fit failed with the following message: %1$s."
+msgstr "Mudeli sobitamine ebaõnnestus järgmise teatega: %1$s."
+
+msgid "The model should contain at least one predictor or an intercept."
+msgstr "Mudel peaks sisaldama vähemalt üht prediktorit või vabaliiget."
+
+msgid "Coefficients"
+msgstr "Kordajad"
+
+msgid "At least one predictor needs to be specified."
+msgstr "Määrata tuleb vähemalt üks prediktor."
+
+msgid "%1$s observations were ommited due to missing values."
+msgstr "Puuduvate väärtuste tõttu välja jäetud vaatluste arv: %1$s."
+
+msgid "Posterior distribution"
+msgstr "Järeljaotus"
+
+msgid "Sampling diagnostics"
+msgstr "Väljavõtmise diagnostika"
+
+msgid "Autocorrelation (%1$s)"
+msgstr "Autokorrelatsioon (%1$s)"
+
+msgid "Inference possibly unreliable -- MCMC chains might not have converged; The largest R-hat is %1$.3f > 1.01. To lower R-hat please increase 'Iterations', or 'Adapt delta' in the Options section."
+msgstr ""
+"Järeldused võivad olla ebausaldusväärsed -- MCMC ahelad ei pruugi olla "
+"koondunud; suurim R-hat on %1$.3f > 1.01. R-hati vähendamiseks suurendage "
+"jaotises Valikud väärtust 'Iteratsioonid' või 'Adapt delta'."
+
+msgid "Low estimation accuracy -- The smallest Effective Sample Size (ESS) is %1$.2f < %2$1.0f. To increase accuracy please increase 'Iterations', or 'Adapt delta' in the Options section."
+msgstr ""
+"Hinnangute täpsus on väike – väikseim efektiivne valimi maht (ESS) on %1$.2f "
+"< %2$1.0f. Täpsuse suurendamiseks suurendage jaotises Valikud väärtust "
+"'Iteratsioonid' või 'Adapt delta'."
+
+msgid "Regression Plot"
+msgstr "Regressioonigraafik"
+
+msgid "The regression plot could not be created."
+msgstr "Regressioonigraafikut ei õnnestunud luua."
+
+msgid "Subject to selection"
+msgstr "Valikust mõjutatud"
+
+msgid "Unaffected"
+msgstr "Mõjutamata"
+
+msgid "R code unavailable: %1$s"
+msgstr "R-kood ei ole saadaval: %1$s"
+
+msgid "Publication bias (PEESE)"
+msgstr "Avaldamisnihe (PEESE)"
+
+msgid "Publication bias (PET)"
+msgstr "Avaldamisnihe (PET)"
+
+msgid "PET-PEESE Summary"
+msgstr "PET-PEESE kokkuvõte"
+
+msgid "Bias Coefficient Estimates"
+msgstr "Nihke kordaja hinnangud"
+
+msgid "The coefficient is not transformed."
+msgstr "Kordajat ei teisendata."
+
+msgid "Results are based on the %1$s model."
+msgstr "Tulemused põhinevad mudelil %1$s."
+
+msgid "Results are based on the %1$s model: the PET adjusted effect test resulted in %2$s (threshold %3$s)."
+msgstr ""
+"Tulemused põhinevad mudelil %1$s: PET-i korrigeeritud efekti testi tulemus "
+"oli %2$s (lävend %3$s)."
+
+msgid "Standard error (PET)"
+msgstr "Standardviga (PET)"
+
+msgid "Standard error² (PEESE)"
+msgstr "Standardviga² (PEESE)"
+
+msgid "The unaffected level is not present in the no-selection variable. Choose an available level."
+msgstr "Mõjutamata taset ei ole tunnuses 'Valikuta'. Valige saadaolev tase."
+
+msgid "No estimates are subject to selection (all estimates are at the unaffected level). The publication bias adjustment is not estimable."
+msgstr ""
+"Valik ei mõjuta ühtegi hinnangut (kõik hinnangud on mõjutamata tasemel). "
+"Avaldamisnihke korrektsioon ei ole hinnatav."
+
+msgid "The publication bias adjustment is not estimable: the standard errors are constant or redundant with the moderators."
+msgstr ""
+"Avaldamisnihke korrektsioon ei ole hinnatav: standardvead on konstantsed või "
+"moderaatorite suhtes liiased."
+
+msgid "PET-PEESE model selection is unavailable because the test of the PET adjusted effect could not be computed."
+msgstr ""
+"PET-PEESE mudeli valik ei ole saadaval, sest PET-i korrigeeritud efekti "
+"testi ei õnnestunud arvutada."
+
+msgid "The PET model could not be estimated because there are too few estimates (%1$i)."
+msgstr ""
+"PET-mudelit ei õnnestunud hinnata, sest hinnanguid on liiga vähe (%1$i)."
+
+msgid "The PET model could not be estimated: %1$s"
+msgstr "PET-mudelit ei õnnestunud hinnata: %1$s"
+
+msgid "The PET model for subgroup '%1$s' could not be estimated because there are too few estimates (%2$i)."
+msgstr ""
+"Alamrühma '%1$s' PET-mudelit ei õnnestunud hinnata, sest hinnanguid on liiga "
+"vähe (%2$i)."
+
+msgid "The PET model for subgroup '%1$s' could not be estimated: %2$s"
+msgstr "Alamrühma '%1$s' PET-mudelit ei õnnestunud hinnata: %2$s"
+
+msgid "t-statistic"
+msgstr "t-statistik"
+
+msgid "The %1$s test failed with the following error: %2$s"
+msgstr "Test (%1$s) ebaõnnestus järgmise veaga: %2$s"
+
+msgid "Funnel Plot Asymmetry Plots"
+msgstr "Lehtrigraafiku asümmeetria graafikud"
+
+msgid "Egger (unweighted)"
+msgstr "Egger (kaalumata)"
+
+msgid "Egger (multiplicative overdispersion)"
+msgstr "Egger (multiplikatiivne ülehajuvus)"
+
+msgid "Macaskill"
+msgstr "Macaskill"
+
+msgid "Macaskill (pooled)"
+msgstr "Macaskill (koondatud)"
+
+msgid "Peters"
+msgstr "Peters"
+
+msgid "Debray"
+msgstr "Debray"
+
+msgid "Standard error"
+msgstr "Standardviga"
+
+msgid "Sample size"
+msgstr "Valimi maht"
+
+msgid "Total events"
+msgstr "Sündmusi kokku"
+
+msgid "%s Summary"
+msgstr "%s – kokkuvõte"
+
+msgid "metamisc package failed with the following error: '%s'"
+msgstr "Pakett metamisc ebaõnnestus järgmise veaga: '%s'"
+
+msgid "Based on %i studies."
+msgstr "Aluseks olevate uuringute arv: %i."
+
+msgid "The model was estimated using %1$s method with %2$s link function."
+msgstr "Mudeli hindamise meetod on %1$s ja seosefunktsioon on %2$s."
+
+msgid "The model was estimated using MCMC with %1$s link function."
+msgstr "Mudelit hinnati MCMC-ga; seosefunktsioon on %1$s."
+
+msgid "Forest plot"
+msgstr "Metsagraafik"
+
+msgid "Observed-Expected Ratio"
+msgstr "Vaadeldud ja oodatavate suhe"
+
+msgid "Concordance Statistic"
+msgstr "Konkordantsistatistik"
+
+msgid "Column '%1$s' contains invalid values: %2$s. Expected values for %3$s are: %4$s."
+msgstr ""
+"Veerg '%1$s' sisaldab sobimatuid väärtusi: %2$s. Oodatavad väärtused (%3$s): "
+"%4$s."
+
+msgid "Study %1$i"
+msgstr "Uuring %1$i"
+
+msgid "Traffic Light"
+msgstr "Foor"
+
+msgid "Adjusted effect"
+msgstr "Korrigeeritud efekt"
+
+msgid "Diagnostics Summary"
+msgstr "Diagnostika kokkuvõte"
+
+msgid "MCMC error"
+msgstr "MCMC viga"
+
+msgid "MCMC error/SD"
+msgstr "MCMC viga/SD"
+
+msgid "ESS"
+msgstr "ESS"
+
+msgid "R-hat"
+msgstr "R-hat"
+
+msgid "Adjusted Effect"
+msgstr "Korrigeeritud efekt"
+
+msgid "Pooled Effect"
+msgstr "Koondatud efekt"
+
+msgid "Weights"
+msgstr "Kaalud"
+
+msgid "PET"
+msgstr "PET"
+
+msgid "PEESE"
+msgstr "PEESE"
+
+msgid "Trace Plot"
+msgstr "Jäljegraafik"
+
+msgid "Autocorrelation Plot"
+msgstr "Autokorrelatsioonigraafik"
+
+msgid "Density Plot"
+msgstr "Tihedusgraafik"
+
+msgid "Please select at least one 'Type' of diagnostics plot (e.g., 'Trace', 'Autocorrelation' or 'Posterior samples density')."
+msgstr ""
+"Palun valige vähemalt üks diagnostikagraafiku 'Tüüp' (nt 'Jälg', "
+"'Autokorrelatsioon' või 'Järeljaotuse väljavõtete tihedus')."
+
+msgid "Estimated Conditional Marginal Means"
+msgstr "Hinnatud tinglikud marginaalsed keskmised"
+
+msgid "Conditional %1$s"
+msgstr "Tinglik: %1$s"
+
+msgid "Conditional Estimated Marginal Means"
+msgstr "Tinglikud hinnatud marginaalsed keskmised"
+
+msgid "Median"
+msgstr "Mediaan"
+
+msgid "The Bayes factor test for the adjusted estimate is not available for meta-regressions with non-centered parameteriazation."
+msgstr ""
+"Korrigeeritud hinnangu Bayesi faktori test ei ole tsentreerimata "
+"parametriseeringuga metaregressioonide puhul saadaval."
+
+msgid "Conditional estimates are based on models assuming the presence of a given component."
+msgstr ""
+"Tinglikud hinnangud põhinevad mudelitel, mis eeldavad antud komponendi "
+"olemasolu."
+
+msgid "Estimating Marginal Means"
+msgstr "Marginaalsete keskmiste hindamine"
+
+msgid "Publication Bias Adjustment Summary"
+msgstr "Avaldamisnihke korrigeerimise kokkuvõte"
+
+msgid "Estimated Marginal Means Summary"
+msgstr "Hinnatud marginaalsete keskmiste kokkuvõte"
+
+msgid "Prior and Posterior Plots"
+msgstr "Eel- ja järeljaotuse graafikud"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Subgroup %1$s, %2$s"
+msgstr "Alamrühm %1$s, %2$s"
+
+msgid "Effect intercept"
+msgstr "Efekti vabaliige"
+
+msgid "Publication bias"
+msgstr "Avaldamisnihe"
+
+msgid "Baseline"
+msgstr "Võrdlustase"
+
+msgid "Inclusion BF"
+msgstr "Kaasamise BF"
+
+msgid "Exclusion BF"
+msgstr "Väljajätmise BF"
+
+msgid "log(Inclusion BF)"
+msgstr "log(kaasamise BF)"
+
+msgid "Large Bayes factors, i.e., BF > 100 or BF < 1/100, might be computationally unstable (a small change in posterior inclusion probability corresponds to a very large change in the Bayes factor). Consider increasing the number of chains and posterior samples to obtain more stable estimates."
+msgstr ""
+"Suured Bayesi faktorid, st BF > 100 või BF < 1/100, võivad olla "
+"arvutuslikult ebastabiilsed (kaasamise järeltõenäosuse väike muutus vastab "
+"Bayesi faktori väga suurele muutusele). Stabiilsemate hinnangute saamiseks "
+"kaaluge ahelate ja järeljaotuse väljavõtete arvu suurendamist."
+
+msgid "Moderation: Estimated Marginal Means"
+msgstr "Moderatsioon: hinnatud marginaalsed keskmised"
+
+msgid "Weight Function"
+msgstr "Kaalufunktsioon"
+
+msgid "PET-PEESE"
+msgstr "PET-PEESE"
+
+msgid "P-Value"
+msgstr "P-väärtus"
+
+msgid "At least one prior distribution for the Effect component has to be specified."
+msgstr "Efekti komponendile tuleb määrata vähemalt üks eeljaotus."
+
+msgid "At least one prior distribution for the Heterogeneity component has to be specified."
+msgstr "Heterogeensuse komponendile tuleb määrata vähemalt üks eeljaotus."
+
+msgid "At least one prior distribution for the %1$s moderator component has to be specified."
+msgstr "Moderaatori %1$s komponendile tuleb määrata vähemalt üks eeljaotus."
+
+msgid "Both priors distributions for the %1$s moderator component must have the same contrast type."
+msgstr ""
+"Moderaatori %1$s komponendi mõlemal eeljaotusel peab olema sama kontrasti "
+"tüüp."
+
+msgid "At least one prior distribution for the Publication Bias component has to be specified."
+msgstr "Avaldamisnihke komponendile tuleb määrata vähemalt üks eeljaotus."
+
+msgid "At least one prior distribution for the Baseline component has to be specified."
+msgstr "Baastaseme komponendile tuleb määrata vähemalt üks eeljaotus."
+
+msgid "The priors for publication bias were set incorrectly."
+msgstr "Avaldamisnihke eeljaotused määrati valesti."
+
+msgid "RoBMA R Code"
+msgstr "RoBMA R-kood"
+
+msgid "Model Specification"
+msgstr "Mudeli määramine"
+
+msgid "Model Components"
+msgstr "Mudeli komponendid"
+
+msgid "Models"
+msgstr "Mudelid"
+
+msgid "P(M)"
+msgstr "P(M)"
+
+msgid "Prior Distributions %1$s"
+msgstr "Eeljaotused %1$s"
+
+msgid "Prior Distributions Moderators"
+msgstr "Moderaatorite eeljaotused"
+
+msgid "Alternative"
+msgstr "Alternatiiv"
+
+msgid "Null"
+msgstr "Null"
+
+msgid "P(M|data)"
+msgstr "P(M|andmed)"
+
+msgid "The analysis will estimate a complex meta-analytic model ensemble using MCMC and might require a prolonged time to complete."
+msgstr ""
+"Analüüs hindab MCMC-ga keerukat metaanalüüsi mudelite ansamblit ja selle "
+"lõpuleviimine võib võtta kaua aega."
+
+msgid "The model fit for subgroup '%1$s' resulted in the following warning: %2$s"
+msgstr "Alamrühma '%1$s' mudeli sobitamisel tekkis järgmine hoiatus: %2$s"
+
+msgid "The model fit resulted in the following warning: %1$s"
+msgstr "Mudeli sobitamisel tekkis järgmine hoiatus: %1$s"
+
+msgid "Conditional Meta-Analytic Estimates"
+msgstr "Tinglikud metaanalüüsi hinnangud"
+
+msgid "Standardized Conditional Meta-Regression Coefficients"
+msgstr "Standarditud tinglikud metaregressiooni kordajad"
+
+msgid "Standardized Meta-Regression Coefficients"
+msgstr "Standarditud metaregressiooni kordajad"
+
+msgid "Conditional Meta-Regression Coefficients"
+msgstr "Tinglikud metaregressiooni kordajad"
+
+msgid "Meta-Regression Coefficients"
+msgstr "Metaregressiooni kordajad"
+
+msgid "Conditional Publication Bias Adjustment Estimates (Weight Function)"
+msgstr "Tinglikud avaldamisnihke korrigeerimise hinnangud (kaalufunktsioon)"
+
+msgid "Publication Bias Adjustment Estimates (Weight Function)"
+msgstr "Avaldamisnihke korrigeerimise hinnangud (kaalufunktsioon)"
+
+msgid "<em>p</em>-Values Interval"
+msgstr "<em>p</em>-väärtuste vahemik"
+
+msgid "Conditional Publication Bias Adjustment Estimates (PET-PEESE)"
+msgstr "Tinglikud avaldamisnihke korrigeerimise hinnangud (PET-PEESE)"
+
+msgid "Publication Bias Adjustment Estimates (PET-PEESE)"
+msgstr "Avaldamisnihke korrigeerimise hinnangud (PET-PEESE)"
+
+msgid "Interaction terms are currently not possible in Bayesian meta-analyses."
+msgstr "Interaktsiooni liikmed ei ole Bayesi metaanalüüsides praegu võimalikud."
+
+msgid "Model %1$i"
+msgstr "Mudel %1$i"
+
+msgid "Model Comparison"
+msgstr "Mudelite võrdlus"
+
+msgid "Model"
+msgstr "Mudel"
+
+msgid "AIC weight"
+msgstr "AIC kaal"
+
+msgid "AICc weight"
+msgstr "AICc kaal"
+
+msgid "BIC weight"
+msgstr "BIC kaal"
+
+msgid "Add at least one weight-function model in the Custom section."
+msgstr "Lisage jaotises Kohandatud vähemalt üks kaalufunktsiooni mudel."
+
+msgid "Model %1$i: %2$s"
+msgstr "Mudel %1$i: %2$s"
+
+msgid "Model %1$i, %2$s: %3$s"
+msgstr "Mudel %1$i, %2$s: %3$s"
+
+msgid "Model %1$i: %2$s: %3$s"
+msgstr "Mudel %1$i: %2$s: %3$s"
+
+msgid "Assign a sample-size variable for this precision measure."
+msgstr "Määrake selle täpsuse näitaja jaoks valimi mahu tunnus."
+
+msgid "No estimates are marked as subject to selection. Use the unadjusted model (None) or choose a different unaffected level."
+msgstr ""
+"Ühtegi hinnangut ei ole märgitud valikust mõjutatuks. Kasutage "
+"korrigeerimata mudelit (Puudub) või valige mõni muu mõjutamata tase."
+
+msgid "The reference interval or an interval with an estimated weight contains no selected estimates. Change the cutoffs or fix the empty interval's weight; intervals are not merged automatically."
+msgstr ""
+"Võrdlusvahemik või hinnatava kaaluga vahemik ei sisalda ühtegi valikust "
+"mõjutatud hinnangut. Muutke lävesid või fikseerige tühja vahemiku kaal; "
+"vahemikke automaatselt ei ühendata."
+
+msgid "Selection model fitting failed. In Advanced Options, try a different optimizer or increase the maximum number of iterations. Also check the cutoffs and fixed selection parameters."
+msgstr ""
+"Valikumudeli sobitamine ebaõnnestus. Proovige jaotises 'Täpsemad valikud' "
+"teist optimeerijat või suurendage maksimaalset iteratsioonide arvu. "
+"Kontrollige ka lävesid ja fikseeritud valikuparameetreid."
+
+msgid "Enter comma-separated numbers, optionally enclosed in parentheses. Use NA for parameters to estimate."
+msgstr ""
+"Sisestage komadega eraldatud arvud, soovi korral sulgudes. Hinnatavate "
+"parameetrite puhul kasutage väärtust NA."
+
+msgid "All specified numbers must be finite."
+msgstr "Kõik määratud arvud peavad olema lõplikud."
+
+msgid "Step-function cutoffs must be strictly increasing and greater than 0, with a maximum of 1."
+msgstr ""
+"Treppfunktsiooni läved peavad olema rangelt kasvavad ja nullist suuremad, "
+"maksimaalselt 1."
+
+msgid "Specify at least one cutoff below 1."
+msgstr "Määrake vähemalt üks 1-st väiksem lävi."
+
+msgid "Beta truncation requires two increasing p-value cutoffs strictly between 0 and 1."
+msgstr ""
+"Beetafunktsiooni kärpimine nõuab kaht kasvavat p-väärtuse läve, mis jäävad "
+"rangelt 0 ja 1 vahele."
+
+msgid "Specify one effect-size cutoff for the truncated model."
+msgstr "Määrake kärbitud mudelile üks efekti suuruse lävi."
+
+msgid "Specify a single p-value threshold strictly between 0 and 1, or leave the threshold empty."
+msgstr ""
+"Määrake üks p-väärtuse lävend, mis jääb rangelt 0 ja 1 vahele, või jätke "
+"lävend tühjaks."
+
+msgid "This model requires %1$i selection parameters. Use NA for each parameter to estimate, or leave the field empty to estimate all parameters."
+msgstr ""
+"Selle mudeli jaoks vajalike valikuparameetrite arv on %1$i. Kasutage iga "
+"hinnatava parameetri puhul väärtust NA või jätke väli tühjaks, et hinnata "
+"kõiki parameetreid."
+
+msgid "Selection parameters must be non-negative; beta parameters must be strictly positive."
+msgstr ""
+"Valikuparameetrid peavad olema mittenegatiivsed; beetaparameetrid peavad "
+"olema rangelt positiivsed."
+
+msgid "The first step-function weight must equal 1 (the reference interval)."
+msgstr "Treppfunktsiooni esimene kaal peab olema 1 (võrdlusvahemik)."
+
+msgid "Ordinality requires estimated non-reference weights. Clear the parameters or turn off ordinality."
+msgstr ""
+"Ordinaalsus nõuab, et võrdlusvahemikust erinevad kaalud oleksid hinnatavad. "
+"Tühjendage parameetrid või lülitage ordinaalsus välja."
+
+msgid "Invalid specification"
+msgstr "Sobimatu määratlus"
+
+msgid "None (unadjusted)"
+msgstr "Puudub (korrigeerimata)"
+
+msgid "Step function"
+msgstr "Treppfunktsioon"
+
+msgid "Beta"
+msgstr "Beeta"
+
+msgid "Half-normal"
+msgstr "Poolnormaalne"
+
+msgid "Negative exponential"
+msgstr "Negatiivne eksponentsiaalne"
+
+msgid "Logistic"
+msgstr "Logistiline jaotus"
+
+msgid "Negative exponential power"
+msgstr "Negatiivne eksponentsiaalne astmega"
+
+msgid "Truncation"
+msgstr "Kärpimine"
+
+msgid "Estimated truncation"
+msgstr "Hinnatud kärpimine"
+
+msgid "Variance"
+msgstr "Dispersioon"
+
+msgid "Inverse sample size"
+msgstr "Valimi mahu pöördväärtus"
+
+msgid "Inverse square root sample size"
+msgstr "Valimi mahu ruutjuure pöördväärtus"
+
+msgid "; ordinal"
+msgstr "; ordinaalne"
+
+msgid "; two-sided"
+msgstr "; kahepoolne"
+
+msgid "; one-sided"
+msgstr "; ühepoolne"
+
+msgid "; sample size: %1$s"
+msgstr "; valimi maht: %1$s"
+
+msgid "; unscaled precision"
+msgstr "; skaleerimata täpsus"
+
+msgid "Publication bias test: not available"
+msgstr "Avaldamisnihke test: pole saadaval"
+
+msgid "Precision index: %1$.3f"
+msgstr "Täpsuse indeks: %1$.3f"
+
+msgid "P-value"
+msgstr "P-väärtus"
+
+msgid "P-value (two-sided)"
+msgstr "P-väärtus (kahepoolne)"
+
+msgid "P-value (one-sided)"
+msgstr "P-väärtus (ühepoolne)"
+
+msgid "Relative selection likelihood"
+msgstr "Suhteline valiku tõepära"
+
+msgid "No fitted model is available for profile likelihood diagnostics."
+msgstr "Profiiltõepära diagnostika jaoks ei ole ühtegi sobitatud mudelit."
+
+msgid "The model could not be fitted: %1$s"
+msgstr "Mudelit ei õnnestunud sobitada: %1$s"
+
+msgid "Profile likelihood diagnostics are not available for ordinal selection models."
+msgstr ""
+"Profiiltõepära diagnostika ei ole ordinaalsete valikumudelite puhul saadaval."
+
+msgid "There are no free heterogeneity or selection parameters to profile."
+msgstr "Profileeritavaid vabu heterogeensuse- ega valikuparameetreid ei ole."
+
+msgid "Selection Parameter %1$i"
+msgstr "Valikuparameeter %1$i"
+
+msgid "Fewer than two finite profile likelihood values are available."
+msgstr "Lõplikke profiiltõepära väärtusi on vähem kui kaks."
+
+msgid "R code unavailable until the specification is valid: %1$s"
+msgstr "R-kood ei ole saadaval, kuni määratlus on sobiv: %1$s"
+
+msgid "R Code"
+msgstr "R-kood"
+
+msgid "Selection p-values were supplied rather than calculated from effect sizes and standard errors."
+msgstr ""
+"Valiku p-väärtused on antud, mitte arvutatud efekti suurustest ja "
+"standardvigadest."
+
+msgid "Coefficient standard errors could not be estimated. Wald tests and coefficient confidence intervals are unavailable; review the fitting warnings before interpreting this model."
+msgstr ""
+"Kordajate standardvigu ei õnnestunud hinnata. Waldi testid ja kordajate "
+"usaldusvahemikud ei ole saadaval; enne selle mudeli tõlgendamist vaadake üle "
+"sobitamise hoiatused."
+
+msgid "The publication-bias test is not applicable with fixed selection parameters."
+msgstr ""
+"Avaldamisnihke test ei ole fikseeritud valikuparameetrite korral rakendatav."
+
+msgid "The heterogeneity likelihood-ratio test could not be computed. Review the fitting warnings before interpreting this model."
+msgstr ""
+"Heterogeensuse tõepärasuhte testi ei õnnestunud arvutada. Enne selle mudeli "
+"tõlgendamist vaadake üle sobitamise hoiatused."
+
+msgid "Heterogeneity confidence interval unavailable: %1$s"
+msgstr "Heterogeensuse usaldusvahemik ei ole saadaval: %1$s"
+
+msgid "Weight Function Summary"
+msgstr "Kaalufunktsiooni kokkuvõte"
+
+msgid "Weight Function Estimates"
+msgstr "Kaalufunktsiooni hinnangud"
+
+msgid "The unadjusted model has no selection parameters."
+msgstr "Korrigeerimata mudelil ei ole valikuparameetreid."
+
+msgid "Selection Parameter Estimates"
+msgstr "Valikuparameetrite hinnangud"
+
+msgid "Selection uses two-sided p-values."
+msgstr "Valik kasutab kahepoolseid p-väärtusi."
+
+msgid "Expected effect direction: %1$s."
+msgstr "Efekti eeldatav suund: %1$s."
+
+msgid "Fixed selection parameters have no standard errors or confidence intervals."
+msgstr ""
+"Fikseeritud valikuparameetritel ei ole standardvigu ega usaldusvahemikke."
+
+msgid "P-Value Frequencies"
+msgstr "P-väärtuste sagedused"
+
+msgid "P-value frequencies require valid p-value cutoffs and study p-values."
+msgstr ""
+"P-väärtuste sagedused nõuavad sobivaid p-väärtuste lävesid ja uuringute p-"
+"väärtusi."
+
+msgid "Selected Estimates"
+msgstr "Valikust mõjutatud hinnangud"
+
+msgid "P-value frequencies include only estimates to which selection applies."
+msgstr ""
+"P-väärtuste sagedused hõlmavad ainult hinnanguid, millele valik rakendub."
+
+msgid "Model Results"
+msgstr "Mudeli tulemused"
+
+msgid "No fitted model is available for the requested selection."
+msgstr "Soovitud valiku jaoks ei ole ühtegi sobitatud mudelit."
+
+msgid "P-values must be finite, greater than zero, and at most one."
+msgstr "P-väärtused peavad olema lõplikud, nullist suuremad ja kuni 1."
+
+msgid "Sample-size variable not found in the data. Assign an available sample-size variable."
+msgstr ""
+"Valimi mahu tunnust andmetes ei leitud. Määrake saadaolev valimi mahu tunnus."
+
+msgid "Sample sizes must be finite and greater than zero."
+msgstr "Valimi mahud peavad olema lõplikud ja nullist suuremad."
+
+msgid "Standard errors are too small or too large to yield finite positive sampling variances. Rescale effect sizes and standard errors."
+msgstr ""
+"Standardvead on lõplike positiivsete valimijaotuse dispersioonide saamiseks "
+"liiga väikesed või liiga suured. Skaleerige efekti suurused ja standardvead "
+"ümber."
+
+msgid "Estimating: %1$s"
+msgstr "Hindamine: %1$s"
+
+msgid "Model Fit Measures"
+msgstr "Mudeli sobivusnäitajad"
+
+msgid "log Lik."
+msgstr "log-tõep."
+
+msgid "%1$s fit failed with the following message %2$s."
+msgstr "%1$s – sobitamine ebaõnnestus järgmise teatega: %2$s."
+
+msgid "Warning"
+msgstr "Hoiatus"
+
+msgid "Model Convergence"
+msgstr "Mudeli koonduvus"
+
+msgid "Status"
+msgstr "Olek"
+
+msgid "Path Diagram"
+msgstr "Radade diagramm"
+
+msgid "Syntax failed with the following message %1$s."
+msgstr "Süntaks ebaõnnestus järgmise teatega: %1$s."
+
+msgid "Model fit failed with the following message %1$s."
+msgstr "Mudeli sobitamine ebaõnnestus järgmise teatega: %1$s."
+
+msgid "Model visualization failed with the following message %1$s."
+msgstr "Mudeli kujutamine ebaõnnestus järgmise teatega: %1$s."
+
+msgid "Coefficient Summary"
+msgstr "Kordajate kokkuvõte"
+
+msgid "Computed Estimates Summary"
+msgstr "Arvutatud hinnangute kokkuvõte"
+
+msgid "Results are based on the WAAP model."
+msgstr "Tulemused põhinevad WAAP-mudelil."
+
+msgid "Results are based on the WLS model. %1$s"
+msgstr "Tulemused põhinevad WLS-mudelil. %1$s"
+
+msgid "Results are based on the WLS model: the WAAP model requires at least %1$i adequately powered estimates."
+msgstr ""
+"Tulemused põhinevad WLS-mudelil: WAAP-mudeli jaoks vajalik piisava "
+"võimsusega hinnangute arv on vähemalt %1$i."
+
+msgid "Results are based on the WLS model: the WAAP model requires at least %1$i adequately powered or unaffected estimates."
+msgstr ""
+"Tulemused põhinevad WLS-mudelil: WAAP-mudeli jaoks vajalik piisava "
+"võimsusega või mõjutamata hinnangute arv on vähemalt %1$i."
+
+msgid "The power is evaluated at the moderator-specific predicted effects of the WLS model."
+msgstr ""
+"Võimsust hinnatakse WLS-mudeli moderaatoripõhiste prognoositud efektide "
+"juures."
+
+msgid "The power is evaluated at the pooled effect of the WLS model."
+msgstr "Võimsust hinnatakse WLS-mudeli koondatud efekti juures."
+
+msgid "The power of the estimates could not be computed: %1$s"
+msgstr "Hinnangute võimsust ei õnnestunud arvutada: %1$s"
+
+msgid "The WAAP model failed: %1$s"
+msgstr "WAAP-mudel ebaõnnestus: %1$s"
+
+msgid "The moderators of the WAAP model are not estimable from the retained estimates."
+msgstr ""
+"WAAP-mudeli moderaatorid ei ole säilitatud hinnangute põhjal hinnatavad."
+
+msgid "%1$i observation was omitted due to missing values."
+msgid_plural "%1$i observations were omitted due to missing values."
+msgstr[0] "Puuduvate väärtuste tõttu jäeti välja %1$i vaatlus."
+msgstr[1] "Puuduvate väärtuste tõttu jäeti välja %1$i vaatlust."
+
+msgid "%1$s: %2$i observation was omitted due to missing values."
+msgid_plural "%1$s: %2$i observations were omitted due to missing values."
+msgstr[0] "%1$s: puuduvate väärtuste tõttu jäeti välja %2$i vaatlus."
+msgstr[1] "%1$s: puuduvate väärtuste tõttu jäeti välja %2$i vaatlust."
+
+msgid "The component indicator %1$s is 0 for all treatments of the scope and is not used as a component."
+msgid_plural "The component indicators %1$s are 0 for all treatments of the scope and are not used as components."
+msgstr[0] ""
+"Komponendi indikaator %1$s on analüüsitava osa kõigil töötlustel 0 ja seda "
+"komponendina ei kasutata."
+msgstr[1] ""
+"Komponentide indikaatorid %1$s on analüüsitava osa kõigil töötlustel 0 ja "
+"neid komponentidena ei kasutata."
+
+msgid "The component indicator %1$s is 0 for all treatments of the network and is not used as a component."
+msgid_plural "The component indicators %1$s are 0 for all treatments of the network and are not used as components."
+msgstr[0] ""
+"Komponendi indikaator %1$s on võrgustiku kõigil töötlustel 0 ja seda "
+"komponendina ei kasutata."
+msgstr[1] ""
+"Komponentide indikaatorid %1$s on võrgustiku kõigil töötlustel 0 ja neid "
+"komponentidena ei kasutata."
+
+msgid "The multi-arm study %1$s has comparisons without an effect size (e.g., events in all or in none of the participants of two of its arms), but a multi-arm study needs all of its comparisons. Set 'Drop studies with no cases/events' in the 'Advanced' section to 'No' to keep these comparisons (with the continuity correction), or remove the study."
+msgid_plural "The multi-arm studies %1$s have comparisons without an effect size (e.g., events in all or in none of the participants of two of their arms), but a multi-arm study needs all of its comparisons. Set 'Drop studies with no cases/events' in the 'Advanced' section to 'No' to keep these comparisons (with the continuity correction), or remove the studies."
+msgstr[0] ""
+"Mitmeharulises uuringus %1$s on võrdlusi, millel ei ole efekti suurust (nt "
+"sündmus esines kahes harus kõigil osalejatel või mitte ühelgi), kuid "
+"mitmeharuline uuring vajab kõiki oma võrdlusi. Nende võrdluste säilitamiseks "
+"(pidevuse korrektsiooniga) määrake jaotises 'Täpsemalt' valiku 'Jäta välja "
+"juhtude/sündmusteta uuringud' väärtuseks 'Ei' või eemaldage uuring."
+msgstr[1] ""
+"Mitmeharulistes uuringutes %1$s on võrdlusi, millel ei ole efekti suurust "
+"(nt sündmus esines kahes harus kõigil osalejatel või mitte ühelgi), kuid "
+"mitmeharuline uuring vajab kõiki oma võrdlusi. Nende võrdluste säilitamiseks "
+"(pidevuse korrektsiooniga) määrake jaotises 'Täpsemalt' valiku 'Jäta välja "
+"juhtude/sündmusteta uuringud' väärtuseks 'Ei' või eemaldage uuringud."
+
+msgid "%1$i more study has a wrong number of comparisons."
+msgid_plural "%1$i more studies have a wrong number of comparisons."
+msgstr[0] "Veel %1$i uuringus on vale arv võrdlusi."
+msgstr[1] "Veel %1$i uuringus on vale arv võrdlusi."
+
+msgid "%1$i study with a single arm was excluded (a study needs at least two arms): %2$s."
+msgid_plural "%1$i studies with a single arm were excluded (a study needs at least two arms): %2$s."
+msgstr[0] ""
+"Välja jäeti %1$i ühe haruga uuring (uuringus peab olema vähemalt kaks haru): "
+"%2$s."
+msgstr[1] ""
+"Välja jäeti %1$i ühe haruga uuringut (uuringus peab olema vähemalt kaks haru)"
+": %2$s."
+
+msgid "%1$i study was excluded because none of its effect sizes could be computed (e.g., events in all or in none of the participants of the compared arms): %2$s."
+msgid_plural "%1$i studies were excluded because none of their effect sizes could be computed (e.g., events in all or in none of the participants of the compared arms): %2$s."
+msgstr[0] ""
+"Välja jäeti %1$i uuring, sest ühtegi selle efekti suurust ei õnnestunud "
+"arvutada (nt sündmus esines võrreldavates harudes kõigil osalejatel või "
+"mitte ühelgi): %2$s."
+msgstr[1] ""
+"Välja jäeti %1$i uuringut, sest ühtegi nende efekti suurust ei õnnestunud "
+"arvutada (nt sündmus esines võrreldavates harudes kõigil osalejatel või "
+"mitte ühelgi): %2$s."
+
+msgid "%1$i study had arms omitted due to missing values and is analysed with its remaining arms: %2$s."
+msgid_plural "%1$i studies had arms omitted due to missing values and are analysed with their remaining arms: %2$s."
+msgstr[0] ""
+"%1$i uuringust jäeti puuduvate väärtuste tõttu harusid välja ja seda "
+"analüüsitakse ülejäänud harudega: %2$s."
+msgstr[1] ""
+"%1$i uuringust jäeti puuduvate väärtuste tõttu harusid välja ja neid "
+"analüüsitakse ülejäänud harudega: %2$s."
+
+msgid "%1$i multi-arm study had comparisons omitted due to missing values and is analysed with its remaining comparisons: %2$s."
+msgid_plural "%1$i multi-arm studies had comparisons omitted due to missing values and are analysed with their remaining comparisons: %2$s."
+msgstr[0] ""
+"%1$i mitmeharulisest uuringust jäeti puuduvate väärtuste tõttu võrdlusi "
+"välja ja seda analüüsitakse ülejäänud võrdlustega: %2$s."
+msgstr[1] ""
+"%1$i mitmeharulisest uuringust jäeti puuduvate väärtuste tõttu võrdlusi "
+"välja ja neid analüüsitakse ülejäänud võrdlustega: %2$s."
+
+msgid "%i observation was removed due to missing values."
+msgid_plural "%i observations were removed due to missing values."
+msgstr[0] "Puuduvate väärtuste tõttu eemaldati %i vaatlus."
+msgstr[1] "Puuduvate väärtuste tõttu eemaldati %i vaatlust."
+
+msgid "The Hamiltonian Monte Carlo procedure might be invalid -- There was %i divergent transition after warmup. This can be solved by carefully increasing 'Adapt delta' until there are no divergent transitions."
+msgid_plural "The Hamiltonian Monte Carlo procedure might be invalid -- There were %i divergent transitions after warmup. This can be solved by carefully increasing 'Adapt delta' until there are no divergent transitions."
+msgstr[0] ""
+"Hamiltoni Monte Carlo protseduur võib olla kehtetu – pärast soojendusfaasi "
+"esines %i divergentne üleminek. Selle lahendamiseks suurendage "
+"ettevaatlikult väärtust 'Adapt delta', kuni divergentseid üleminekuid enam "
+"ei esine."
+msgstr[1] ""
+"Hamiltoni Monte Carlo protseduur võib olla kehtetu – pärast soojendusfaasi "
+"esines %i divergentset üleminekut. Selle lahendamiseks suurendage "
+"ettevaatlikult väärtust 'Adapt delta', kuni divergentseid üleminekuid enam "
+"ei esine."
+
+msgid "Bayesian Fraction of Missing Information (BFMI) that was too low in %i chain indicating that the posterior distribution was not explored efficiently. Try increasing number of 'Burnin' and 'Iterations'."
+msgid_plural "Bayesian Fraction of Missing Information (BFMI) that was too low in %i chains indicating that the posterior distribution was not explored efficiently. Try increasing number of 'Burnin' and 'Iterations'."
+msgstr[0] ""
+"Puuduva informatsiooni Bayesi osa (BFMI) oli %i ahelas liiga väike, mis "
+"näitab, et järeljaotust ei uuritud tõhusalt. Proovige suurendada väärtusi "
+"'Sissetöötamine' ja 'Iteratsioonid'."
+msgstr[1] ""
+"Puuduva informatsiooni Bayesi osa (BFMI) oli %i ahelas liiga väike, mis "
+"näitab, et järeljaotust ei uuritud tõhusalt. Proovige suurendada väärtusi "
+"'Sissetöötamine' ja 'Iteratsioonid'."
+
+msgid "The Hamiltonian Monte Carlo procedure might be inefficient -- %i transition exceeded the maximum tree depth. This can be solved by carefully increasing 'Maximum tree depth'."
+msgid_plural "The Hamiltonian Monte Carlo procedure might be inefficient -- %i transitions exceeded the maximum tree depth. This can be solved by carefully increasing 'Maximum tree depth'."
+msgstr[0] ""
+"Hamiltoni Monte Carlo protseduur võib olla ebatõhus – %i üleminek ületas "
+"maksimaalse puu sügavuse. Selle lahendamiseks suurendage ettevaatlikult "
+"väärtust 'Maksimaalne puu sügavus'."
+msgstr[1] ""
+"Hamiltoni Monte Carlo protseduur võib olla ebatõhus – %i üleminekut ületas "
+"maksimaalse puu sügavuse. Selle lahendamiseks suurendage ettevaatlikult "
+"väärtust 'Maksimaalne puu sügavus'."
+
+msgid "The bias adjustment applies to %1$i estimate."
+msgid_plural "The bias adjustment applies to %1$i estimates."
+msgstr[0] "Nihke korrektsioon rakendub %1$i hinnangule."
+msgstr[1] "Nihke korrektsioon rakendub %1$i hinnangule."
+
+msgid "%1$i estimate at level '%2$s' is unaffected."
+msgid_plural "%1$i estimates at level '%2$s' are unaffected."
+msgstr[0] "%1$i hinnang tasemel '%2$s' on mõjutamata."
+msgstr[1] "%1$i hinnangut tasemel '%2$s' on mõjutamata."
+
+msgid "The selection weight for p-value interval %1$s is fixed at zero, but the interval contains %2$i selected estimate. Use a positive weight or NA to estimate the weight."
+msgid_plural "The selection weight for p-value interval %1$s is fixed at zero, but the interval contains %2$i selected estimates. Use a positive weight or NA to estimate the weight."
+msgstr[0] ""
+"P-väärtuste vahemiku %1$s valikukaal on fikseeritud nulliks, kuid vahemik "
+"sisaldab %2$i valikust mõjutatud hinnangut. Kasutage positiivset kaalu või "
+"kaalu hindamiseks väärtust NA."
+msgstr[1] ""
+"P-väärtuste vahemiku %1$s valikukaal on fikseeritud nulliks, kuid vahemik "
+"sisaldab %2$i valikust mõjutatud hinnangut. Kasutage positiivset kaalu või "
+"kaalu hindamiseks väärtust NA."
+
+msgid "Selection applies to %1$i estimate."
+msgid_plural "Selection applies to %1$i estimates."
+msgstr[0] "Valik rakendub %1$i hinnangule."
+msgstr[1] "Valik rakendub %1$i hinnangule."
+
+msgid "For numerical stability, metafor clips selection p-values to [%1$s, %2$s]. This affects %3$i selected estimate."
+msgid_plural "For numerical stability, metafor clips selection p-values to [%1$s, %2$s]. This affects %3$i selected estimates."
+msgstr[0] ""
+"Arvulise stabiilsuse tagamiseks piirab metafor valiku p-väärtused vahemikku "
+"[%1$s, %2$s]. See mõjutab %3$i valikust mõjutatud hinnangut."
+msgstr[1] ""
+"Arvulise stabiilsuse tagamiseks piirab metafor valiku p-väärtused vahemikku "
+"[%1$s, %2$s]. See mõjutab %3$i valikust mõjutatud hinnangut."
+
+msgid "%1$i of %2$i estimates is adequately powered (power ≥ %3$s%%)."
+msgid_plural "%1$i of %2$i estimates are adequately powered (power ≥ %3$s%%)."
+msgstr[0] "%1$i hinnang %2$i-st on piisava võimsusega (võimsus ≥ %3$s%%)."
+msgstr[1] "%1$i hinnangut %2$i-st on piisava võimsusega (võimsus ≥ %3$s%%)."
+
+msgid "%1$i estimate at level '%2$s' is unaffected and always retained."
+msgid_plural "%1$i estimates at level '%2$s' are unaffected and always retained."
+msgstr[0] "%1$i hinnang tasemel '%2$s' on mõjutamata ja säilitatakse alati."
+msgstr[1] "%1$i hinnangut tasemel '%2$s' on mõjutamata ja säilitatakse alati."
