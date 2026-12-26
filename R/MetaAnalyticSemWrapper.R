@@ -65,6 +65,7 @@
 #' @param variableNameSeparator, Separator used in the variable names in the correlation/covariance matrix input. The variable name must be in a form `x_y` where `x` and `y` corresponds to the variables between which the correlation/covariance is reported.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 MetaAnalyticSem <- function(
           data = NULL,
           version = "1",
